@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.4.5",
-  "published_at": "2026-12-08T15:17:07+02:00",
-  "notes": "زرار التحديث بقى بينزّل ملف التثبيت في المتصفح ويفتح فولدر البرنامج. مفيش استبدال ملفات ولا إعادة تشغيل تلقائية.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.5/app.zip",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.5/Sada-Setup-0.4.5.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@6f19a30fcf7c/releases/sada/0.4.5/app.zip",
+  "version": "0.4.6",
+  "published_at": "2026-12-08T15:22:57+02:00",
+  "notes": "السيتاب بقى بيدور على كل نسخة متسطبة على الجهاز ويحدّثها في مكانها، وبيطبع آخر سطر: النسخة اللي هتفتح دلوقتي ومسارها.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.6/app.zip",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.6/Sada-Setup-0.4.6.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@368b310e39fb/releases/sada/0.4.6/app.zip",
   "size": 606726,
-  "sha256": "3ca35ef685033710d1182e145baf821e7383de9184246968e7d3ac619c987af1"
+  "sha256": "e2c50eb6fadcac88dad7b71e7d6803669c1b655c46c6d8286c3e203453776e36"
 }

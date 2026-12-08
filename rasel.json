@@ -1,12 +1,12 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.12",
-  "published_at": "2026-12-08T15:16:00+02:00",
-  "notes": "زرار التحديث بقى بينزّل ملف التثبيت في المتصفح ويفتح فولدر البرنامج. مفيش استبدال ملفات ولا إعادة تشغيل تلقائية.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.12/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@022f3158a2b5/releases/rasel/2.3.12/app.zip",
+  "version": "2.3.13",
+  "published_at": "2026-12-08T15:22:57+02:00",
+  "notes": "السيتاب بقى بيدور على كل نسخة متسطبة على الجهاز ويحدّثها في مكانها، وبيطبع آخر سطر: النسخة اللي هتفتح دلوقتي ومسارها.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.13/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@368b310e39fb/releases/rasel/2.3.13/app.zip",
   "size": 10552715,
-  "sha256": "49ab04a22a257ad909298fd11d7bad327c3016974142a05766b2c96c96380196",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.12/Rasel-Setup-2.3.12.zip"
+  "sha256": "9c4aa9c8024befe9039594151164bee5fd28fcc1571f50327024750b887cbf2a",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.13/Rasel-Setup-2.3.13.zip"
 }

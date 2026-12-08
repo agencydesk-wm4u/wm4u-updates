@@ -1,12 +1,12 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.2.8",
-  "published_at": "2026-12-08T15:14:48+02:00",
-  "notes": "زرار التحديث بقى بينزّل ملف التثبيت في المتصفح ويفتح فولدر البرنامج. مفيش استبدال ملفات ولا إعادة تشغيل تلقائية.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.8/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@2470ab28b789/releases/barq/1.2.8/app.zip",
+  "version": "1.2.9",
+  "published_at": "2026-12-08T15:22:57+02:00",
+  "notes": "السيتاب بقى بيدور على كل نسخة متسطبة على الجهاز ويحدّثها في مكانها، وبيطبع آخر سطر: النسخة اللي هتفتح دلوقتي ومسارها.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.9/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@368b310e39fb/releases/barq/1.2.9/app.zip",
   "size": 3888783,
-  "sha256": "74d7499a6bf93b0213bf8b96942baf7126b6ee1a99dee848ef30260137be8dad",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.8/setup/Barq-Setup-1.2.8.zip"
+  "sha256": "920be38729ce8f91eaeda39119e199128170e25bf46f17336fb465d1672a300f",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.9/setup/Barq-Setup-1.2.9.zip"
 }
