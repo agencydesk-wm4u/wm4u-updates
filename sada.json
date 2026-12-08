@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.3.7",
-  "published_at": "2026-12-08T12:47:38+02:00",
-  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت ويفتح تاني على النسخة الجديدة من غير أي خطوة يدوية. التثبيت بقى جوه فولدر البرنامج بس (resources\\app) مع رجوع تلقائي لو حصلت مشكلة.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.7/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@cd599d55da47/releases/sada/0.3.7/app.zip",
-  "size": 298145,
-  "sha256": "e0091139c93a8d1cd086e4613e282549e7a392b02a2b22f61717a21191d425ca"
+  "version": "0.3.8",
+  "published_at": "2026-12-08T13:12:02+02:00",
+  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت النسخة الجديدة ويفتح تاني عليها من غير أي خطوة يدوية. الملف ده كمان فيه app.zip جواه عشان النسخ القديمة (0.3.4) اللي مسار التحديث بتاعها بيطلب الشكل ده تقدر تحدّث نفسها لوحدها.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.8/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@1a096af789a2/releases/sada/0.3.8/app.zip",
+  "size": 593624,
+  "sha256": "e4096ac64681fb1a555518d5d2e4cd568c7382ada2cebe38b648f09c7b35cbdb"
 }
