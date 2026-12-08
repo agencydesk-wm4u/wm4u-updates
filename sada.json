@@ -1,11 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.4.3",
-  "published_at": "2026-12-08T14:54:43+02:00",
-  "notes": "جروبات الصفحة الشخصية بقت بتتجلب صح، ورسائل الأخطاء بتفضل ظاهرة، ومهلة النافذة اتظبطت. والتحديث بيتأكد إن الملفات الجديدة بقت شغالة فعلاً قبل ما يقول تم، ولو لسه القديمة بيرجعها ويكتب السبب في السجل.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.3/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@df86c0248cab/releases/sada/0.4.3/app.zip",
-  "size": 607892,
-  "sha256": "116361ed5f3743ef24763e8c76aa2d68f2cab1a9b61504bbd38e6eb43b97a6dd"
+  "version": "0.4.4",
+  "published_at": "2026-12-08T15:11:19+02:00",
+  "notes": "زرار التحديث بقى بينزّل ملف التثبيت في المتصفح ويفتح فولدر البرنامج. مفيش استبدال ملفات ولا إعادة تشغيل تلقائية.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.4/app.zip",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@b2a6c94912fc/releases/sada/0.4.4/app.zip",
+  "size": 606458,
+  "sha256": "8ae0e71c6a200766346b957ce1f4be01aa170083f21e8f0403a63e3fc7b6dcbb"
 }
