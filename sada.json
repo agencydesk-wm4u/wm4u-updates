@@ -5,7 +5,7 @@
   "published_at": "2026-12-08T15:11:19+02:00",
   "notes": "زرار التحديث بقى بينزّل ملف التثبيت في المتصفح ويفتح فولدر البرنامج. مفيش استبدال ملفات ولا إعادة تشغيل تلقائية.",
   "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.4/app.zip",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.4/Sada-Setup-0.4.4.zip",
   "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@b2a6c94912fc/releases/sada/0.4.4/app.zip",
   "size": 606458,
   "sha256": "8ae0e71c6a200766346b957ce1f4be01aa170083f21e8f0403a63e3fc7b6dcbb"
