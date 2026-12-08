@@ -1,11 +1,11 @@
 {
   "product": "rasel",
-  "name": "rasel",
-  "version": "2.3.7",
-  "published_at": "2026-12-08T12:36:48.302Z",
-  "notes": "الـ QR بقى يطلع على طول لما تدوس «اسمح الرقم واربطه» أو «ربط الرقم»: الجلسة القديمة اللي واتساب قفلها بتتمسح الأول، وهي اللي كانت بتمنع الكود. إعادة التشغيل بقت بتوصل الأرقام على دفعات بدل واحد واحد، والرقم اللي لسه مربوط على الموبايل بيرجع متصل بدل ما يتعلّم «متجمد»، ومفيش رقم بيتعلّم متجمد غير لما واتساب يرفضه ٣ مرات. ولو الصورة نفسها مش بتترسم، الخطأ بيظهر في الشاشة. وزرار «حذف الأمر» في لوحة الإرسال بيشيل الحملة القديمة وطابورها والأرقام وربطها زي ما هي. ورقم الإصدار في البرنامج بقى من الملف نفسه.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.7/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a7a94f59b77c3abf7a272734c1108d8a42a491ef/releases/rasel/2.3.7/app.zip",
-  "size": 10748166,
-  "sha256": "7291daa79a46576bba7e04160bd62356f1c9ce1c697bb524248724061ef4a704"
+  "name": "راسل",
+  "version": "2.3.9",
+  "published_at": "2026-12-08T14:50:46+02:00",
+  "notes": "التحديث بيقرا المانيفست من أكتر من مصدر وياخد أعلى نسخة، والتثبيت بيتأكد إن الملفات الجديدة بقت شغالة فعلاً قبل ما يقول تم، ولو لسه القديمة بيرجعها ويكتب السبب في السجل.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.9/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a0d092ec5ed9/releases/rasel/2.3.9/app.zip",
+  "size": 10552463,
+  "sha256": "213a9d5bdefe3757c4b3d37ef974e7270c7620d3d87472bf5166f85a1d53804f"
 }
