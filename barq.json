@@ -2,10 +2,10 @@
   "product": "barq",
   "name": "برق",
   "version": "1.2.4",
-  "published_at": "2026-12-08T11:20:00+02:00",
+  "published_at": "2026-12-08T11:22:00+02:00",
   "notes": "إصلاح حفظ الرسالة في «المُرسَل»: بعد ما الإرسال ينجح البرنامج بيحفظ نسخة في صندوق المُرسَل على السيرفر، ولو الصندوق مش موجود بيجرب أسماء تانية، ولو الحفظ فشل بيظهر تحذير والدفعة بتكمل.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.4/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@d9e3ddc123bd2e556a35866504c4eafd324b787f/releases/barq/1.2.4/app.zip",
-  "size": 3861851,
-  "sha256": "48dcf980f4f1483ebadaabd6f356f6bc743c4ae85dbaacf818d92540071a3821"
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.4-27f2c5bb/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@3a9fb52380c602ad9695b65033077d22a7f021bf/releases/barq/1.2.4-27f2c5bb/app.zip",
+  "size": 3863361,
+  "sha256": "878c85b8c4d05ea3821a9ef7bc7bfa5f8e908ceffcbae639d7daab48b9764447"
 }
