@@ -1,12 +1,11 @@
 {
   "product": "rasel",
-  "name": "راسل",
-  "version": "2.3.13",
-  "published_at": "2026-12-08T15:22:57+02:00",
-  "notes": "السيتاب بقى بيدور على كل نسخة متسطبة على الجهاز ويحدّثها في مكانها، وبيطبع آخر سطر: النسخة اللي هتفتح دلوقتي ومسارها.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.13/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@368b310e39fb/releases/rasel/2.3.13/app.zip",
-  "size": 10552715,
-  "sha256": "9c4aa9c8024befe9039594151164bee5fd28fcc1571f50327024750b887cbf2a",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.13/Rasel-Setup-2.3.13.zip"
+  "name": "rasel",
+  "version": "2.3.14",
+  "published_at": "2026-12-08T14:02:06.473Z",
+  "notes": "كل رسالة بقت «اتبعت» بس لما واتساب يأكدها فعلاً، والسجل فيه عمود «تأكيد واتساب» (أكد الاستلام، وصلت للموبايل، اتقرت، أو رفضها واتساب بسبب مكتوب). اللي واتساب مايردش عليه في دقيقتين بيتعلّم «من غير تأكيد» ومش بيتحسب اتبعت، والبرنامج بيقول عددهم. الأرقام اللي مش على واتساب بتتخطى بسبب واضح. ووضع التجربة بقى شريط أحمر فوق في كل الشاشات.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.14/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@0e5d1f9c335f8a950344d2f4e894a1876fea49bc/releases/rasel/2.3.14/app.zip",
+  "size": 10753118,
+  "sha256": "4d785d6b047a15e209be9afbf3c150913a20cefae1122429403f8f553e67a8a9"
 }
