@@ -1,12 +1,12 @@
 {
   "product": "fbhub",
   "name": "FBHub",
-  "version": "1.9.6",
-  "published_at": "2026-12-08T15:21:37+02:00",
-  "notes": "زرار التحديث بقى آمن: بيقولك فيه نسخة أحدث، وبعدها «نزّل ملف التثبيت» بيفتح صفحة التحميل في المتصفح و«افتح فولدر البرنامج» بيفتح مكان التثبيت. مفيش استبدال ملفات من جوه البرنامج ولا إعادة تشغيل تلقائية.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.6/app.zip",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.6/setup/FBHub-Desktop-v1.9.6.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a02b81f63121/releases/fbhub/1.9.6/app.zip",
+  "version": "1.9.7",
+  "published_at": "2026-12-08T15:23:34+02:00",
+  "notes": "السيتاب بقى بيدور على كل نسخة متسطبة على الجهاز ويحدّثها في مكانها، وبيطبع آخر سطر: النسخة اللي هتفتح دلوقتي ومسارها.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.7/app.zip",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.7/setup/FBHub-Desktop-v1.9.7.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@26b517afac14/releases/fbhub/1.9.7/app.zip",
   "size": 105077,
-  "sha256": "2e915d76190e7da37879fea10967d6f8af39ad76974056c4cbdc427d7a00e531"
+  "sha256": "b4bf9c5abaea3d26e8f36c8976400e8f423faaea709130d134f8a087ed52eb1e"
 }
