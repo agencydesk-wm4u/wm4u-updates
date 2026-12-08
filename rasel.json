@@ -1,11 +1,11 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.10",
-  "published_at": "2026-12-08T14:52:28+02:00",
-  "notes": "التحديث بيقرا المانيفست من خمس مصادر ويختار أعلى نسخة ملفها موجود فعلًا على السيرفر (مش أعلى رقم وبس)، والتثبيت بيتأكد إن الملفات الجديدة بقت شغالة قبل ما يقول تم، ولو لسه القديمة بيرجعها ويكتب السبب.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.10/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@5a7c690d8067/releases/rasel/2.3.10/app.zip",
-  "size": 10552987,
-  "sha256": "5573ae1ce0b4a4e8e7b8cd9c1dd8a8979db3464b2e32514ed6465d03d5e52bd8"
+  "version": "2.3.11",
+  "published_at": "2026-12-08T14:53:12+02:00",
+  "notes": "التحديث بيقرا المانيفست من خمس مصادر ويختار أعلى نسخة ملفها موجود فعلًا على السيرفر، والتثبيت بيتأكد إن الملفات الجديدة بقت شغالة قبل ما يقول تم، ولو لسه القديمة بيرجعها ويكتب السبب. ورقم الإصدار الاحتياطي في الواجهة بقى مطابق للنسخة المبنية.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.11/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@0e0fb8299c70/releases/rasel/2.3.11/app.zip",
+  "size": 10552988,
+  "sha256": "982c31ab5910d9a379f7a3c02ea1c9aec8ae0c9c6bd14145b83a0499ba13649f"
 }
