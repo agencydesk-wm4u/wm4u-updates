@@ -8,5 +8,5 @@
   "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@2470ab28b789/releases/barq/1.2.8/app.zip",
   "size": 3888783,
   "sha256": "74d7499a6bf93b0213bf8b96942baf7126b6ee1a99dee848ef30260137be8dad",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.8/Barq-Setup-1.2.8.zip"
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.8/setup/Barq-Setup-1.2.8.zip"
 }
