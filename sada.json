@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.3.6",
-  "published_at": "2026-12-08T12:38:34+02:00",
-  "notes": "قراءة الجروبات والصفحات بقت تجمع كل حاجة: الجمع تراكمي بالـid، السكرول على حاوية القايمة نفسها مع انتظار تغيّر البصمة، والنافذة بقت شغالة في الخلفية من غير تبطيء، والوقوف بعد ٥ جولات بدون جديد (حد أمان ٢٠٠ جولة / ٢٠ دقيقة).",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.6/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a7635b2ed76c/releases/sada/0.3.6/app.zip",
-  "size": 295577,
-  "sha256": "9bc5b0ee163cf967ba657ee4e86f7d80fb84e85f62ce07daade3e379479dbdd6"
+  "version": "0.3.7",
+  "published_at": "2026-12-08T12:47:38+02:00",
+  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت ويفتح تاني على النسخة الجديدة من غير أي خطوة يدوية. التثبيت بقى جوه فولدر البرنامج بس (resources\\app) مع رجوع تلقائي لو حصلت مشكلة.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.7/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@cd599d55da47/releases/sada/0.3.7/app.zip",
+  "size": 298145,
+  "sha256": "e0091139c93a8d1cd086e4613e282549e7a392b02a2b22f61717a21191d425ca"
 }
