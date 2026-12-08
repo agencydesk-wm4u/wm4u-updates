@@ -1,11 +1,12 @@
 {
   "product": "fbhub",
   "name": "FBHub",
-  "version": "1.9.5",
-  "published_at": "2026-12-08T12:50:05+02:00",
-  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت النسخة الجديدة ويفتح تاني عليها من غير أي خطوة يدوية. التثبيت جوه فولدر البرنامج بس (resources\\app) مع رجوع تلقائي لو حصلت مشكلة.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.5/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@98385bafcf3e/releases/fbhub/1.9.5/app.zip",
-  "size": 104774,
-  "sha256": "6e169f3da2d47760a161e408af4c64362afc738049303e7195a85d89d9cb6670"
+  "version": "1.9.6",
+  "published_at": "2026-12-08T15:21:37+02:00",
+  "notes": "زرار التحديث بقى آمن: بيقولك فيه نسخة أحدث، وبعدها «نزّل ملف التثبيت» بيفتح صفحة التحميل في المتصفح و«افتح فولدر البرنامج» بيفتح مكان التثبيت. مفيش استبدال ملفات من جوه البرنامج ولا إعادة تشغيل تلقائية.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.6/app.zip",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.6/setup/FBHub-Desktop-v1.9.6.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a02b81f63121/releases/fbhub/1.9.6/app.zip",
+  "size": 105077,
+  "sha256": "2e915d76190e7da37879fea10967d6f8af39ad76974056c4cbdc427d7a00e531"
 }
