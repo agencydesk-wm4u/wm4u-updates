@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.4.1",
-  "published_at": "2026-12-08T14:40:12+02:00",
-  "notes": "جروبات كل صفحة بهوية الصفحة، تدوير بين الأكونتات بعدد بوستات لكل أكونت، نشر صور وفيديو وملفات ولينك بمعاينة، وأكتر من نص بيتبدلوا بالترتيب.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.1/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a8f6f8b732ee/releases/sada/0.4.1/app.zip",
-  "size": 608278,
-  "sha256": "58c2a4109ee97cd4b97d3bf40053697b3141dcaef670d7764ad198d8f16fe4e0"
+  "version": "0.4.2",
+  "published_at": "2026-12-08T14:44:39+02:00",
+  "notes": "التحديث بيتأكد إن الملفات الجديدة بقت شغالة فعلاً قبل ما يقول تم: بيقرا رقم النسخة من فولدر البرنامج بعد الاستبدال، ولو لسه القديم بيرجع النسخة القديمة ويكتب فشل بالمسارين. والسجل بقى بيطبع فولدر التثبيت ومسار البرنامج ونسخة الملفات قبل وبعد.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.2/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@720a11bea42c/releases/sada/0.4.2/app.zip",
+  "size": 606448,
+  "sha256": "f539273f4a8d4310876ecca559392f61ff711dd50d01a14a6065f2495126efb0"
 }
