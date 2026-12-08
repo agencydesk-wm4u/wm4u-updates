@@ -1,11 +1,11 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.2.1",
-  "published_at": "2026-12-08T10:58:00+02:00",
-  "notes": "زر تحديث جوه البرنامج: بينزّل النسخة الجديدة، بيتأكد منها بالبصمة، ويستبدل نفسه ويعيد الفتح. الحسابات والإعدادات والتقرير بتفضل زي ما هي.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.1/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@af78d225cb53c56b4def3f02679749e3aa2c98ea/releases/barq/1.2.1/app.zip",
-  "size": 3891057,
-  "sha256": "bbcb0ddea3e3424db9d7f52a9839d9a1a7df7cf917eb2f73bc014d2551da0a5d"
+  "version": "1.2.2",
+  "published_at": "2026-12-08T10:52:00+02:00",
+  "notes": "إصلاح: تبويب «إرسال من إكسل» والطابور بقوا يقبلوا اختبار الاتصال الناجح بدل ما يطلبوا إرسال تجريبي كل مرة. أي تغيير في بيانات SMTP بيبطّل الاختبار ويطلب اختبار جديد.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.2/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@f96e03cac7271e5699deefb38a7c45825e962b2b/releases/barq/1.2.2/app.zip",
+  "size": 3860590,
+  "sha256": "110414f39073c8d632f0cb8567afecbae3b372d2aaeb6c91d0ee4b6a56f7ab80"
 }
