@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.3.9",
-  "published_at": "2026-12-08T13:54:01+02:00",
-  "notes": "نفس دورة التحديث التلقائية، وكمان السجل بقى بيطبع نسخة المانيفست اللي اتقرت ومن أنهي رابط اتقرت، ورابط الملف اللي بينزل. الملف فيه app.zip جواه كمان عشان النسخ القديمة (0.3.4) تقدر تحدّث نفسها.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.9/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@74d89fbfc1de/releases/sada/0.3.9/app.zip",
-  "size": 593778,
-  "sha256": "e547126946eca3d3f70052f7c736fcafa00568a5f586a41d0c1e7273406d0c77"
+  "version": "0.4.0",
+  "published_at": "2026-12-08T14:32:09+02:00",
+  "notes": "جروبات كل صفحة بتتجلب بهوية الصفحة نفسها مش بهوية الأكونت، والجلب بيكمّل لحد آخر القائمة.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.0/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@e8bb9d7e3f75/releases/sada/0.4.0/app.zip",
+  "size": 599578,
+  "sha256": "fe1551c8256f7c43587cde99e06a1d54bfe75909dde2ed3aff464052cb069a9c"
 }
