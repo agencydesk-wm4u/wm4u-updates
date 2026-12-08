@@ -1,11 +1,11 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.2.3",
-  "published_at": "2026-12-08T10:55:00+02:00",
-  "notes": "اختبار الاتصال بقى يفعّل الصندوق فوراً في إكسل والطابور من غير إعادة تشغيل، وكل صندوق بيقول حالته (جاهز / محتاج باسورد / الاتصال فشل)، والبورت الافتراضي بقى 587.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.3/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@99c434f2b5d75c1fd68ceba567dd70e0231fbd5e/releases/barq/1.2.3/app.zip",
-  "size": 3861852,
-  "sha256": "f5879ed99ba18ae952b81a3bf3dbd18f7a4c50d5ae812c3c137b314b93a4ddcc"
+  "version": "1.2.4",
+  "published_at": "2026-12-08T11:20:00+02:00",
+  "notes": "إصلاح حفظ الرسالة في «المُرسَل»: بعد ما الإرسال ينجح البرنامج بيحفظ نسخة في صندوق المُرسَل على السيرفر، ولو الصندوق مش موجود بيجرب أسماء تانية، ولو الحفظ فشل بيظهر تحذير والدفعة بتكمل.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.4/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@d9e3ddc123bd2e556a35866504c4eafd324b787f/releases/barq/1.2.4/app.zip",
+  "size": 3861851,
+  "sha256": "48dcf980f4f1483ebadaabd6f356f6bc743c4ae85dbaacf818d92540071a3821"
 }
