@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.3.8",
-  "published_at": "2026-12-08T13:12:02+02:00",
-  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت النسخة الجديدة ويفتح تاني عليها من غير أي خطوة يدوية. الملف ده كمان فيه app.zip جواه عشان النسخ القديمة (0.3.4) اللي مسار التحديث بتاعها بيطلب الشكل ده تقدر تحدّث نفسها لوحدها.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.8/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@1a096af789a2/releases/sada/0.3.8/app.zip",
-  "size": 593624,
-  "sha256": "e4096ac64681fb1a555518d5d2e4cd568c7382ada2cebe38b648f09c7b35cbdb"
+  "version": "0.3.9",
+  "published_at": "2026-12-08T13:54:01+02:00",
+  "notes": "نفس دورة التحديث التلقائية، وكمان السجل بقى بيطبع نسخة المانيفست اللي اتقرت ومن أنهي رابط اتقرت، ورابط الملف اللي بينزل. الملف فيه app.zip جواه كمان عشان النسخ القديمة (0.3.4) تقدر تحدّث نفسها.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.9/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@74d89fbfc1de/releases/sada/0.3.9/app.zip",
+  "size": 593778,
+  "sha256": "e547126946eca3d3f70052f7c736fcafa00568a5f586a41d0c1e7273406d0c77"
 }
