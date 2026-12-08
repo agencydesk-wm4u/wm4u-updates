@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.4.2",
-  "published_at": "2026-12-08T14:44:39+02:00",
-  "notes": "التحديث بيتأكد إن الملفات الجديدة بقت شغالة فعلاً قبل ما يقول تم: بيقرا رقم النسخة من فولدر البرنامج بعد الاستبدال، ولو لسه القديم بيرجع النسخة القديمة ويكتب فشل بالمسارين. والسجل بقى بيطبع فولدر التثبيت ومسار البرنامج ونسخة الملفات قبل وبعد.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.2/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@720a11bea42c/releases/sada/0.4.2/app.zip",
-  "size": 606448,
-  "sha256": "f539273f4a8d4310876ecca559392f61ff711dd50d01a14a6065f2495126efb0"
+  "version": "0.4.3",
+  "published_at": "2026-12-08T14:54:43+02:00",
+  "notes": "جروبات الصفحة الشخصية بقت بتتجلب صح، ورسائل الأخطاء بتفضل ظاهرة، ومهلة النافذة اتظبطت. والتحديث بيتأكد إن الملفات الجديدة بقت شغالة فعلاً قبل ما يقول تم، ولو لسه القديمة بيرجعها ويكتب السبب في السجل.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.3/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@df86c0248cab/releases/sada/0.4.3/app.zip",
+  "size": 607892,
+  "sha256": "116361ed5f3743ef24763e8c76aa2d68f2cab1a9b61504bbd38e6eb43b97a6dd"
 }
