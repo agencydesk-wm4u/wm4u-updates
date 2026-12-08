@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.3.5",
-  "published_at": "2026-12-08T12:28:02+02:00",
-  "notes": "شاشة السريال بقت تفتكر إن البرنامج متفعّل ومش بتطلع كل مرة، والترخيص بيتخزن في مكانين ثابتين عشان ما يضيعش بعد التحديث. ومعاها كل اللي في 0.3.4.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.5/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@95e88b3c468f/releases/sada/0.3.5/app.zip",
-  "size": 294560,
-  "sha256": "fb437c1012f211a59fb018decf22f42519d8499d559d310c99f9c001615de245"
+  "version": "0.3.6",
+  "published_at": "2026-12-08T12:38:34+02:00",
+  "notes": "قراءة الجروبات والصفحات بقت تجمع كل حاجة: الجمع تراكمي بالـid، السكرول على حاوية القايمة نفسها مع انتظار تغيّر البصمة، والنافذة بقت شغالة في الخلفية من غير تبطيء، والوقوف بعد ٥ جولات بدون جديد (حد أمان ٢٠٠ جولة / ٢٠ دقيقة).",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.6/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a7635b2ed76c/releases/sada/0.3.6/app.zip",
+  "size": 295577,
+  "sha256": "9bc5b0ee163cf967ba657ee4e86f7d80fb84e85f62ce07daade3e379479dbdd6"
 }
