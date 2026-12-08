@@ -1,11 +1,11 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.2.2",
-  "published_at": "2026-12-08T08:43:35.172Z",
-  "notes": "نسخة 1.2.2: تحسينات داخلية واختبار مسار التحديث.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.2/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@64dd62a0b8eed8eb1b09f6e66c9d8a0ff8329fd8/releases/barq/1.2.2/app.zip",
+  "version": "1.2.1",
+  "published_at": "2026-12-08T10:58:00+02:00",
+  "notes": "زر تحديث جوه البرنامج: بينزّل النسخة الجديدة، بيتأكد منها بالبصمة، ويستبدل نفسه ويعيد الفتح. الحسابات والإعدادات والتقرير بتفضل زي ما هي.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@af78d225cb53c56b4def3f02679749e3aa2c98ea/releases/barq/1.2.1/app.zip",
   "size": 3891057,
-  "sha256": "de64c9cc99d56f36a0c3ea4094ef2e622375cc0537eec36aa491d5ff4bd1d2d0"
+  "sha256": "bbcb0ddea3e3424db9d7f52a9839d9a1a7df7cf917eb2f73bc014d2551da0a5d"
 }
