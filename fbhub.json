@@ -1,11 +1,11 @@
 {
   "product": "fbhub",
   "name": "FBHub",
-  "version": "1.9.4",
-  "published_at": "2026-12-08T11:45:00+02:00",
-  "notes": "التثبيت أو التحديث بيقفل FBHub.exe بس ومش بيلمس أي برنامج تاني، والمنفذ المحلي 47831 ثابت وخاص بيه.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.4/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@c6e32ab27dbad87addd242ca0544498bba612cbf/releases/fbhub/1.9.4/app.zip",
-  "size": 104139,
-  "sha256": "cec750a1a00411f73ec88531928141239e183bd0e221ebc47e5b814f720ddaa3"
+  "version": "1.9.5",
+  "published_at": "2026-12-08T12:50:05+02:00",
+  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت النسخة الجديدة ويفتح تاني عليها من غير أي خطوة يدوية. التثبيت جوه فولدر البرنامج بس (resources\\app) مع رجوع تلقائي لو حصلت مشكلة.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.5/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@98385bafcf3e/releases/fbhub/1.9.5/app.zip",
+  "size": 104774,
+  "sha256": "6e169f3da2d47760a161e408af4c64362afc738049303e7195a85d89d9cb6670"
 }

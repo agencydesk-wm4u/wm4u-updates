@@ -1,11 +1,11 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.2.5",
-  "published_at": "2026-12-08T11:45:00+02:00",
-  "notes": "إصلاح حفظ الرسالة في «المُرسَل»، وكل برنامج بقى له ملف تشغيل باسمه (Barq.exe) فمفيش قتل عمليات مشتركة، والأربعة بيشتغلوا مع بعض.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.5/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@c6e32ab27dbad87addd242ca0544498bba612cbf/releases/barq/1.2.5/app.zip",
-  "size": 3894895,
-  "sha256": "5167085400e44178c602129c3abb492d612304fc85fd7fdc0e8623856884b876"
+  "version": "1.2.6",
+  "published_at": "2026-12-08T12:50:05+02:00",
+  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت النسخة الجديدة ويفتح تاني عليها من غير أي خطوة يدوية. التثبيت جوه فولدر البرنامج بس (resources\\app) مع رجوع تلقائي لو حصلت مشكلة.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.2.6/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@98385bafcf3e/releases/barq/1.2.6/app.zip",
+  "size": 3878565,
+  "sha256": "c2e5b546df03809a605fd729e35bcdfbf08fe580d930adf2339c6bf6c0f9f5b2"
 }

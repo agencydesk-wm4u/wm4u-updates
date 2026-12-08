@@ -1,11 +1,11 @@
 {
   "product": "rasel",
-  "name": "WM4U WhatsApp Hub",
-  "version": "2.3.4",
-  "published_at": "2026-12-08T11:53:07+02:00",
-  "notes": "ربط الرقم: QR حقيقي + زرار «جرب تاني» + «امسح الجلسة واربط من جديد» لو الجلسة اتقفلت، وكود الربط النصي بقى بديل بيختفي بعد دقيقة. صفحة الإرسال: زرار «حذف الأمر» بيمسح الأمر القديم بعدّاداته (والرسايل اللي اتبعتت فعلاً بتفضل محسوبة في الحصة). شاشة الربط بقت كارت مقروء.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.4/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@d7aadd17d67f/releases/rasel/2.3.4/app.zip",
-  "size": 10742628,
-  "sha256": "c80cbf6b436ddffd5177ea7a2201e3342e5b19cd24210be204d4f442f45257e0"
+  "name": "راسل",
+  "version": "2.3.5",
+  "published_at": "2026-12-08T12:50:05+02:00",
+  "notes": "التحديث بقى دورة كاملة لوحده: بار تقدّم بالنسبة المئوية، ولما يخلص البرنامج بيقفل نفسه ويثبّت النسخة الجديدة ويفتح تاني عليها من غير أي خطوة يدوية. التثبيت جوه فولدر البرنامج بس (resources\\app) مع رجوع تلقائي لو حصلت مشكلة. والنسخة بتحتفظ بـ node_modules بتاعتها.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.5/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@98385bafcf3e/releases/rasel/2.3.5/app.zip",
+  "size": 10546972,
+  "sha256": "d111a17eceffdd8f0f5431680942ef6ebd33dec29edc9e6948d2a65c6354c292"
 }
