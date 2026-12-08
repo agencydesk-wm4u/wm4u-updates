@@ -1,11 +1,11 @@
 {
   "product": "fbhub",
   "name": "FBHub",
-  "version": "1.9.2",
-  "published_at": "2026-12-08T11:05:00+02:00",
+  "version": "1.9.3",
+  "published_at": "2026-12-08T11:08:00+02:00",
   "notes": "زر تحديث جوه البرنامج: منيو «Check for updates» بيجيب آخر نسخة، بيتأكد منها بالبصمة، بيستبدل ملفات البرنامج بس ويعيد الفتح. الأكونتات والجلسات والإعدادات مش بتتأثر.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.2/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@d5e840bc7222723e2af7b2442168e8ff3db2f8ec/releases/fbhub/1.9.2/app.zip",
-  "size": 103991,
-  "sha256": "f9254c2fbb2433377d1a84a605d55ca05b8fe5eeb5fc777611260b702276dd55"
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.3/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@c8756c585436e89679234a84ac746a2995ea5e56/releases/fbhub/1.9.3/app.zip",
+  "size": 104187,
+  "sha256": "ef7ea64525418a45ad6c33c3c8c606305adb799b68455ba9796567c689338114"
 }
