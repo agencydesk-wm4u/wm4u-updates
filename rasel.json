@@ -1,11 +1,12 @@
 {
   "product": "rasel",
-  "name": "rasel",
+  "name": "راسل",
   "version": "2.3.15",
   "published_at": "2026-12-08T16:11:50.726Z",
   "notes": "كل رقم بقى بيتحول لصيغة واحدة قبل الإرسال (01093318819 بقت 201093318819)، واللي صيغته غلط بيتعلّم «صيغة غلط» وبيتستبعد بدل ما يتحاول. البرنامج بيسأل واتساب على الرقم قبل أول رسالة، واللي مش عليه بيتحط في «مش على واتساب» وبيظهر عدده في النظرة العامة. الرفض من واتساب بقى بيظهر مع رقم المستلم في الكارت والسجل، ومش بيتحسب على الرقم ولا بيجمّده. وزرار جديد «جرّب الرقم» بيبعت رسالة تجربة من الرقم لرقمه هو ويقول النتيجة الحقيقية قبل أي إرسال لحد.",
   "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.15/app.zip",
   "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@2ae6812bf4c927d901bac12f93ca2cec034b4141/releases/rasel/2.3.15/app.zip",
   "size": 10756730,
-  "sha256": "000abf50a65f7bbbcad992a0ca3bc597dffdaf0d3dc855c989607960ecc59d56"
+  "sha256": "000abf50a65f7bbbcad992a0ca3bc597dffdaf0d3dc855c989607960ecc59d56",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.15/Rasel-Setup-2.3.15.zip"
 }
