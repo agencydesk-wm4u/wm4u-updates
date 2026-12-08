@@ -1,0 +1,11 @@
+{
+  "product": "sada",
+  "name": "صدى",
+  "version": "0.3.1",
+  "published_at": "2026-12-08T10:57:00+02:00",
+  "notes": "زر تحديث جوه البرنامج: بينزّل النسخة الجديدة، بيتأكد منها بالبصمة، ويستبدل نفسه ويعيد الفتح. الأكونتات والجروبات والإعدادات بتفضل زي ما هي.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@6f78aa38bde7f7a11bb98e2e38bb625670860e19/releases/sada/0.3.1/app.zip",
+  "size": 292829,
+  "sha256": "877faf93855e011435ff8f0cdcc28d8887d4ade07ada40258ec514be7a9c1fbf"
+}
