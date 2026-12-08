@@ -1,11 +1,11 @@
 {
   "product": "rasel",
-  "name": "راسل",
-  "version": "2.3.3",
-  "published_at": "2026-12-08T11:45:00+02:00",
-  "notes": "كل برنامج بقى له ملف تشغيل باسمه (Rasel.exe)، والمنفذ المحلي بقى 47841 (مشتركش مع FBHub)، والتحديث بيقفل نسخته هو بس.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.3/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@c6e32ab27dbad87addd242ca0544498bba612cbf/releases/rasel/2.3.3/app.zip",
-  "size": 10741215,
-  "sha256": "c4c47e6a7f82a0d2b9d1c43be6b9ef5f1b673679ee59579af891ec2809eec8b9"
+  "name": "WM4U WhatsApp Hub",
+  "version": "2.3.4",
+  "published_at": "2026-12-08T11:53:07+02:00",
+  "notes": "ربط الرقم: QR حقيقي + زرار «جرب تاني» + «امسح الجلسة واربط من جديد» لو الجلسة اتقفلت، وكود الربط النصي بقى بديل بيختفي بعد دقيقة. صفحة الإرسال: زرار «حذف الأمر» بيمسح الأمر القديم بعدّاداته (والرسايل اللي اتبعتت فعلاً بتفضل محسوبة في الحصة). شاشة الربط بقت كارت مقروء.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.4/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@d7aadd17d67f/releases/rasel/2.3.4/app.zip",
+  "size": 10742628,
+  "sha256": "c80cbf6b436ddffd5177ea7a2201e3342e5b19cd24210be204d4f442f45257e0"
 }
