@@ -1,11 +1,11 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.9",
-  "published_at": "2026-12-08T14:50:46+02:00",
-  "notes": "التحديث بيقرا المانيفست من أكتر من مصدر وياخد أعلى نسخة، والتثبيت بيتأكد إن الملفات الجديدة بقت شغالة فعلاً قبل ما يقول تم، ولو لسه القديمة بيرجعها ويكتب السبب في السجل.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.9/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a0d092ec5ed9/releases/rasel/2.3.9/app.zip",
-  "size": 10552463,
-  "sha256": "213a9d5bdefe3757c4b3d37ef974e7270c7620d3d87472bf5166f85a1d53804f"
+  "version": "2.3.10",
+  "published_at": "2026-12-08T14:52:28+02:00",
+  "notes": "التحديث بيقرا المانيفست من خمس مصادر ويختار أعلى نسخة ملفها موجود فعلًا على السيرفر (مش أعلى رقم وبس)، والتثبيت بيتأكد إن الملفات الجديدة بقت شغالة قبل ما يقول تم، ولو لسه القديمة بيرجعها ويكتب السبب.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.10/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@5a7c690d8067/releases/rasel/2.3.10/app.zip",
+  "size": 10552987,
+  "sha256": "5573ae1ce0b4a4e8e7b8cd9c1dd8a8979db3464b2e32514ed6465d03d5e52bd8"
 }
