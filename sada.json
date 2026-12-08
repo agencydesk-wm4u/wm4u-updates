@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.3.2",
-  "published_at": "2026-12-08T11:00:00+02:00",
-  "notes": "إصلاح عرض حالة التشغيل في الشريط العلوي، وتحسينات صغيرة في شاشة التحديث.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.2/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@f7b12fae41ab9857f6a06fa00f6e32379b524a10/releases/sada/0.3.2/app.zip",
-  "size": 292852,
-  "sha256": "dfe9d6871266cbfc0ddd9b4f00b6378e558108f51d410f9f6df8f333a9c55fcd"
+  "version": "0.3.3",
+  "published_at": "2026-12-08T11:45:00+02:00",
+  "notes": "كل برنامج بقى له ملف تشغيل باسمه (Sada.exe) فمفيش قتل عمليات مشترك، والتثبيت أو التحديث بيقفل نسخته هو بس.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.3/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@c6e32ab27dbad87addd242ca0544498bba612cbf/releases/sada/0.3.3/app.zip",
+  "size": 293025,
+  "sha256": "ca62d1f470a89ec34b3b055a5ded87e1c5e387f1d3b30464bbca4096af2e2d4a"
 }

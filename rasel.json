@@ -1,11 +1,11 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.2",
-  "published_at": "2026-12-08T11:12:00+02:00",
-  "notes": "كارت تحديث جوه الإعدادات: بيتأكد من آخر نسخة، بينزّلها ويتحقق من البصمة، وبعدها البرنامج بيقفل ويفتح تاني. الأرقام والرسائل والإعدادات والترخيص مش بتتأثر.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.2/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@a552bfc4dddf3839e3dc83feec204edd5afd3f93/releases/rasel/2.3.2/app.zip",
-  "size": 10741033,
-  "sha256": "1f550099b7b3d140db8a6f9237e5e3f9be2ca42efb4a2a271f52870918fbe814"
+  "version": "2.3.3",
+  "published_at": "2026-12-08T11:45:00+02:00",
+  "notes": "كل برنامج بقى له ملف تشغيل باسمه (Rasel.exe)، والمنفذ المحلي بقى 47841 (مشتركش مع FBHub)، والتحديث بيقفل نسخته هو بس.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.3/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@c6e32ab27dbad87addd242ca0544498bba612cbf/releases/rasel/2.3.3/app.zip",
+  "size": 10741215,
+  "sha256": "c4c47e6a7f82a0d2b9d1c43be6b9ef5f1b673679ee59579af891ec2809eec8b9"
 }
