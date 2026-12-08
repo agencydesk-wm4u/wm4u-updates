@@ -1,11 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.3.4",
-  "published_at": "2026-12-08T11:44:35+02:00",
-  "notes": "سكرول الجروبات لحد آخر القايمة، البانر من حالة الأكونتات الحقيقية وبيتحدث مع تعليم التجريبي، أسماء الجروبات والصفحات اتنضفت، وكل بند في الموجة عليه حالته وسببه. ومعاها إصلاح الاستقلال: Sada.exe باسمه، منفذ خاص، وفولدر مستقل.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.4/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@e4ef0d6a10ac/releases/sada/0.3.4/app.zip",
-  "size": 293952,
-  "sha256": "ed5f1fd8e63c1cd72eef91c4293ba30212e85cbf7259b105712f1e4558564295"
+  "version": "0.3.5",
+  "published_at": "2026-12-08T12:28:02+02:00",
+  "notes": "شاشة السريال بقت تفتكر إن البرنامج متفعّل ومش بتطلع كل مرة، والترخيص بيتخزن في مكانين ثابتين عشان ما يضيعش بعد التحديث. ومعاها كل اللي في 0.3.4.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.3.5/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@95e88b3c468f/releases/sada/0.3.5/app.zip",
+  "size": 294560,
+  "sha256": "fb437c1012f211a59fb018decf22f42519d8499d559d310c99f9c001615de245"
 }
