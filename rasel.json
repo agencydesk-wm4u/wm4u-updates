@@ -1,12 +1,12 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.18",
-  "published_at": "2026-12-09T09:19:07.540Z",
-  "notes": "إصلاح السيتاب: كان ممكن يقف عند آخر خطوة بسبب ترميز سكريبت التسطيب، والملف بقى إنجليزي بالكامل والنص العربي بيتكوّن وقت التشغيل. والقسم الجديد «حملة جديدة» والتقرير والسجل التفصيلي زي 2.3.17.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.18/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@6d499fee032e67d4a63666ae4959808642a0b1ef/releases/rasel/2.3.18/app.zip",
-  "size": 10765333,
-  "sha256": "0069e496e9dc77767f661ccdc1f418a8983a4e9c64e2b53a42fe8d5660a958a7",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.18/Rasel-Setup-2.3.18.zip"
+  "version": "2.3.19",
+  "published_at": "2026-12-09T09:58:04.231Z",
+  "notes": "حملة جديدة: اختيار الفاصل الزمني بين كل رسالة ورسالة (من-إلى بالثواني، افتراضي 20-45) بيتحفظ مع الحملة وبيتنفذ فعليًا. وإصلاح اللي كان بيخلي الحملة تقول جاهزة ومفيش حاجة تتبعت: لو الإرسال متوقف الحملة مش بتتجهز وبتقولك دوس تشغيل. والإرسال بقى له سقف 90 ثانية و6 محاولات للرقم اللي مش متصل، والتقرير بيقول سبب كل رسالة وسبب كل اللي لسه في الانتظار. ورقم الإصدار في الواجهة بقى 2.3.19.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.19/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@3c48597540dd83558e6cad7ae444d02b4ba58528/releases/rasel/2.3.19/app.zip",
+  "size": 10767915,
+  "sha256": "6b83fb6b391a55bb0584e34feda47e5dc5f2134d7f9bf3be4a7b3fb28e3cfb33",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.19/Rasel-Setup-2.3.19.zip"
 }
