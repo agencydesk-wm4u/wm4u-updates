@@ -1,11 +1,11 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.21",
-  "published_at": "2026-12-09T13:26:15.471Z",
-  "notes": "بار حالة مباشر لكل رسالة في النظرة العامة (تجهيز / فتح الرقم / ارسال / تم أو فشل مع السبب) + ملخص الحملة الشغالة + زر حذف الحملة في التقارير",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.21/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@6a024def589ebdfcbe7c67ce99d3d334f5c9990a/releases/rasel/2.3.21/app.zip",
-  "size": 10576184,
-  "sha256": "1003f8fdcb084e0ccfbd9db4e70ec716f715e9c2c3e9954d79e6fab65ba8ca4d"
+  "version": "2.3.22",
+  "published_at": "2026-12-09T13:28:41.637Z",
+  "notes": "اصلاح شكل كروت الاحصائيات في النظرة العامة: شريط واحد مرتب تحت كل كارت بدل الشرطات المقطوعة في الاركان",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.22/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@cb9a2feccac71059e46e92106b630298a00f8b71/releases/rasel/2.3.22/app.zip",
+  "size": 10576472,
+  "sha256": "ff84be26bcd1a590ea1ec5b4b4db803e30589650429a67ffab91f4678a443993"
 }
