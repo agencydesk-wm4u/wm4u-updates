@@ -1,12 +1,11 @@
 {
   "product": "fbhub",
   "name": "FBHub",
-  "version": "1.9.7",
-  "published_at": "2026-12-08T15:23:34+02:00",
-  "notes": "السيتاب بقى بيدور على كل نسخة متسطبة على الجهاز ويحدّثها في مكانها، وبيطبع آخر سطر: النسخة اللي هتفتح دلوقتي ومسارها.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.7/app.zip",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/fbhub/1.9.7/setup/FBHub-Desktop-v1.9.7.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@26b517afac14/releases/fbhub/1.9.7/app.zip",
-  "size": 105077,
-  "sha256": "b4bf9c5abaea3d26e8f36c8976400e8f423faaea709130d134f8a087ed52eb1e"
+  "version": "1.9.8",
+  "published_at": "2026-12-09T16:32:00Z",
+  "notes": "كابشن الريل بيتلصق مرة واحدة كامل، ويتقرا ويتأكد قبل النشر، ولو مش في الخانة مفيش نشر وسبب واضح.",
+  "url": "https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/fbhub-1.9.8/app.zip",
+  "setup": "https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/fbhub-1.9.8/FBHub-Desktop-v1.9.8.zip",
+  "size": 107166,
+  "sha256": "696af59ecd3017be5d01ec044842a2d5fe6482c69f91ae6c453bbcd9a9f84d79"
 }
