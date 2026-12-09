@@ -1,12 +1,11 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.4.6",
-  "published_at": "2026-12-08T15:22:57+02:00",
-  "notes": "السيتاب بقى بيدور على كل نسخة متسطبة على الجهاز ويحدّثها في مكانها، وبيطبع آخر سطر: النسخة اللي هتفتح دلوقتي ومسارها.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.6/app.zip",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.6/Sada-Setup-0.4.6.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@368b310e39fb/releases/sada/0.4.6/app.zip",
-  "size": 606726,
-  "sha256": "e2c50eb6fadcac88dad7b71e7d6803669c1b655c46c6d8286c3e203453776e36"
+  "version": "0.4.7",
+  "published_at": "2026-12-09T08:18:46.444Z",
+  "notes": "صدى 0.4.7: الجلب والبحث بيوصلوا لآخر القايمة، ضيف جروب شغال، النشر بهوية الصفحة المعلّمة وبجروباتها بس، كل توقف ليه سبب، تقرير بكل عملية.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.7/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@134c34f8cad745554b6c768838c7a7e11eb11817/releases/sada/0.4.7/app.zip",
+  "size": 623828,
+  "sha256": "5d88e240160b546bbb24730468981ba3eeb71812c5412c1ab24f4790b4224838"
 }
