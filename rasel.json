@@ -1,11 +1,11 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.20",
-  "published_at": "2026-12-09T11:07:12.671Z",
-  "notes": "اصلاح سبب الفشل (رد واتساب كامل + الكود)، تصحيح صيغة الرقم قبل الإرسال، منع بدء الحملة والأرقام مش متصلة، اعادة محاولة واحدة، وعدادات كاملة في التقرير",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.20/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@847d3c2120f8e66a67a2ac06b38087565a562b1a/releases/rasel/2.3.20/app.zip",
-  "size": 10572948,
-  "sha256": "c179e5f6e57fbddf7ad3ea9fa9b2aa029e680aa6174fd29d0ae57ceb0ad8f776"
+  "version": "2.3.21",
+  "published_at": "2026-12-09T13:26:15.471Z",
+  "notes": "بار حالة مباشر لكل رسالة في النظرة العامة (تجهيز / فتح الرقم / ارسال / تم أو فشل مع السبب) + ملخص الحملة الشغالة + زر حذف الحملة في التقارير",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.21/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@6a024def589ebdfcbe7c67ce99d3d334f5c9990a/releases/rasel/2.3.21/app.zip",
+  "size": 10576184,
+  "sha256": "1003f8fdcb084e0ccfbd9db4e70ec716f715e9c2c3e9954d79e6fab65ba8ca4d"
 }
