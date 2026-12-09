@@ -1,11 +1,12 @@
 {
   "product": "rasel",
-  "name": "rasel",
+  "name": "راسل",
   "version": "2.3.17",
   "published_at": "2026-12-09T08:39:23.582Z",
   "notes": "قسم «حملة جديدة»: تختار الأرقام اللي هتبعت منها، وتختار جهات الاتصال، وتختار الرسالة بنفسك — والملخص بيوريك مين هيبعت لمين قبل التشغيل. قسم «تقرير» شامل بالأرقام والنتايج وأسباب الفشل وتصدير CSV. والسجل بقى تفاصيل: من بعت، لمين، النص، الوقت، الحالة.",
   "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.17/app.zip",
   "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@6d4fec1bf1a8f1c731d915ded741611bf0f4ce07/releases/rasel/2.3.17/app.zip",
   "size": 10765335,
-  "sha256": "035f2274846e7bc8f4e0b2cadaa54e370c2a8d5e1a204a8af63074307df74938"
+  "sha256": "035f2274846e7bc8f4e0b2cadaa54e370c2a8d5e1a204a8af63074307df74938",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.17/Rasel-Setup-2.3.17.zip"
 }
