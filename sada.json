@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.4.9",
-  "published_at": "2026-12-09T08:52:00.000Z",
-  "notes": "صدى 0.4.9: تصحيح نهائي لاختيار هوية الصفحة وجلب جروباتها، وأزرار حذف الجروبات الفردي والمحدد والكل في قوائم الأكونتات والجروبات ونتائج البحث.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.9/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@78dd15f124c96b24327f4ffd7e8f1c9f2ff845e1/releases/sada/0.4.9/app.zip",
-  "size": 632864,
-  "sha256": "bf9997437f8e68c967b71fee4515d42a8bc6d847403b21d794b8715d155963a3",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.9/Sada-Setup-0.4.9.zip"
+  "version": "0.5.1",
+  "published_at": "2026-12-09T09:24:00.000Z",
+  "notes": "إصلاح تعليق جلب الجروبات: سقوف وقت أطول تناسب الصفحات الكبيرة (حتى ١٢٧ جروب)، عدّاد ثواني ظاهر، ورسالة واضحة لو تاب فيسبوك اتقفل. الحذف زي ما هو.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@b8dced93f6eeedf53a05c4b667f3f2738c9a32c5/releases/sada/0.5.1/app.zip",
+  "size": 635450,
+  "sha256": "b6ba9eedcef5b814ed269da10f5f0a231ed79ec88ad5f97601fa0698d1623058",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.1/Sada-Setup-0.5.1.zip"
 }
