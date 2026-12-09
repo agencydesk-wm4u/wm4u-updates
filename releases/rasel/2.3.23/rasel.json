@@ -1,0 +1,11 @@
+{
+  "product": "rasel",
+  "name": "راسل",
+  "version": "2.3.23",
+  "published_at": "2026-12-09T13:34:26.511Z",
+  "notes": "التحديث بقى مايجيبش نسخة قديمة: المرايا بتشاور على commit ثابت، ونسخة المانيفست بتتكتب جوه مجلد الإصدار تلقائي وقت النشر.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.23/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@8a0c72265ac0d54a40183eb39339336dbfcb9f87/releases/rasel/2.3.23/app.zip",
+  "size": 10576857,
+  "sha256": "8c0abf958ffb8d701f6cce04bb9de51178401cb65a471f88915b31d9b617c8e8"
+}
