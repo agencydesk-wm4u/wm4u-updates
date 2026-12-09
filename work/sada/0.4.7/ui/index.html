@@ -1,0 +1,180 @@
+<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><title>صدى</title>
+<script>try{var t=localStorage.getItem('sada.theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-theme','light')}</script>
+<link rel="stylesheet" href="app.css"></head><body>
+
+<div id="lock" class="lock hide">
+  <div class="lockcard">
+    <div class="brand"><span class="logo"></span><div><b style="font-size:19px">صدى</b><small>WeMarketing4U</small></div></div>
+    <p>برنامج نشر الجروبات. فعّل الجهاز بمفتاحك الأول.</p>
+    <label class="lbl">مفتاح التفعيل</label>
+    <input id="lic-key" class="inp" placeholder="RASL-XXXX-XXXX-XXXX-XXXX" autocomplete="off">
+    <button id="lic-go" class="btn pri wide">تفعيل</button>
+    <div id="lic-msg" class="msg"></div>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <div class="top">
+    <div class="brand"><span class="logo"></span><div><b>صدى</b><small>WeMarketing4U</small></div></div>
+    <nav id="nav">
+      <a class="on" data-sec="run" href="#">النشر</a>
+      <a data-sec="accounts" href="#">الأكونتات</a>
+      <a data-sec="groups" href="#">الجروبات</a>
+      <a data-sec="report" href="#">التقرير</a>
+      <a data-sec="update" href="#"><i id="u-badge" class="ubadge hide"></i>التحديث</a>
+    </nav>
+    <div class="end">
+      <span id="state" class="state" style="background:var(--c59);border-color:var(--c5);color:var(--c8)"><span class="pulse" style="background:var(--c9);box-shadow:none"></span>متوقف</span>
+      <button id="b-start" class="btn pri" disabled>تشغيل</button>
+      <button id="b-pause" class="btn" disabled>إيقاف مؤقت</button>
+      <button id="b-stop" class="btn danger" disabled>إيقاف</button>
+      <button id="theme" class="themebtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6z"/></svg><span>ليلي</span></button>
+      <div class="wctl"><button id="wmin">—</button><button id="wmax">▢</button><button id="wclose">✕</button></div>
+    </div>
+  </div>
+
+  <section id="sec-run" class="sect on">
+    <div class="banner" id="run-banner">الفيسبوك لسه مش متوصل. الأكونتات والجروبات بتتحفظ عندك، والنشر هيتفتح لما نسجّل الدخول.</div>
+    <div class="runctl">
+      <div id="r-contents" style="width:100%;margin-bottom:6px"></div>
+      <label class="dry"><input type="checkbox" id="r-dry"> تشغيل تجريبي بدون نشر</label>
+      <span id="r-counts" class="chip">بعت ٠ · اتوقف ٠ · فشل ٠ · من ٠</span>
+      <span id="r-status" class="hintline" style="margin:0"></span>
+    </div>
+    <div class="runctl" style="margin-top:8px;gap:10px;flex-wrap:wrap;align-items:center">
+      <label class="dry"><input type="checkbox" id="w-on"> انشر في أيام وساعات محددة بس</label>
+      <span id="w-days" style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="dry"><input type="checkbox" data-d="0" checked>حد</label>
+        <label class="dry"><input type="checkbox" data-d="1" checked>اتنين</label>
+        <label class="dry"><input type="checkbox" data-d="2" checked>تلات</label>
+        <label class="dry"><input type="checkbox" data-d="3" checked>أربع</label>
+        <label class="dry"><input type="checkbox" data-d="4" checked>خميس</label>
+        <label class="dry"><input type="checkbox" data-d="5">جمعة</label>
+        <label class="dry"><input type="checkbox" data-d="6">سبت</label>
+      </span>
+      <span>من <input id="w-from" class="inp mini" value="09:00" style="width:64px;display:inline-block"> لـ <input id="w-to" class="inp mini" value="23:00" style="width:64px;display:inline-block"></span>
+      <span>حد اليوم لكل أكونت <input id="r-cap" class="inp mini" type="number" min="0" max="200" value="100" style="width:70px;display:inline-block" title="الافتراضي ١٠٠ في اليوم"></span>
+      <span class="hintline" id="w-note" style="margin:0"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 344px;gap:14px;margin-top:14px;height:calc(100% - 64px)">
+      <div class="pane"><div class="phead"><h2>الموجة</h2><span class="chip" id="wave-count">٠ جروب</span></div>
+        <div id="wave" style="display:flex;flex-direction:column;gap:7px;overflow:auto"></div></div>
+      <div class="pane"><div class="phead"><h2>الأكونتات</h2></div><div id="run-accs" style="display:flex;flex-direction:column;gap:8px"></div></div>
+    </div>
+  </section>
+
+  <section id="sec-accounts" class="sect">
+    <div class="two">
+      <div class="pane">
+        <div class="phead"><h2>الأكونتات</h2><button id="a-new" class="btn pri" style="margin-inline-start:auto">أكونت جديد</button></div>
+        <div class="list" id="alist"></div>
+      </div>
+      <div class="pane">
+        <div class="phead"><h2 id="a-title">أكونت جديد</h2></div>
+        <label class="lbl">اسم يبان لك</label><input id="a-label" class="inp" placeholder="مثال: سنيوريتا">
+        <div class="pgbox">
+          <div class="pghead"><b>الصفحات اللي الأكونت أدمن عليها</b><span class="chip" id="p-count">٠</span>
+            <button id="p-fetch" class="btn" style="margin-inline-start:auto">اجلب الصفحات من فيسبوك</button></div>
+          <div class="hintline" id="p-hint" style="margin:0">علّم على الصفحات اللي عايز تنشر عليها، وبعدين اجلب جروبات كل صفحة وحدد لكل جروب كام بوست.</div>
+          <div id="p-list" class="plist"></div>
+          <div id="p-sum" class="psum"></div>
+        </div>
+        <label class="lbl">حالة الأكونت</label>
+        <select id="a-active" class="mini" style="width:100%;height:40px;border-radius:10px">
+          <option value="1">شغال</option><option value="0">متوقف</option>
+        </select>
+        <div class="rowbtns"><button id="a-save" class="btn pri">حفظ</button><button id="a-del" class="btn danger">حذف</button></div>
+        <div id="a-msg" class="msg"></div>
+        <label class="lbl">حساب فيسبوك بتاع الأكونت ده</label>
+        <div class="sess">
+          <span id="a-sess" class="chip">مش متأكد</span>
+          <button id="a-login" class="btn">افتح فيسبوك وسجّل الدخول</button>
+          <button id="a-check" class="btn">تأكيد الحالة</button>
+        </div>
+        <div class="banner" style="margin-top:auto">كل أكونت ليه بروفايل متصفح لوحده على الجهاز. إنت اللي بتسجّل الدخول بنفسك في النافذة اللي بتفتح، والبرنامج بيقرأ بس إذا الجلسة شغالة ولا لأ، وعمره ما بيكتب باسورد.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-groups" class="sect">
+    <div class="pane" style="height:100%">
+      <div class="phead"><h2>الجروبات</h2><span class="chip" id="g-count">٠</span>
+        <button id="g-add" class="btn pri" style="margin-inline-start:auto">ضيف جروب</button></div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input id="g-find" class="inp grow" placeholder="اكتب كلمة — مثال: التجمع الخامس">
+        <span class="chip" id="g-found">٠ نتيجة</span>
+        <select id="f-acc" class="mini" style="height:34px;border-radius:9px;min-width:130px"></select>
+        <select id="f-page" class="mini" style="height:34px;border-radius:9px;min-width:150px" title="البحث بيمشي بهوية الصفحة دي"></select>
+        <button id="f-go" class="btn pri">لاقي جروبات في فيسبوك</button>
+      </div>
+      <div id="f-box" style="display:none;border:1px solid var(--c29);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--c90)">
+        <div style="display:flex;align-items:center;gap:8px">
+          <b style="font-size:13px">نتايج فيسبوك</b>
+          <span class="chip" id="f-count">٠</span>
+          <input id="f-min" class="inp mini" type="number" min="0" step="500" placeholder="أقل عدد أعضاء" style="width:118px;display:inline-block" title="مثال: 10000">
+          <label class="dry" style="margin:0"><input type="checkbox" id="f-open"> مفتوح للنشر بس</label>
+          <select id="f-sort" class="mini" style="height:30px;border-radius:8px" title="ترتيب النتايج">
+            <option value="m-desc">الأكبر أعضاء</option>
+            <option value="m-asc">الأصغر أعضاء</option>
+            <option value="n-asc">بالاسم</option>
+          </select>
+          <button id="f-csv" class="btn" style="padding:4px 10px" disabled>تصدير CSV</button>
+          <span class="hintline" id="f-msg" style="margin:0"></span>
+          <button id="f-close" class="btn" style="margin-inline-start:auto;padding:4px 10px">قفل</button>
+        </div>
+        <div id="f-res" style="max-height:230px;overflow:auto;margin-top:6px"></div>
+      </div>
+      <div style="overflow:auto;flex:1">
+        <table class="gt"><thead><tr><th>الجروب</th><th>الرابط</th><th>النشر</th><th></th></tr></thead><tbody id="gtb"></tbody></table>
+      </div>
+      <div class="banner">البحث بيفتح فيسبوك بجلسة الأكونت اللي تختاره وبيقرا اللي ظاهر في نتايج البحث بس — مش بيضيف ولا بينشر لوحده. الإضافة بزرار «ضيف».</div>
+    </div>
+  </section>
+
+  <section id="sec-update" class="sect">
+    <div class="pane" style="max-width:760px">
+      <div class="phead"><h2>التحديثات</h2></div>
+      <div class="urow"><span>الإصدار الحالي</span><b id="s-ver">0.4.5</b></div>
+      <div class="urow"><span>آخر إصدار</span><b id="u-latest">—</b></div>
+      <div class="rowbtns">
+        <button id="u-check" class="btn">تحقق من التحديثات</button>
+        <button id="u-dl" class="btn pri" disabled>نزّل ملف التثبيت</button>
+        <button id="u-folder" class="btn">افتح فولدر البرنامج</button>
+        <button id="u-logbtn" class="btn ghost">سجل التحديث</button>
+      </div>
+      <div id="u-notes" class="hintline" style="margin:0"></div>
+      <div id="u-msg" class="msg"></div>
+      <div class="hintline" style="margin:0">الزرار بينزّل ملف التثبيت في المتصفح، وإنت اللي بتفك الملف وتشغّل Setup. مفيش أي ملف جوه البرنامج بيتغير لوحده، ومفيش إعادة تشغيل تلقائية. الأكونتات والجروبات والإعدادات مش بتتأثر.</div>
+    </div>
+  </section>
+
+  <section id="sec-report" class="sect">
+    <div class="repstats" id="rep-stats"></div>
+    <div class="pane" style="margin-bottom:12px">
+      <div class="phead"><h2>ذاكرة الجروبات</h2><span class="chip" id="gm-count">٠</span></div>
+      <div id="rep-groups" class="hintline"></div>
+    </div>
+    <div class="repgrid">
+      <div class="pane repmatrix">
+        <div class="phead"><h2>الجروبات والأكونتات</h2>
+          <select id="rep-run" class="mini" style="margin-inline-start:auto;height:34px;border-radius:9px"></select>
+        </div>
+        <div id="rep-matrix"></div>
+        <div class="legend">
+          <span><i class="lg done"></i>تم النشر</span>
+          <span><i class="lg held"></i>اتعلّق (الجروب مرة واحدة)</span>
+          <span><i class="lg failed"></i>فشل</span>
+          <span><i class="lg skipped"></i>اتخطى</span>
+          <span><i class="lg none"></i>لسه</span>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="phead"><h2>كل أكونت عمل إيه</h2></div>
+        <div id="rep-accs"></div>
+        <div class="rowbtns"><button id="rep-csv" class="btn">تصدير CSV (يفتح في إكسل)</button><button id="rep-img" class="btn">حفظ صورة</button></div>
+        <div id="rep-msg" class="msg"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="app.js"></script></body></html>

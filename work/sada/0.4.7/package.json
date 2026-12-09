@@ -1,0 +1,10 @@
+{
+  "name": "sada",
+  "productName": "Sada",
+  "version": "0.4.7",
+  "description": "Sada - Arabic Facebook group poster for Windows",
+  "main": "main.js",
+  "author": "WeMarketing4U",
+  "license": "UNLICENSED",
+  "private": true
+}
