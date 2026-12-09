@@ -1,12 +1,11 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.19",
-  "published_at": "2026-12-09T09:58:04.231Z",
-  "notes": "حملة جديدة: اختيار الفاصل الزمني بين كل رسالة ورسالة (من-إلى بالثواني، افتراضي 20-45) بيتحفظ مع الحملة وبيتنفذ فعليًا. وإصلاح اللي كان بيخلي الحملة تقول جاهزة ومفيش حاجة تتبعت: لو الإرسال متوقف الحملة مش بتتجهز وبتقولك دوس تشغيل. والإرسال بقى له سقف 90 ثانية و6 محاولات للرقم اللي مش متصل، والتقرير بيقول سبب كل رسالة وسبب كل اللي لسه في الانتظار. ورقم الإصدار في الواجهة بقى 2.3.19.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.19/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@3c48597540dd83558e6cad7ae444d02b4ba58528/releases/rasel/2.3.19/app.zip",
-  "size": 10767915,
-  "sha256": "6b83fb6b391a55bb0584e34feda47e5dc5f2134d7f9bf3be4a7b3fb28e3cfb33",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.19/Rasel-Setup-2.3.19.zip"
+  "version": "2.3.20",
+  "published_at": "2026-12-09T11:07:12.671Z",
+  "notes": "اصلاح سبب الفشل (رد واتساب كامل + الكود)، تصحيح صيغة الرقم قبل الإرسال، منع بدء الحملة والأرقام مش متصلة، اعادة محاولة واحدة، وعدادات كاملة في التقرير",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.20/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@847d3c2120f8e66a67a2ac06b38087565a562b1a/releases/rasel/2.3.20/app.zip",
+  "size": 10572948,
+  "sha256": "c179e5f6e57fbddf7ad3ea9fa9b2aa029e680aa6174fd29d0ae57ceb0ad8f776"
 }
