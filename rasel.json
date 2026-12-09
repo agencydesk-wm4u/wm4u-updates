@@ -1,11 +1,12 @@
 {
   "product": "rasel",
-  "name": "rasel",
+  "name": "راسل",
   "version": "2.3.18",
   "published_at": "2026-12-09T09:19:07.540Z",
   "notes": "إصلاح السيتاب: كان ممكن يقف عند آخر خطوة بسبب ترميز سكريبت التسطيب، والملف بقى إنجليزي بالكامل والنص العربي بيتكوّن وقت التشغيل. والقسم الجديد «حملة جديدة» والتقرير والسجل التفصيلي زي 2.3.17.",
   "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.18/app.zip",
   "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@6d499fee032e67d4a63666ae4959808642a0b1ef/releases/rasel/2.3.18/app.zip",
   "size": 10765333,
-  "sha256": "0069e496e9dc77767f661ccdc1f418a8983a4e9c64e2b53a42fe8d5660a958a7"
+  "sha256": "0069e496e9dc77767f661ccdc1f418a8983a4e9c64e2b53a42fe8d5660a958a7",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.18/Rasel-Setup-2.3.18.zip"
 }
