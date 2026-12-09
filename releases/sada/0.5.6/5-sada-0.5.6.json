@@ -1,0 +1,12 @@
+{
+  "product": "sada",
+  "name": "صدى",
+  "version": "0.5.6",
+  "published_at": "2026-12-09T13:23:00.000Z",
+  "notes": "متصفح مخفي في الخلفية + زرار اعرض/إخفيه + تراي + إعادة الخطوة ظاهرة لو فيسبوك رفضها وهي مخفية، وفوقهم الأربعة بتوع ٠.٥.٥",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.6/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@be390819052a7afdfaac066ae02313475880b05c/releases/sada/0.5.6/app.zip",
+  "size": 686322,
+  "sha256": "d1ae5e062ebc8818906adeb13ece14a6de13a10deba8c38af1234f2539eb02a0",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.6/Sada-Setup-0.5.6.zip"
+}
