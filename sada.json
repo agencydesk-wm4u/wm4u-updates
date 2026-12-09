@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.4.7",
-  "published_at": "2026-12-09T08:18:46.444Z",
-  "notes": "صدى 0.4.7: الجلب والبحث بيوصلوا لآخر القايمة، ضيف جروب شغال، النشر بهوية الصفحة المعلّمة وبجروباتها بس، كل توقف ليه سبب، تقرير بكل عملية.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.7/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@134c34f8cad745554b6c768838c7a7e11eb11817/releases/sada/0.4.7/app.zip",
-  "size": 623828,
-  "sha256": "5d88e240160b546bbb24730468981ba3eeb71812c5412c1ab24f4790b4224838",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.7/Sada-Setup-0.4.7.zip"
+  "version": "0.4.8",
+  "published_at": "2026-12-09T08:47:47.000Z",
+  "notes": "صدى 0.4.8: اختيار الصفحات بقى بقرار الصفحة نفسها (كل كارت صفحة كان aria-label بتاعه «صورة ملف شخصي» فالصفحة كانت بتتحسب بروفايل)، أزرار حذف للجروبات (حذف صف، تحديد الكل/المفتوح/إلغاء الكل، حذف المحدد أو الكل بتأكيد)، وتصليح فحص الهوية اللي كان بيوقف الجلب والنشر.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.8/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@89a3b0df3b42965be1917dbd7f6551fb4380df17/releases/sada/0.4.8/app.zip",
+  "size": 632098,
+  "sha256": "bf60e1ea24c4e2aeab392417a6eaf6418d8448ade6fb891aed110330227bc3d3",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.8/Sada-Setup-0.4.8.zip"
 }
