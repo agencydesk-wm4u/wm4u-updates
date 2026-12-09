@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.5.1",
-  "published_at": "2026-12-09T09:24:00.000Z",
-  "notes": "إصلاح تعليق جلب الجروبات: سقوف وقت أطول تناسب الصفحات الكبيرة (حتى ١٢٧ جروب)، عدّاد ثواني ظاهر، ورسالة واضحة لو تاب فيسبوك اتقفل. الحذف زي ما هو.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.1/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@b8dced93f6eeedf53a05c4b667f3f2738c9a32c5/releases/sada/0.5.1/app.zip",
-  "size": 635450,
-  "sha256": "b6ba9eedcef5b814ed269da10f5f0a231ed79ec88ad5f97601fa0698d1623058",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.1/Sada-Setup-0.5.1.zip"
+  "version": "0.5.2",
+  "published_at": "2026-12-09T10:00:00.000Z",
+  "notes": "إصلاح وقوف النشر: فشل جروب بيتسجل بسببه والدورة تكمّل على اللي بعده، سقف وقت لكل جروب، وتقرير لكل جروب في تاب النشر.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.2/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@COMMITPLACEHOLDER/releases/sada/0.5.2/app.zip",
+  "size": 640102,
+  "sha256": "ad263d6e4ddc0f252349017d80c512ec824b9bb37eb7416db168863333930157",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.2/Sada-Setup-0.5.2.zip"
 }
