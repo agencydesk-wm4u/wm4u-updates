@@ -1,12 +1,1 @@
-{
-  "product": "sada",
-  "name": "صدى",
-  "version": "0.5.5",
-  "published_at": "2026-12-09T12:35:00.000Z",
-  "notes": "فاصل قابل للتعديل، بحث جروبات جديدة، إيقاف/تشغيل، والاشتراك في المحدد",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.5/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@2336d13ce7da2f4ce2277899e6b2579042b01da8/releases/sada/0.5.5/app.zip",
-  "size": 680514,
-  "sha256": "3c214522ed46c82b2724ac4229a354ed20fc00a0ff0eacb0824b0b69526da382",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.5/Sada-Setup-0.5.5.zip"
-}
+{"version":"0.5.7","url":"https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/sada-0.5.7/app.zip","sha256":"58d674bf4cd7faf95a1a3ec03c9363512c5fa172ab9b9f7c06f44956e794420b","size":688782,"notes":"البوست اللي اتنشر مبقاش يبان فاشل: استنى ٤ ثواني + إعادة قراءة، وتأكيد النشر من الصفحة نفسها، والحالة «مش متأكد» بدل فشل. وفوقها المتصفح المخفي والأربعة بتوع ٠.٥.٥"}
