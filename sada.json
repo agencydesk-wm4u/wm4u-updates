@@ -7,5 +7,6 @@
   "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.7/app.zip",
   "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@134c34f8cad745554b6c768838c7a7e11eb11817/releases/sada/0.4.7/app.zip",
   "size": 623828,
-  "sha256": "5d88e240160b546bbb24730468981ba3eeb71812c5412c1ab24f4790b4224838"
+  "sha256": "5d88e240160b546bbb24730468981ba3eeb71812c5412c1ab24f4790b4224838",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.4.7/Sada-Setup-0.4.7.zip"
 }
