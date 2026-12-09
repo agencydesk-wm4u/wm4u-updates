@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.5.3",
-  "published_at": "2026-12-09T11:13:00.000Z",
-  "notes": "إصلاحات نشر الجروبات: تجربة أشكال متعددة لزر النشر، إغلاق النوافذ المنبثقة وإعادة المحاولة مع تشخيص عند الفشل. تحسين حفظ وإدارة عدة نصوص وإظهار أزرار الحسابات مع التمرير.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.3/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@7656822a2585cfb672e5c0b7ffaeb4fd515870f1/releases/sada/0.5.3/app.zip",
-  "size": 650178,
-  "sha256": "9e96cdf3ae51afc055ea6f977f811aaccf4769b1a1b09e226e02c3282cf18f8b",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.3/Sada-Setup-0.5.3.zip"
+  "version": "0.5.4",
+  "published_at": "2026-12-09T11:57:00.000Z",
+  "notes": "خانة الكتابة في الجروبات: دوس على حاوية اكتب شيئًا ثم الكتابة بإدخال حقيقي جوه محرر فيسبوك مع تأكيد النص من الصفحة، ومفيش حكم مقفول للنشر من غير نص صريح من الصفحة.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.4/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@47414fec4dd395d16a2c603d9f6993e05d2ddfbc/releases/sada/0.5.4/app.zip",
+  "size": 656338,
+  "sha256": "978beacfc0a1e889a8fc94c037de45b06b3a29a2fcaeea66c26b9dba442e7d2a",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.5.4/Sada-Setup-0.5.4.zip"
 }
