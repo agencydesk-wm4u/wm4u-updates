@@ -1,0 +1,11 @@
+{
+  "product": "rasel",
+  "name": "راسل",
+  "version": "2.3.22",
+  "published_at": "2026-12-09T13:28:41.637Z",
+  "notes": "اصلاح شكل كروت الاحصائيات في النظرة العامة: شريط واحد مرتب تحت كل كارت بدل الشرطات المقطوعة في الاركان",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.22/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@cb9a2feccac71059e46e92106b630298a00f8b71/releases/rasel/2.3.22/app.zip",
+  "size": 10576472,
+  "sha256": "ff84be26bcd1a590ea1ec5b4b4db803e30589650429a67ffab91f4678a443993"
+}
