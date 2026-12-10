@@ -89,3 +89,5 @@ jobs:
           "version after the refused update = $after"
           if ($res.ok) { throw "a mismatched payload was accepted" }
           if ($after -ne '2.3.29') { throw "the refused update damaged the live app ($after)" }
+          # the inner powershell.exe exits 9 on a refused update on purpose; that is the pass case here
+          exit 0
