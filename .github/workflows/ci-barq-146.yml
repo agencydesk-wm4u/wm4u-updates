@@ -1,0 +1,34 @@
+name: ci-barq-146
+on:
+  push:
+    paths:
+      - .github/workflows/ci-barq-146.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=10If5AR3VPtx1gubl2x7F5lWrjLnTu_XX&export=download&confirm=t"
+      - name: verify app
+        run: echo "f0ff44b2e6de4147c40f72b7bb875e9cfe6633c37abe1683f2a5656c57707048  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1StYggffb1TidjJpvuanvilieG-knPCRq&export=download&confirm=t"
+      - name: verify setup
+        run: echo "0b561cff560b81eb23185241b9594a01e3b42191311544a8515c61f895d628ed  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p ci-test
+          mv app.zip ci-test/barq-app-1.4.6.zip
+          mv setup.zip ci-test/Barq-Setup-1.4.6.zip
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A ci-test
+          git commit -m "ci-test: barq 1.4.6 app and setup for the windows gate"
+          git pull --rebase origin main
+          git push
