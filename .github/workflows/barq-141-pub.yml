@@ -1,0 +1,51 @@
+name: barq-141-pub
+on:
+  push:
+    paths:
+      - .github/workflows/barq-141-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1gCmU2kJZil2EFggfNkr1HukJmajFZ-hZ&export=download&confirm=t"
+      - name: verify app
+        run: echo "51da381c845467555b05079f86cd394cd2530000c9276aa737ab9885f5f3ceb6  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1KBP8hmCciMRwdO9brlM11Cp2YKi6VQ6Q&export=download&confirm=t"
+      - name: verify setup
+        run: echo "45f5dcbdc3cd622f94ab054fc68646920af799362694ff3a33042ed37e7373e9  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/barq/1.4.1/setup releases/barq/latest
+          mv app.zip releases/barq/1.4.1/app.zip
+          mv setup.zip releases/barq/1.4.1/setup/Barq-Setup-1.4.1.zip
+          cp releases/barq/1.4.1/setup/Barq-Setup-1.4.1.zip releases/barq/latest/Barq-Setup.zip
+      - name: manifest
+        run: |
+          cat > barq.json <<'JSON'
+{
+  "product": "barq",
+  "name": "برق",
+  "version": "1.4.1",
+  "published_at": "2026-12-10T14:00:00+00:00",
+  "notes": "تظبيط الوارد بعد مراجعة التصميم: عدّاد رسايل السيستم اتشال من الوارد خالص، ومكانه بقى «متصل — آخر مزامنة منذ لحظات»، والمستبعدات بقت تتسجل في سجل داخلي في الإعدادات بس. وحالة غير المقروء بقت متسقة: نقطة واسم بولد وزرار «علّم كمقروء»، والعداد بيتحدّث فورًا والحالة بتتحفظ بعد قفل البرنامج. وتلات حالات فراغ منفصلة: اختر رسالة / الوارد فاضي / مفيش نتايج للبحث مع زرار مسح الفلاتر. وشارة غير المقروء بقت في شريط التنقل بس، وزرار الصور بقى «عرض الصور الخارجية»، و«فتح في المتصفح» ظاهر في الإجراءات.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.1/app.zip",
+  "size": 3924448,
+  "sha256": "51da381c845467555b05079f86cd394cd2530000c9276aa737ab9885f5f3ceb6",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+}
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/barq barq.json
+          git commit -m "barq 1.4.1: inbox state consistency, separate empty states, no system-mail counter"
+          git pull --rebase origin main
+          git push
