@@ -43,6 +43,10 @@ on:
         description: 'optional: kill the app, start it again and wait this many seconds, then screenshot + page text (restart test)'
         required: false
         default: ''
+      fill_selector:
+        description: 'optional: exact CSS selector of the input to fill (e.g. input[data-inp=radarKey]) - wins over fill_anchor'
+        required: false
+        default: ''
       package_script:
         description: 'optional: name of a .ps1 inside the package to run after install (e.g. Check-Sada-Window.ps1)'
         required: false
@@ -300,6 +304,7 @@ jobs:
           $pre='${{ inputs.pre_click }}'.Trim()
           $anchor='${{ inputs.fill_anchor }}'.Trim()
           $clickAnchor='${{ inputs.click_anchor }}'.Trim()
+          $sel='${{ inputs.fill_selector }}'.Trim()
           $p=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
           $ok=$false
           for($i=0;$i -lt 40;$i++){ Start-Sleep -Seconds 2; try{ $t=Invoke-RestMethod 'http://127.0.0.1:9222/json/list' -TimeoutSec 3; if($t){$ok=$true;break} }catch{} }
@@ -319,6 +324,7 @@ jobs:
           const preClick = process.argv[5] || '';
           const fillAnchor = process.argv[6] || '';
           const clickAnchor = process.argv[7] || '';
+          const fillSelector = process.argv[8] || '';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
           (async () => {
             const list = await (await fetch('http://127.0.0.1:9222/json/list')).json();
@@ -370,8 +376,9 @@ jobs:
                 const vis = [...document.querySelectorAll('input,textarea')].filter(e => e.offsetParent !== null && !e.disabled && e.type !== 'hidden');
                 const re = new RegExp(${JSON.stringify(keyHint)}, 'i');
                 const anc = ${JSON.stringify(fillAnchor)};
+                const sel = ${JSON.stringify(fillSelector)};
                 const secs = anc ? [...document.querySelectorAll('section,div')].filter(e => e.offsetParent !== null && (e.innerText||'').includes(anc) && e.querySelector('input:not([type=hidden]),textarea')).sort((a,b)=>(a.innerText||'').length-(b.innerText||'').length) : [];
-                const el = (anc && secs[0] ? secs[0].querySelector('input:not([type=hidden]),textarea') : null) || vis.find(e => re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))) || vis[0];
+                const el = (sel ? document.querySelector(sel) : null) || (anc && secs[0] ? secs[0].querySelector('input:not([type=hidden]),textarea') : null) || vis.find(e => re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))) || vis[0];
                 if (!el) return 'NO INPUT FOUND';
                 const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
                 const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
@@ -413,7 +420,7 @@ jobs:
           '@
           Push-Location $wd
           npm install ws --silent --no-audit --no-fund | Out-Null
-          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" "$pre" "$anchor" "$clickAnchor" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" "$pre" "$anchor" "$clickAnchor" "$sel" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
           $rl='${{ inputs.relaunch_seconds }}'.Trim()
           if($rl){
             "relaunch test: killing the app and starting it again, waiting $rl s" | Tee-Object -Append -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
