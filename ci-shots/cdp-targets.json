@@ -1,0 +1,9 @@
+{
+  "description": "",
+  "devtoolsFrontendUrl": "/devtools/inspector.html?ws=127.0.0.1:9222/devtools/page/05F4A1936CA531AA878CEACDDEBCF453",
+  "id": "05F4A1936CA531AA878CEACDDEBCF453",
+  "title": "حارس",
+  "type": "page",
+  "url": "file:///C:/Users/runneradmin/AppData/Local/Hares/resources/app/ui/index.html",
+  "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/05F4A1936CA531AA878CEACDDEBCF453"
+}
