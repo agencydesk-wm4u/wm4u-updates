@@ -1,12 +1,12 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.4.5",
-  "published_at": "2026-12-10T19:27:00+00:00",
-  "notes": "السيتاب بقى بيفك ضغط ملفاته بواجهة الضغط اللي في ويندوز (.NET ZipFile) بدل Expand-Archive، فالتسطيب بيمشي على PowerShell 5.1 اللي على ويندوز ١٠ و١١. ولو فك الضغط فشل لأي سبب، الرسالة بقت بتطبع الخطأ الحقيقي من ويندوز بدل رسالة عامة. زائد سطر «installed to» بقى بيطبع مسار التسطيب الصح بدل مسار فاضي. البرنامج نفسه ما اتغيرش.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.5/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.5/app.zip",
-  "size": 3906718,
-  "sha256": "52c3d1b526413d514d45e8a26909238f7fe80e99788414ade76e20d9d61c1221",
+  "version": "1.4.7",
+  "published_at": "2026-12-10T19:52:00+00:00",
+  "notes": "ملفات التسطيب والتحديث (.bat و.ps1) بقت بنهايات سطور ويندوز (CRLF)، لأن cmd.exe كان بيقطع السطر لما الباكدج يتفك في فولدر جوه فولدر ويطلع «The term install.ps1 is not recognized». زائد فحص في البناء بيرفض أي نسخة فيها سطر LF واحد في الملفات دي. البرنامج نفسه ما اتغيرش.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.7/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.7/app.zip",
+  "size": 3908728,
+  "sha256": "e91e0c63602da5c44ecd9ad98e7bd027335c069b3f2b3fe8e3993605bcb1d1bd",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
 }
