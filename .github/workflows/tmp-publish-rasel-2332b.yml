@@ -1,0 +1,29 @@
+name: tmp-publish-rasel-2332b
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-publish-rasel-2332b.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch the fixed setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1_lneOzb1wy-5Ab5pyg9Na7GcuNP1Poef&export=download&confirm=t"
+      - name: verify the fixed setup
+        run: echo "8408e6c06b90145254623cea5e9a2aa8d7c0b681cefa20a8540857441f94f59d  setup.zip" | sha256sum -c -
+      - name: keep the published app.zip untouched and swap only the setup
+        run: |
+          ls -l releases/rasel/2.3.32/
+          mv setup.zip releases/rasel/2.3.32/Rasel-Setup-2.3.32.zip
+          git add releases/rasel/2.3.32/Rasel-Setup-2.3.32.zip
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git commit -m "rasel 2.3.32 setup: unpack with the .NET zip class and copy with robocopy"
+          git pull --rebase origin main
+          git push
