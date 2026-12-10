@@ -1,12 +1,12 @@
 {
  "product": "rasel",
  "name": "راسل",
- "version": "2.3.30",
- "published_at": "2026-12-10T17:55:00+02:00",
- "notes": "2.3.30: الإرسال مابقاش يستنى فحص الاتصال (كان بيقف لحد 4 دقايق مع 20 رقم قبل أول رسالة)، ونتيجة الإرسال بترجع فورًا فمابقاش يحصل إن واتساب يقبل الرسالة والبرنامج يعلّمها «مش متأكد»، والرسالة غير المؤكدة بقت تمنع أي رسالة تانية لنفس الرقم. الرقم مابقاش يعلق على «بيتصل» للأبد لو فتح الجلسة فشل أو طلب نسخة واتساب علّق، و«توصيل» مابقاش يمسح جلسة سليمة لرقم بيعيد الربط، وفحص اتصال فاشل مرة واحدة مابقاش يوقف رقم شغال. وفي شاشة التحديث: زرار «جرّب التحديث» بيعيد المسار كله، ورجوع تلقائي لو الفولدر الجديد مش مقروء، ورسالة الفشل بتطبع مسار سجل التحديث، والواجهة مابقتش تقول «اتحدّث» لو النسخة اللي شغالة لسه القديمة.",
- "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.30/app.zip",
- "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@b8639c442ee2c123297a4036a36808920dba2e07/releases/rasel/2.3.30/app.zip",
- "size": 10788081,
- "sha256": "65a2383455ebd0c3f1b7123aaa87cfcc50299d020a339c838a82da8c24e31476",
- "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.30/Rasel-Setup-2.3.30.zip"
+ "version": "2.3.31",
+ "published_at": "2026-12-10T19:35:00+02:00",
+ "notes": "2.3.31: تصنيف حظر الإرسال بقى أدق، فـ403/محظور بيتسجّل كـ«محظور» مش «محدود»، وكلمة spam لوحدها مابقتش تعني إن الرقم محدود. وأي إرسال مباشر من شاشة الأرقام بقى بيمر على نفس بوابة الطابور: لو في حملة شغالة أو رسالة غير مؤكدة لنفس الرقم، الإرسال بيتوقف ويقول السبب بدل ما يتبعت بره الطابور. والنسخة الاحتياطية في مسار التحديث بقت مثبّتة على كوميت معروف بدل آخر إصدار، فالتحديث مابيقدرش يسحب نسخة احتياطية مختلفة عن اللي اتختبرت.",
+ "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.31/app.zip",
+ "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@0fa56210228cd67438817ac3dc0d46146dada8bf/releases/rasel/2.3.31/app.zip",
+ "size": 10788829,
+ "sha256": "6b4bfd76a5b79e0d262fea7678e85c895fd77af3bbf0daaa367105b1ae17a0ca",
+ "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.31/Rasel-Setup-2.3.31.zip"
 }
