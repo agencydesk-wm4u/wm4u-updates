@@ -1,0 +1,27 @@
+name: sada-fix-manifest
+on:
+  push:
+    paths:
+      - .github/workflows/sada-fix-manifest.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: download
+        run: curl -fsSL -o man.json "https://drive.usercontent.google.com/download?id=1L2Zm1ktVKSYZwsK8go1b94xnQGbpiER2&export=download&confirm=t"
+      - name: verify
+        run: |
+          echo "da21efebdb28d69f2d523181dfe0bf405d4a5684761a040371b14875e394fa00  man.json" | sha256sum -c -
+          python3 -c "import json;d=json.load(open('man.json'));print('version',d['version']);assert d['version']=='0.6.13'"
+      - name: commit
+        run: |
+          git config user.name "sada-bot"
+          git config user.email "sada-bot@users.noreply.github.com"
+          cp man.json sada.json
+          git add sada.json
+          git commit -m "sada: fix sada.json (stray comma, valid JSON, 0.6.13)"
+          git push
