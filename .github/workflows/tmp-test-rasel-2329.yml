@@ -1,0 +1,91 @@
+name: tmp-test-rasel-2329
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-test-rasel-2329.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  update-from-old-version:
+    runs-on: windows-latest
+    steps:
+      - name: download the published 2.3.29 payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\t | Out-Null
+          curl.exe -fsSL -o C:\t\app.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.29/app.zip"
+          $h = (Get-FileHash C:\t\app.zip -Algorithm SHA256).Hash.ToLower()
+          "payload sha256 = $h"
+          if ($h -ne '66d996af878b355b374b857b6c699de81186ce4e2b8fcd6f3a76f894407d3de7') { throw "payload hash mismatch" }
+      - name: build a 2.3.16 install to update
+        shell: pwsh
+        run: |
+          curl.exe -fsSL -o C:\t\old.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.16/app.zip"
+          New-Item -ItemType Directory -Force -Path C:\t\Rasel\resources\app | Out-Null
+          Expand-Archive -LiteralPath C:\t\old.zip -DestinationPath C:\t\Rasel\resources\app -Force
+          $v = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "installed version before update = $v"
+          if ($v -ne '2.3.16') { throw "the fake install is not 2.3.16" }
+      - name: stage through the app's own updater code (download + size + sha256 + inner version)
+        shell: pwsh
+        run: |
+          Expand-Archive -LiteralPath C:\t\app.zip -DestinationPath C:\t\payload -Force
+          @'
+          const U = require('C:/t/payload/core/updater.js');
+          (async () => {
+            const info = {
+              latest: '2.3.29',
+              url: 'https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.29/app.zip',
+              mirror: '',
+              size: 10587808,
+              sha256: '66d996af878b355b374b857b6c699de81186ce4e2b8fcd6f3a76f894407d3de7'
+            };
+            const st = await U.stage(info, null, p => console.log('progress ' + JSON.stringify(p)));
+            console.log('stage result ' + JSON.stringify(st));
+            if (!st.ok) { console.error('STAGE FAILED: ' + st.error); process.exit(2); }
+            const fs = require('fs');
+            if (!fs.existsSync(st.script)) { console.error('no apply.ps1 in the staged update'); process.exit(3); }
+            console.log('staged dir ' + st.dir);
+            console.log('staged script ' + st.script);
+          })().catch(e => { console.error('STAGE THREW: ' + (e && e.message)); process.exit(4); });
+          '@ | Set-Content -LiteralPath C:\t\stage.js -Encoding UTF8
+          node C:\t\stage.js
+          if ($LASTEXITCODE -ne 0) {
+            "---- diagnostic ----"
+            $d = Join-Path $env:TEMP 'Rasel-update\2.3.29'
+            "temp dir exists: $(Test-Path $d)"
+            if (Test-Path $d) { Get-ChildItem $d -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 25 -ExpandProperty FullName }
+            throw "staging failed with code $LASTEXITCODE"
+          }
+      - name: run the update script (this is the step that swaps resources\app)
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:TEMP 'Rasel-update\2.3.29'
+          "staged folder: $dir"
+          if (-not (Test-Path (Join-Path $dir 'apply.ps1'))) { throw "apply.ps1 missing in $dir" }
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $dir 'apply.ps1') -SourceDir $dir -InstallDir C:\t\Rasel -ResultPath C:\t\result.json -Version 2.3.29 -LogPath C:\t\log.txt -WaitPid 0
+          "exit code = $LASTEXITCODE"
+          "----- update log -----"
+          Get-Content C:\t\log.txt
+          "----- result.json -----"
+          Get-Content C:\t\result.json
+          $after = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "version after the swap = $after"
+          if ($after -ne '2.3.29') { throw "the live app folder is still $after" }
+          $res = Get-Content C:\t\result.json -Raw | ConvertFrom-Json
+          if (-not $res.ok) { throw "the script reported failure: $($res.message)" }
+          if (-not (Test-Path C:\t\Rasel\resources\app\core\sched.js)) { throw "the new app folder is missing core\sched.js" }
+      - name: the guard must refuse a payload that does not match the manifest version
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:TEMP 'Rasel-update\2.3.29'
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $dir 'apply.ps1') -SourceDir $dir -InstallDir C:\t\Rasel -ResultPath C:\t\result2.json -Version 9.9.9 -LogPath C:\t\log2.txt -WaitPid 0
+          "guard exit code = $LASTEXITCODE"
+          Get-Content C:\t\log2.txt
+          $res = Get-Content C:\t\result2.json -Raw | ConvertFrom-Json
+          "guard result ok = $($res.ok) code = $($res.code)"
+          $after = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "version after the refused update = $after"
+          if ($res.ok) { throw "a mismatched payload was accepted" }
+          if ($after -ne '2.3.29') { throw "the refused update damaged the live app ($after)" }
