@@ -77,40 +77,16 @@ jobs:
           if(Test-Path "$env:RUNNER_TEMP\setup-err.txt"){ Get-Content "$env:RUNNER_TEMP\setup-err.txt" -Tail 20 | ForEach-Object { Note $_ } }
           $log="$env:LOCALAPPDATA\$($m.l)-setup.log"
           if(Test-Path $log){ Note "--- $log (full) ---"; Get-Content $log | ForEach-Object { Note $_ } }
-          $mode='installer'
-          if($p.ExitCode -ne 0){
-            Note "the installer failed - falling back to a direct layout"
-            Note "PowerShell $($PSVersionTable.PSVersion)"
-            Note ("free space on D: " + [math]::Round((Get-PSDrive D).Free/1MB) + " MB")
-            $mode='manual'
-          }
-          if($mode -eq 'manual'){
-            $dir=$m.d; New-Item -ItemType Directory -Force $dir | Out-Null
-            $ev='45.6.1'
-            $mm=[regex]::Match((Get-Content $bat -Raw), 'electron-v([0-9.]+)-win32')
-            if($mm.Success){ $ev=$mm.Groups[1].Value }
-            $rt="$env:TEMP\electron-v$ev-win32-x64.zip"
-            if(-not(Test-Path $rt)){ curl.exe -fsSL -o $rt "https://github.com/electron/electron/releases/download/v$ev/electron-v$ev-win32-x64.zip" }
-            Note ("runtime zip: " + (Get-Item $rt).Length + " bytes (electron $ev)")
-            Note ("runtime unpack via " + (Unzip $rt $dir))
-            $appDir=Join-Path $dir 'resources\app'; Remove-Item $appDir -Recurse -Force -ErrorAction SilentlyContinue
-            New-Item -ItemType Directory -Force $appDir | Out-Null
-            $appZip=Join-Path $pkg 'app.zip'
-            if(Test-Path $appZip){ Note ("app unpack via " + (Unzip $appZip $appDir)) }
-            elseif(Test-Path (Join-Path $pkg 'app')){ Copy-Item (Join-Path $pkg 'app\*') $appDir -Recurse -Force; Note "app folder copied" }
-            else { throw 'the package carries no app payload' }
-            Copy-Item (Join-Path $dir 'electron.exe') (Join-Path $dir $m.e) -Force
-            Note "manual layout ready: $dir"
-          }
+          $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8
           $exe=Join-Path $m.d $m.e
           if(-not(Test-Path $exe)){ $exe=(Get-ChildItem $m.d -Filter '*.exe' -ErrorAction SilentlyContinue | Where-Object {$_.Name -notmatch '^(electron|unins)'} | Select-Object -First 1).FullName }
-          if(-not $exe -or -not(Test-Path $exe)){ throw "the program was not installed under $($m.d)" }
+          if(-not $exe -or -not(Test-Path $exe)){ $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8; throw "the program was not installed under $($m.d)" }
           Note "installed: $exe"
           $pj=Join-Path $m.d 'resources\app\package.json'
           if(Test-Path $pj){ Note ("installed version = " + ((Get-Content $pj -Raw|ConvertFrom-Json).version)) }
           "SMOKE_EXE=$exe"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
           "SMOKE_PROG=$prog"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
-          "SMOKE_MODE=$mode"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "SMOKE_MODE=installer"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
           $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8
       - name: Launch it and take a real screenshot of the window
         shell: pwsh
@@ -217,7 +193,8 @@ jobs:
             const grab = async (path) => { const s = await send('Page.captureScreenshot', {format: 'png'});
               if (s.result && s.result.data) { fs.writeFileSync(path, Buffer.from(s.result.data, 'base64')); console.log('saved ' + path + ' ' + fs.statSync(path).size + ' bytes'); }
               else console.log('no image for ' + path); };
-            const pageText = () => evalJs("(document.body ? document.body.innerText : '').split(String.fromCharCode(10)).join(' | ').slice(0,400)");
+            const pageText = () => evalJs("(document.body ? document.body.innerText : '').split(String.fromCharCode(10)).join(' | ').slice(0,4000)");
+            const uMsg = () => evalJs("(() => { const e = document.querySelector('#u-msg'); return e ? (e.innerText||'').trim() : 'NO #u-msg'; })()");
             await send('Page.enable'); await send('Runtime.enable');
             await sleep(3000);
             await grab(out);
@@ -252,6 +229,7 @@ jobs:
               await sleep(20000);
               await grab(out.replace('.png', '-after' + n + '.png'));
               console.log('page text after click ' + n + ': ' + await pageText());
+              console.log('update pane message after click ' + n + ': ' + await uMsg());
             }
             if (logs.length) console.log(logs.slice(-40).join(String.fromCharCode(10)));
             ws.close();
@@ -283,3 +261,4 @@ jobs:
           git status --short
           git commit -m "windows smoke: ${{ inputs.program }} ${{ inputs.version }} (run ${{ github.run_number }})"
           git push -u origin "ci/smoke-${{ github.run_id }}"
+
