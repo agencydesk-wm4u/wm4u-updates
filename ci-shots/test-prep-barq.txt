@@ -1,0 +1,2 @@
+TEST-ONLY: pointing the app update manifest at https://drive.usercontent.google.com/download?id=12OWZfqwDFXl9skgAJJYi7b8l-sDK4pTZ&export=download&confirm=t - the real channel is not touched
+TEST-ONLY: manifest line now = const MANIFESTS = ['https://drive.usercontent.google.com/download?id=12OWZfqwDFXl9skgAJJYi7b8l-sDK4pTZ&export=download&confirm=t'];
