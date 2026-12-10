@@ -19,8 +19,12 @@ on:
         description: 'seconds after launch before the screenshot'
         required: true
         default: '25'
+      fill_text:
+        description: 'optional: text to type into the first visible input inside the app (e.g. a serial key)'
+        required: false
+        default: ''
       click_text:
-        description: 'optional: click the button carrying this text inside the app, then shoot again'
+        description: 'optional: button labels to click inside the app, in order, comma separated; a screenshot after each'
         required: false
         default: ''
 permissions:
@@ -169,23 +173,26 @@ jobs:
           $rep -join "`n" | Set-Content "$shots\report-$env:SMOKE_PROG.txt" -Encoding UTF8
           $rep | Write-Host
           if(-not $p.HasExited){Stop-Process -Id $p.Id -Force}
-      - name: Capture the app's own render, and click inside it if asked
+      - name: Capture the app's own render, and drive it if asked
         shell: pwsh
         run: |
           $ErrorActionPreference='Continue'
           $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"
-          $click='${{ inputs.click_text }}'.Trim()
+          $fill='${{ inputs.fill_text }}'.Trim()
+          $clicks='${{ inputs.click_text }}'.Trim()
           $p=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
           $ok=$false
           for($i=0;$i -lt 40;$i++){ Start-Sleep -Seconds 2; try{ $t=Invoke-RestMethod 'http://127.0.0.1:9222/json/list' -TimeoutSec 3; if($t){$ok=$true;break} }catch{} }
-          if(-not $ok){ "the app never opened a debug port"; exit 0 }
+          if(-not $ok){ "the app never opened a debug port" | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"; exit 0 }
           $t | ConvertTo-Json -Depth 5 | Set-Content "$shots\cdp-targets.json" -Encoding UTF8
           $wd="$env:RUNNER_TEMP\cdp"; New-Item -ItemType Directory -Force $wd|Out-Null
           Set-Content "$wd\shot.js" @'
           const fs = require('fs');
           const WebSocket = require('ws');
           const out = process.argv[2];
-          const clickText = process.argv[3] || '';
+          const fillText = process.argv[3] || '';
+          const clickList = (process.argv[4] || '').split(',').map(s => s.trim()).filter(Boolean);
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
           (async () => {
             const list = await (await fetch('http://127.0.0.1:9222/json/list')).json();
             const page = list.find(t => t.type === 'page') || list[0];
@@ -196,34 +203,54 @@ jobs:
             let id = 0; const wait = new Map(); const logs = [];
             ws.on('message', d => { const m = JSON.parse(d);
               if (m.id && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id); }
-              if (m.method === 'Runtime.consoleAPICalled') logs.push('console: ' + (m.params.args||[]).map(a=>a.value).join(' '));
+              if (m.method === 'Runtime.consoleAPICalled') logs.push('console: ' + (m.params.args||[]).map(a => a.value).join(' '));
               if (m.method === 'Runtime.exceptionThrown') logs.push('EXCEPTION: ' + JSON.stringify(m.params.exceptionDetails && m.params.exceptionDetails.text));
             });
             const send = (method, params) => new Promise(res => { const i = ++id; wait.set(i, res); ws.send(JSON.stringify({id: i, method, params: params || {}})); });
-            await send('Page.enable'); await send('Runtime.enable');
+            const evalJs = async (expr) => { const r = await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); return (r.result && r.result.result && r.result.result.value); };
             const grab = async (path) => { const s = await send('Page.captureScreenshot', {format: 'png'});
               if (s.result && s.result.data) { fs.writeFileSync(path, Buffer.from(s.result.data, 'base64')); console.log('saved ' + path + ' ' + fs.statSync(path).size + ' bytes'); }
               else console.log('no image for ' + path); };
+            const pageText = () => evalJs("(document.body ? document.body.innerText : '').split(String.fromCharCode(10)).join(' | ').slice(0,400)");
+            await send('Page.enable'); await send('Runtime.enable');
+            await sleep(3000);
             await grab(out);
-            if (clickText) {
-              const r = await send('Runtime.evaluate', { expression:
-                `(() => { const want = ${JSON.stringify(clickText)};
-                   const els = [...document.querySelectorAll('button,a,[role=button],div,span')];
-                   const hit = els.filter(e => (e.innerText||'').includes(want) && e.offsetParent !== null)
-                                 .sort((a,b) => (a.innerText||'').length - (b.innerText||'').length)[0];
-                   if (!hit) return 'NOT FOUND';
-                   hit.click(); return 'clicked: ' + (hit.innerText||'').trim().slice(0,60); })()`, returnByValue: true });
-              console.log('click -> ' + JSON.stringify(r.result && r.result.result && r.result.result.value));
-              await new Promise(r2 => setTimeout(r2, 12000));
-              await grab(out.replace('.png', '-after-click.png'));
+            console.log('page text: ' + await pageText());
+            if (fillText) {
+              const r = await evalJs(`(() => { const t = ${JSON.stringify(fillText)};
+                const el = [...document.querySelectorAll('input,textarea')].filter(e => e.offsetParent !== null && !e.disabled && e.type !== 'hidden')[0];
+                if (!el) return 'NO INPUT FOUND';
+                const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+                const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
+                el.focus(); setter.call(el, t);
+                el.dispatchEvent(new Event('input', {bubbles: true}));
+                el.dispatchEvent(new Event('change', {bubbles: true}));
+                return 'typed into the input, value length ' + (el.value || '').length; })()`);
+              console.log('fill -> ' + r);
+              await sleep(1500);
+              await grab(out.replace('.png', '-filled.png'));
             }
-            if (logs.length) console.log(logs.slice(-40).join('\n'));
+            let n = 0;
+            for (const label of clickList) {
+              n++;
+              const r = await evalJs(`(() => { const want = ${JSON.stringify(label)};
+                const els = [...document.querySelectorAll('button,a,[role=button],div,span')];
+                const hit = els.filter(e => (e.innerText||'').includes(want) && e.offsetParent !== null)
+                               .sort((a,b) => (a.innerText||'').length - (b.innerText||'').length)[0];
+                if (!hit) return 'NOT FOUND: ' + want;
+                hit.click(); return 'clicked: ' + (hit.innerText||'').trim().slice(0,60); })()`);
+              console.log('click ' + n + ' (' + label + ') -> ' + r);
+              await sleep(20000);
+              await grab(out.replace('.png', '-after' + n + '.png'));
+              console.log('page text after click ' + n + ': ' + await pageText());
+            }
+            if (logs.length) console.log(logs.slice(-40).join(String.fromCharCode(10)));
             ws.close();
           })().catch(e => { console.log('ERR ' + (e && e.message)); process.exit(0); });
           '@
           Push-Location $wd
           npm install ws --silent --no-audit --no-fund | Out-Null
-          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$click"
+          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
           Pop-Location
           if(-not $p.HasExited){Stop-Process -Id $p.Id -Force}
       - uses: actions/upload-artifact@v4
@@ -243,6 +270,7 @@ jobs:
           git config user.name 'WM4U CI'
           git config user.email 'ci@wemarketing4u.com'
           git checkout -b "ci/smoke-${{ github.run_id }}"
-          git add -A ci-shots setup-out.txt
+          git add -A ci-shots
+          git status --short
           git commit -m "windows smoke: ${{ inputs.program }} ${{ inputs.version }} (run ${{ github.run_number }})"
           git push -u origin "ci/smoke-${{ github.run_id }}"
