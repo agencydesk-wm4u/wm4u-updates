@@ -1,0 +1,53 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.9-setup.zip  (557430 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\radar\Radar 2.0.9-setup  (spaces = True)
+  \Radar-2.0.9\app.zip  548972
+  \Radar-2.0.9\install.ps1  24231
+  \Radar-2.0.9\README.txt  3955
+  \Radar-2.0.9\Setup-Radar.bat  144
+  \Radar-2.0.9\Update-Radar.bat  153
+setup script: C:\Users\runneradmin\Downloads\radar\Radar 2.0.9-setup\Radar-2.0.9\Setup-Radar.bat
+setup exit code = 0
+
+[1/10] Closing the program if it is open
+      ok
+
+[2/10] Checking the package files
+      app.zip 0.5 MB
+
+[3/10] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Radar.new
+
+[4/10] Getting the Electron runtime (about 150 MB)
+      downloading from https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-win32-x64.zip
+      download error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+      that copy did not match the expected size and hash
+      downloading from https://cdn.npmmirror.com/binaries/electron/45.6.1/electron-v45.6.1-win32-x64.zip
+      download error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+      that copy did not match the expected size and hash
+
+  [FAILED] Setup stopped at step 4 of 10: the Electron runtime could not be downloaded and verified.
+  What to do: Check the internet connection, then run Setup again. Nothing on your PC was changed.
+  The previous installation was not changed.
+--- C:\Users\runneradmin\AppData\Local\Radar-setup.log (full) ---
+[20:22:08] 
+[20:22:08] [1/10] Closing the program if it is open
+[20:22:09]       ok
+[20:22:09] 
+[20:22:09] [2/10] Checking the package files
+[20:22:09]       app.zip 0.5 MB
+[20:22:09] 
+[20:22:09] [3/10] Preparing the install folder
+[20:22:09]       C:\Users\runneradmin\AppData\Local\Radar.new
+[20:22:09] 
+[20:22:09] [4/10] Getting the Electron runtime (about 150 MB)
+[20:22:09]       downloading from https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-win32-x64.zip
+[20:22:09]       download error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+[20:22:09]       that copy did not match the expected size and hash
+[20:22:09]       downloading from https://cdn.npmmirror.com/binaries/electron/45.6.1/electron-v45.6.1-win32-x64.zip
+[20:22:09]       download error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+[20:22:09]       that copy did not match the expected size and hash
+[20:22:09] 
+[20:22:09]   [FAILED] Setup stopped at step 4 of 10: the Electron runtime could not be downloaded and verified.
+[20:22:09]   What to do: Check the internet connection, then run Setup again. Nothing on your PC was changed.
+[20:22:09]   The previous installation was not changed.
