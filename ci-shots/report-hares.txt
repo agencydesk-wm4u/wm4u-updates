@@ -1,0 +1,13 @@
+first window: 196918|1|1196x728|‫حارس‬ ; 196946|0|0x0| ; 196712|0|768x519| ; 393286|0|0x0| ; 262638|0|0x0|MSCTFIME UI ; 327790|0|0x0|Default IME
+windows after settle: 196918|1|1196x728|‫حارس‬ ; 196946|0|0x0| ; 196712|0|768x519| ; 393286|0|0x0| ; 262638|0|0x0|MSCTFIME UI ; 327790|0|0x0|Default IME
+alive=True
+window shot ok=True mean_brightness=20.48 window=196918|1|1196x728|‫حارس‬
+desktop shot written
+update-block.json exists = False
+
+  Id ProcessName     MainWindowTitle
+  -- -----------     ---------------
+3312 Hares           ‫حارس‬
+6200 WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
