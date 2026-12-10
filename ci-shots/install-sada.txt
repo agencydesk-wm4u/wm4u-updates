@@ -1,0 +1,322 @@
+package: https://drive.google.com/uc?export=download&id=1OztyPGSYFrGhSWd8iPf4uqAhH_qBsSxQ  (416378 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\sada test  (spaces = True)
+  \app.zip  403411
+  \Check-Sada-Window.ps1  3485
+  \install.ps1  32892
+  \README.txt  873
+  \Setup-Sada.bat  4407
+  \Update-Sada.bat  1104
+setup script: C:\Users\runneradmin\Downloads\sada test\Setup-Sada.bat
+setup exit code = 0
+      shortcut x86 Native Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut x86_x64 Cross Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut Application Verifier (X64).lnk -> C:\Windows\System32\appverif.exe
+      shortcut Application Verifier (WOW).lnk -> C:\Windows\SysWOW64\appverif.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\debugger.chm
+      shortcut Global Flags (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\gflags.exe
+      shortcut WinDbg (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\windbg.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\debugger.chm
+      shortcut Global Flags (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\gflags.exe
+      shortcut WinDbg (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\windbg.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\debugger.chm
+      shortcut Global Flags (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\gflags.exe
+      shortcut WinDbg (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\windbg.exe
+      shortcut Windows App Cert Kit.lnk -> C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcertui.exe
+      shortcut GPUView.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\gpuview\GPUView.exe
+      shortcut Windows Performance Analyzer.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\wpa.exe
+      shortcut Windows Performance Recorder.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\WPRUI.exe
+      shortcut Documentation for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsDocumentation.url
+      shortcut Documentation for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsDocumentation.url
+      shortcut Sample Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsSamples.url
+      shortcut Sample UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsSamples.url
+      shortcut Tools for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsToolsDocumentation.url
+      shortcut Tools for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsToolsDocumentation.url
+      shortcut Windows Software Development Kit.lnk -> C:\Windows\explorer.exe
+      shortcut Windows PowerShell ISE 5.1 (x86).lnk -> C:\Windows\syswow64\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+      shortcut Windows PowerShell ISE 5.1.lnk -> C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+      shortcut DTF Documentation.lnk -> C:\Windows\Installer\{6FF12BB3-1207-4575-B263-642D44C019A7}\WixSetupIcons.ico
+      shortcut MSI SDK Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+      shortcut WiX Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+      shortcut Firefox.lnk -> C:\Program Files\Mozilla Firefox\firefox.exe
+      shortcut Google Chrome.lnk -> C:\Program Files\Google\Chrome\Application\chrome.exe
+      shortcut Microsoft Edge.lnk -> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+      shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+      shortcut Unity Hub.lnk -> C:\Program Files\Unity Hub\Unity Hub.exe
+      no installed copy found: this will be a fresh install
+
+[3/9] Checking the package files
+      app.zip 0.4 MB
+
+[4/9] Unpacking the program files
+      appStage = C:\Users\RUNNER~1\AppData\Local\Temp\sada-app-194610
+      appZip = C:\Users\runneradmin\Downloads\sada test\app.zip
+      installRoot = C:\Users\runneradmin\AppData\Local\Sada
+      stageFolder = C:\Users\runneradmin\AppData\Local\Sada.new
+      36 program files ready
+      version in this package: 0.6.18
+
+[5/9] Preparing the program runtime
+      electron.exe in place
+      Sada.exe in place (its own process name)
+
+[6/9] Installing the program files
+      appStage = C:\Users\RUNNER~1\AppData\Local\Temp\sada-app-194610
+      installRoot = C:\Users\runneradmin\AppData\Local\Sada
+      stageFolder = C:\Users\runneradmin\AppData\Local\Sada.new
+      appDest = C:\Users\runneradmin\AppData\Local\Sada.new\resources\app
+      36 files copied into the install folder
+      36 files in the install folder
+      removed an empty leftover folder
+      payload check: 4 of 4 expected files are in place
+      installed to C:\Users\runneradmin\AppData\Local\Sada
+
+[7/9] Desktop shortcut
+      shortcut points to C:\Users\runneradmin\AppData\Local\Sada\Sada.exe
+
+[8/9] Windows notification identity
+      Start Menu shortcut carries the id com.wemarketing4u.sada
+
+[9/9] Done
+      installRoot = C:\Users\runneradmin\AppData\Local\Sada
+      logPath = C:\Users\runneradmin\AppData\Local\Sada-setup.log
+
+  Sada 0.6.18 installed at C:\Users\runneradmin\AppData\Local\Sada - the version that opens now: 0.6.18
+  اتصطّبت Sada 0.6.18 في C:\Users\runneradmin\AppData\Local\Sada — النسخة اللي هتفتح دلوقتي: 0.6.18
+  Data folder (kept on every update): %APPDATA%\Sada
+  Full log: C:\Users\runneradmin\AppData\Local\Sada-setup.log
+
+ Setup finished. Open "Sada" from the Desktop.
+ The program always installs to the same folder, so this shortcut keeps working on every update.
+Press any key to continue . . . 
+
+#=#=#                                                                          
+                                                                           0.0%
+#######                                                                    9.9%
+###################                                                       26.5%
+##############################                                            41.9%
+######################################                                    53.6%
+####################################################                      72.7%
+################################################################          90.2%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\Sada-setup.log (full) ---
+
+===== Sada setup v0.6.17 started Thu 12/10/2026 19:46:05.40 =====
+[19:46:10] 
+[19:46:10] [1/9] Closing Sada if it is open
+[19:46:10]       running on PowerShell 5.1.26100.33822 (Desktop, 64-bit)
+[19:46:11]       ok
+[19:46:11] 
+[19:46:11] [2/9] Looking for installed copies on this PC
+[19:46:11]       scanning C:\Users\runneradmin\AppData\Local
+[19:46:11]       scanning C:\Program Files
+[19:46:15]       scanning C:\Program Files (x86)
+[19:46:18]       scanning C:\Users\runneradmin\AppData\Roaming
+[19:46:18]       shortcut Administrative Tools.lnk -> C:\Windows\system32\control.exe
+[19:46:18]       shortcut LiveCaptions.lnk -> C:\Windows\system32\LiveCaptions.exe
+[19:46:18]       shortcut Magnify.lnk -> C:\Windows\system32\magnify.exe
+[19:46:18]       shortcut Narrator.lnk -> C:\Windows\system32\narrator.exe
+[19:46:18]       shortcut On-Screen Keyboard.lnk -> C:\Windows\system32\osk.exe
+[19:46:18]       shortcut VoiceAccess.lnk -> C:\Windows\system32\voiceaccess.exe
+[19:46:18]       shortcut Command Prompt.lnk -> C:\Windows\system32\cmd.exe
+[19:46:18]       shortcut Windows PowerShell 5.1 (x86).lnk -> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+[19:46:18]       shortcut Windows PowerShell 5.1.lnk -> C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+[19:46:18]       shortcut Azure Arc Setup.lnk -> C:\Windows\AzureArcSetup\ArcSetup\AzureArcSetup.exe
+[19:46:18]       shortcut Blend for Visual Studio.lnk -> C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\Blend.exe
+[19:46:18]       shortcut Calculator.lnk -> C:\Windows\system32\win32calc.exe
+[19:46:18]       shortcut Firefox Private Browsing.lnk -> C:\Program Files\Mozilla Firefox\private_browsing.exe
+[19:46:18]       shortcut Firefox.lnk -> C:\Program Files\Mozilla Firefox\firefox.exe
+[19:46:18]       shortcut Google Chrome.lnk -> C:\Program Files\Google\Chrome\Application\chrome.exe
+[19:46:18]       shortcut Microsoft Edge.lnk -> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[19:46:18]       shortcut Microsoft Web Platform Installer.lnk -> C:\Program Files\Microsoft\Web Platform Installer\WebPlatformInstaller.exe
+[19:46:18]       shortcut Notepad.lnk -> C:\Windows\system32\notepad.exe
+[19:46:18]       shortcut Paint.lnk -> C:\Windows\system32\mspaint.exe
+[19:46:18]       shortcut Server Manager.lnk -> C:\Windows\system32\ServerManager.exe
+[19:46:18]       shortcut Snipping Tool.lnk -> C:\Windows\system32\SnippingTool.exe
+[19:46:18]       shortcut Unity Hub.lnk -> C:\Program Files\Unity Hub\Unity Hub.exe
+[19:46:18]       shortcut Visual Studio Installer.lnk -> C:\Program Files (x86)\Microsoft Visual Studio\Installer\setup.exe
+[19:46:18]       shortcut Visual Studio.lnk -> C:\Program Files\Microsoft Visual Studio\18\Enterprise\Common7\IDE\devenv.exe
+[19:46:18]       shortcut Windows Admin Center Setup.lnk -> C:\Windows\WindowsAdminCenterSetup\WindowsAdminCenterSetup.exe
+[19:46:18]       shortcut WSL Settings.lnk -> C:\Program Files\WSL\wslsettings\wslsettings.exe
+[19:46:18]       shortcut WSL.lnk -> C:\Program Files\WSL\wsl.exe
+[19:46:18]       shortcut 7-Zip File Manager.lnk -> C:\Program Files\7-Zip\7zFM.exe
+[19:46:18]       shortcut 7-Zip Help.lnk -> C:\Program Files\7-Zip\7-zip.chm
+[19:46:18]       shortcut Remote Desktop Connection.lnk -> C:\Windows\system32\mstsc.exe
+[19:46:18]       shortcut Steps Recorder.lnk -> C:\Windows\system32\psr.exe
+[19:46:18]       shortcut Windows Media Player Legacy.lnk -> C:\Program Files (x86)\Windows Media Player\wmplayer.exe
+[19:46:18]       shortcut XPS Viewer.lnk -> C:\Windows\system32\xpsrchvw.exe
+[19:46:18]       shortcut Character Map.lnk -> C:\Windows\system32\charmap.exe
+[19:46:18]       shortcut Windows Server Backup.lnk -> C:\Windows\system32\wbadmin.msc
+[19:46:18]       shortcut Component Services.lnk -> C:\Windows\system32\comexp.msc
+[19:46:18]       shortcut Computer Management.lnk -> C:\Windows\system32\compmgmt.msc
+[19:46:18]       shortcut dfrgui.lnk -> C:\Windows\system32\dfrgui.exe
+[19:46:18]       shortcut Disk Cleanup.lnk -> C:\Windows\system32\cleanmgr.exe
+[19:46:18]       shortcut Event Viewer.lnk -> C:\Windows\system32\eventvwr.msc
+[19:46:18]       shortcut iSCSI Initiator.lnk -> C:\Windows\system32\iscsicpl.exe
+[19:46:18]       shortcut Memory Diagnostics Tool.lnk -> C:\Windows\system32\MdSched.exe
+[19:46:18]       shortcut ODBC Data Sources (32-bit).lnk -> C:\Windows\syswow64\odbcad32.exe
+[19:46:18]       shortcut ODBC Data Sources (64-bit).lnk -> C:\Windows\system32\odbcad32.exe
+[19:46:18]       shortcut Performance Monitor.lnk -> C:\Windows\system32\perfmon.msc
+[19:46:18]       shortcut RecoveryDrive.lnk -> C:\Windows\system32\RecoveryDrive.exe
+[19:46:18]       shortcut Registry Editor.lnk -> C:\Windows\regedit.exe
+[19:46:18]       shortcut Resource Monitor.lnk -> C:\Windows\system32\perfmon.exe
+[19:46:18]       shortcut Security Configuration Management.lnk -> C:\Windows\system32\secpol.msc
+[19:46:18]       shortcut Server Manager.lnk -> C:\Windows\system32\ServerManager.exe
+[19:46:18]       shortcut services.lnk -> C:\Windows\system32\services.msc
+[19:46:18]       shortcut System Configuration.lnk -> C:\Windows\system32\msconfig.exe
+[19:46:18]       shortcut System Information.lnk -> C:\Windows\system32\msinfo32.exe
+[19:46:18]       shortcut Task Scheduler.lnk -> C:\Windows\system32\taskschd.msc
+[19:46:18]       shortcut Windows Defender Firewall with Advanced Security.lnk -> C:\Windows\system32\WF.msc
+[19:46:18]       shortcut Windows Server Backup.lnk -> C:\Windows\system32\wbadmin.msc
+[19:46:18]       shortcut Anaconda PowerShell Prompt.lnk -> C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+[19:46:18]       shortcut Anaconda Prompt.lnk -> C:\Windows\System32\cmd.exe
+[19:46:18]       shortcut Azure Cosmos DB Emulator.lnk -> C:\Program Files\Azure Cosmos DB Emulator\Microsoft.Azure.Cosmos.Emulator.exe
+[19:46:18]       shortcut CMake (cmake-gui).lnk -> C:\Program Files\CMake\bin\cmake-gui.exe
+[19:46:18]       shortcut CMake Documentation.lnk -> C:\Program Files\CMake\doc\cmake\html\index.html
+[19:46:18]       shortcut Uninstall CMake.lnk -> C:\Windows\SysWOW64\msiexec.exe
+[19:46:18]       shortcut Git Bash.lnk -> C:\Program Files\Git\git-bash.exe
+[19:46:18]       shortcut Git CMD.lnk -> C:\Program Files\Git\git-cmd.exe
+[19:46:18]       shortcut Git GUI.lnk -> C:\Program Files\Git\cmd\git-gui.exe
+[19:46:18]       shortcut Git Release Notes.lnk -> C:\Program Files\Git\ReleaseNotes.html
+[19:46:18]       shortcut ImageMagick Web Pages.lnk -> C:\Program Files\ImageMagick-7.1.2-Q16-HDRI\index.html
+[19:46:18]       shortcut Inno Setup Compiler.lnk -> C:\Program Files (x86)\Inno Setup 6\Compil32.exe
+[19:46:18]       shortcut Inno Setup Documentation (Dark).lnk -> C:\Program Files (x86)\Inno Setup 6\ISetup-dark.chm
+[19:46:18]       shortcut Inno Setup Documentation.lnk -> C:\Program Files (x86)\Inno Setup 6\ISetup.chm
+[19:46:18]       shortcut Inno Setup Example Scripts.lnk -> C:\Program Files (x86)\Inno Setup 6\Examples
+[19:46:18]       shortcut Inno Setup FAQ.lnk -> C:\Program Files (x86)\Inno Setup 6\isfaq.url
+[19:46:18]       shortcut Inno Setup Revision History.lnk -> C:\Program Files (x86)\Inno Setup 6\whatsnew.htm
+[19:46:18]       shortcut Uninstall.lnk -> C:\Program Files\LLVM\Uninstall.exe
+[19:46:18]       shortcut MySQL 8.4 Command Line Client - Unicode.lnk -> C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe
+[19:46:18]       shortcut MySQL 8.4 Command Line Client.lnk -> C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe
+[19:46:18]       shortcut MySQL 8.4 Configurator.lnk -> C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql_configurator.exe
+[19:46:18]       shortcut Install Additional Tools for Node.js.lnk -> C:\Windows\System32\cmd.exe
+[19:46:18]       shortcut Node.js command prompt.lnk -> C:\Windows\System32\cmd.exe
+[19:46:18]       shortcut Node.js.lnk -> C:\Program Files\nodejs\node.exe
+[19:46:18]       shortcut Uninstall Node.js.lnk -> C:\Windows\SysWOW64\msiexec.exe
+[19:46:18]       shortcut Uninstall OpenSSL.lnk -> C:\Program Files\OpenSSL\unins000.exe
+[19:46:18]       shortcut Win64 OpenSSL Command Prompt.lnk -> C:\Program Files\OpenSSL\start.bat
+[19:46:18]       shortcut Application Stack Builder.lnk -> C:\Program Files\PostgreSQL\17\bin\stackbuilder.exe
+[19:46:18]       shortcut pgAdmin 4.lnk -> C:\Program Files\PostgreSQL\17\pgAdmin 4\runtime\pgAdmin4.exe
+[19:46:19]       shortcut Reload Configuration.lnk -> C:\Program Files\PostgreSQL\17\bin\pg_ctl.exe
+[19:46:19]       shortcut SQL Shell (psql).lnk -> C:\Program Files\PostgreSQL\17\scripts\runpsql.bat
+[19:46:19]       shortcut PowerShell 7 (x64).lnk -> C:\Program Files\PowerShell\7\pwsh.exe
+[19:46:19]       shortcut IDLE (Python 3.11 64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.11.9\x64\pythonw.exe
+[19:46:19]       shortcut Python 3.11 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe
+[19:46:19]       shortcut Python 3.11 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.11.9\x64\Doc\html\index.html
+[19:46:19]       shortcut Python 3.11 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.11.9\x64\python.exe
+[19:46:19]       shortcut IDLE (Python 3.12 64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.12.10\x64\pythonw.exe
+[19:46:19]       shortcut Python 3.12 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
+[19:46:19]       shortcut Python 3.12 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.12.10\x64\Doc\html\index.html
+[19:46:19]       shortcut Python 3.12 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.12.10\x64\python.exe
+[19:46:19]       shortcut IDLE (Python 3.13 64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.13.17\x64\pythonw.exe
+[19:46:19]       shortcut Python 3.13 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe
+[19:46:19]       shortcut Python 3.13 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.13.17\x64\Doc\html\index.html
+[19:46:19]       shortcut Python 3.13 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe
+[19:46:19]       shortcut IDLE (Python 3.14 64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\pythonw.exe
+[19:46:19]       shortcut Python 3.14 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\python.exe
+[19:46:19]       shortcut Python 3.14 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\Doc\html\index.html
+[19:46:19]       shortcut Python 3.14 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\python.exe
+[19:46:19]       shortcut IDLE (Python 3.15 64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\pythonw.exe
+[19:46:19]       shortcut Python 3.15 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\python.exe
+[19:46:19]       shortcut Python 3.15 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\Doc\html\index.html
+[19:46:19]       shortcut Python 3.15 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\python.exe
+[19:46:19]       shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+[19:46:19]       shortcut Rtools45 Bash.lnk -> C:\rtools45\msys2.exe
+[19:46:19]       shortcut Uninstall Rtools.lnk -> C:\rtools45\unins000.exe
+[19:46:19]       shortcut Service Fabric Local Cluster Manager.lnk -> C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager\ServiceFabricLocalClusterManager.exe
+[19:46:19]       shortcut Service Fabric Local Cluster Manager.lnk -> C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager\ServiceFabricLocalClusterManager.exe
+[19:46:19]       shortcut Perl (command line).lnk -> C:\Windows\SysWOW64\cmd.exe
+[19:46:19]       shortcut Strawberry Perl README.lnk -> C:\Strawberry\README.txt
+[19:46:19]       shortcut Strawberry Perl Release Notes.lnk -> C:\Strawberry\win32\Strawberry Perl Release Notes.url
+[19:46:19]       shortcut CPAN Module Search.lnk -> C:\Strawberry\win32\CPAN Module Search.url
+[19:46:19]       shortcut Learning Perl (tutorials, examples).lnk -> C:\Strawberry\win32\Learning Perl (tutorials, examples).url
+[19:46:19]       shortcut Live Support (chat).lnk -> C:\Strawberry\win32\Live Support (chat).url
+[19:46:19]       shortcut MetaCPAN Search Engine.lnk -> C:\Strawberry\win32\MetaCPAN Search Engine.url
+[19:46:19]       shortcut Perl Documentation.lnk -> C:\Strawberry\win32\Perl Documentation.url
+[19:46:19]       shortcut Strawberry Perl Website.lnk -> C:\Strawberry\win32\Strawberry Perl Website.url
+[19:46:19]       shortcut CPAN Client.lnk -> C:\Strawberry\perl\bin\cpan.bat
+[19:46:19]       shortcut Create local library areas.lnk -> C:\Strawberry\perl\bin\llw32helper.bat
+[19:46:19]       shortcut Task Manager.lnk -> C:\Windows\system32\taskmgr.exe
+[19:46:19]       shortcut Developer Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+[19:46:19]       shortcut Developer PowerShell for VS.lnk -> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+[19:46:19]       shortcut Debuggable Package Manager.lnk -> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+[19:46:19]       shortcut x64 Native Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+[19:46:19]       shortcut x64_x86 Cross Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+[19:46:19]       shortcut x86 Native Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+[19:46:19]       shortcut x86_x64 Cross Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+[19:46:19]       shortcut Application Verifier (X64).lnk -> C:\Windows\System32\appverif.exe
+[19:46:19]       shortcut Application Verifier (WOW).lnk -> C:\Windows\SysWOW64\appverif.exe
+[19:46:19]       shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\debugger.chm
+[19:46:19]       shortcut Global Flags (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\gflags.exe
+[19:46:19]       shortcut WinDbg (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\windbg.exe
+[19:46:19]       shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\debugger.chm
+[19:46:19]       shortcut Global Flags (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\gflags.exe
+[19:46:19]       shortcut WinDbg (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\windbg.exe
+[19:46:19]       shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\debugger.chm
+[19:46:19]       shortcut Global Flags (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\gflags.exe
+[19:46:19]       shortcut WinDbg (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\windbg.exe
+[19:46:19]       shortcut Windows App Cert Kit.lnk -> C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcertui.exe
+[19:46:19]       shortcut GPUView.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\gpuview\GPUView.exe
+[19:46:19]       shortcut Windows Performance Analyzer.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\wpa.exe
+[19:46:19]       shortcut Windows Performance Recorder.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\WPRUI.exe
+[19:46:19]       shortcut Documentation for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsDocumentation.url
+[19:46:19]       shortcut Documentation for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsDocumentation.url
+[19:46:19]       shortcut Sample Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsSamples.url
+[19:46:19]       shortcut Sample UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsSamples.url
+[19:46:19]       shortcut Tools for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsToolsDocumentation.url
+[19:46:19]       shortcut Tools for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsToolsDocumentation.url
+[19:46:19]       shortcut Windows Software Development Kit.lnk -> C:\Windows\explorer.exe
+[19:46:19]       shortcut Windows PowerShell ISE 5.1 (x86).lnk -> C:\Windows\syswow64\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+[19:46:19]       shortcut Windows PowerShell ISE 5.1.lnk -> C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+[19:46:19]       shortcut DTF Documentation.lnk -> C:\Windows\Installer\{6FF12BB3-1207-4575-B263-642D44C019A7}\WixSetupIcons.ico
+[19:46:19]       shortcut MSI SDK Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+[19:46:19]       shortcut WiX Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+[19:46:19]       shortcut Firefox.lnk -> C:\Program Files\Mozilla Firefox\firefox.exe
+[19:46:19]       shortcut Google Chrome.lnk -> C:\Program Files\Google\Chrome\Application\chrome.exe
+[19:46:19]       shortcut Microsoft Edge.lnk -> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[19:46:19]       shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+[19:46:19]       shortcut Unity Hub.lnk -> C:\Program Files\Unity Hub\Unity Hub.exe
+[19:46:19]       no installed copy found: this will be a fresh install
+[19:46:19] 
+[19:46:19] [3/9] Checking the package files
+[19:46:19]       app.zip 0.4 MB
+[19:46:19] 
+[19:46:19] [4/9] Unpacking the program files
+[19:46:20]       appStage = C:\Users\RUNNER~1\AppData\Local\Temp\sada-app-194610
+[19:46:20]       appZip = C:\Users\runneradmin\Downloads\sada test\app.zip
+[19:46:20]       installRoot = C:\Users\runneradmin\AppData\Local\Sada
+[19:46:20]       stageFolder = C:\Users\runneradmin\AppData\Local\Sada.new
+[19:46:20]       36 program files ready
+[19:46:20]       version in this package: 0.6.18
+[19:46:20] 
+[19:46:20] [5/9] Preparing the program runtime
+[19:46:24]       electron.exe in place
+[19:46:24]       Sada.exe in place (its own process name)
+[19:46:24] 
+[19:46:24] [6/9] Installing the program files
+[19:46:24]       appStage = C:\Users\RUNNER~1\AppData\Local\Temp\sada-app-194610
+[19:46:24]       installRoot = C:\Users\runneradmin\AppData\Local\Sada
+[19:46:24]       stageFolder = C:\Users\runneradmin\AppData\Local\Sada.new
+[19:46:24]       appDest = C:\Users\runneradmin\AppData\Local\Sada.new\resources\app
+[19:46:25]       36 files copied into the install folder
+[19:46:25]       36 files in the install folder
+[19:46:27]       removed an empty leftover folder
+[19:46:27]       payload check: 4 of 4 expected files are in place
+[19:46:27]       installed to C:\Users\runneradmin\AppData\Local\Sada
+[19:46:27] 
+[19:46:27] [7/9] Desktop shortcut
+[19:46:28]       shortcut points to C:\Users\runneradmin\AppData\Local\Sada\Sada.exe
+[19:46:28] 
+[19:46:28] [8/9] Windows notification identity
+[19:46:29]       Start Menu shortcut carries the id com.wemarketing4u.sada
+[19:46:29] 
+[19:46:29] [9/9] Done
+[19:46:29]       installRoot = C:\Users\runneradmin\AppData\Local\Sada
+[19:46:29]       logPath = C:\Users\runneradmin\AppData\Local\Sada-setup.log
+[19:46:29] 
+[19:46:29]   Sada 0.6.18 installed at C:\Users\runneradmin\AppData\Local\Sada - the version that opens now: 0.6.18
+[19:46:29]   اتصطّبت Sada 0.6.18 في C:\Users\runneradmin\AppData\Local\Sada — النسخة اللي هتفتح دلوقتي: 0.6.18
+[19:46:29]   Data folder (kept on every update): %APPDATA%\Sada
+[19:46:29]   Full log: C:\Users\runneradmin\AppData\Local\Sada-setup.log
+installed: C:\Users\runneradmin\AppData\Local\Sada\Sada.exe
+installed version = 0.6.18

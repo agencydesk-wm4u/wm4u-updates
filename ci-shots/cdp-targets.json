@@ -1,0 +1,9 @@
+{
+  "description": "",
+  "devtoolsFrontendUrl": "/devtools/inspector.html?ws=127.0.0.1:9222/devtools/page/C417C66069CF4F93FDB7839F7E1AF5B0",
+  "id": "C417C66069CF4F93FDB7839F7E1AF5B0",
+  "title": "صدى",
+  "type": "page",
+  "url": "file:///C:/Users/runneradmin/AppData/Local/Sada/resources/app/ui/index.html",
+  "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/C417C66069CF4F93FDB7839F7E1AF5B0"
+}
