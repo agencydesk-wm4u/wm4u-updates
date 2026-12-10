@@ -1,0 +1,50 @@
+name: sada-068-publish
+on:
+  push:
+    paths:
+      - .github/workflows/sada-068-publish.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1hXu4xoTmEBjLlq9Fg99nOLjtg-FtQuov&export=download&confirm=t"
+      - name: verify app
+        run: echo "91d6271ae6ba6086521b7a68bab8fdbd2c6f5f5e4376d9674e628a3039ffe842  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1YXQGC4z8UMZ0JXbkFudixxBXliFBjNeo&export=download&confirm=t"
+      - name: verify setup
+        run: echo "e4560dc2b8a41e55dcfc1dafd500170ff10b6c0ee90378e318773c12c0cefc28  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.6.8 releases/sada/latest
+          mv app.zip releases/sada/0.6.8/app.zip
+          mv setup.zip releases/sada/0.6.8/Sada-Setup-0.6.8.zip
+          cp releases/sada/0.6.8/Sada-Setup-0.6.8.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.6.8",
+            "published_at": "2026-12-10T12:45:00+00:00",
+            "notes": "خمس إصلاحات في النشر: (١) نافذة النشر بقت مخفية فعلاً ومابتظهرش قدامك ومابتتقفلش لوحدها — اتشال الطريق اللي كان بيفتحها لما خطوة تفشل. (٢) الفاصل الزمني بقى هو اللي في الإعدادات وبس، ومفيش نشر أسرع من أقل رقم فيه (كان بيستخدم ١٢ ثانية بعد أي فشل). (٣) النص واللينك بقوا بيتلصقوا لصق مش حرف حرف، والخانة بتتراجع كاملة قبل «نشر» — لو حاجة ناقصة مفيش بوست خالص. (٤) كل بوست بقى ليه بصمة مختلفة في آخر سطر: وقت الرسالة + رقم أو حرف أو كلمة عشوائية، ومفيش بوستين متطابقين. (٥) أول ما فيسبوك يقول إن الأكونت أو الصفحة محظورة، النشر بيقف فورًا ومفيش محاولة تانية عليها.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.8/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.8/app.zip",
+            "size": 376141,
+            "sha256": "91d6271ae6ba6086521b7a68bab8fdbd2c6f5f5e4376d9674e628a3039ffe842",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.6.8: hidden window, real gap, paste, per-post stamp, block stop"
+          git push
