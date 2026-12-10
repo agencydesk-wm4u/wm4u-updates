@@ -1,12 +1,12 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.4.2",
-  "published_at": "2026-12-10T14:32:00+00:00",
-  "notes": "الارتداد النهائي اللي بيوصل كإيميل بقى بيتحسب: لو سيرفر الاستقبال رجّع DSN نهائي بعد الإرسال، العنوان بيتضاف لقايمة الحجب ويتسجل ارتداد نهائي في سجل التسليم ويدخل في حساب نسبة الارتداد وتنبيه إيقاف الحملة. الارتداد المؤقت (تأجيل 4.x.x) مش بيتحسب ومش بيتضاف للحجب. الوارد البشري زي ما هو: رسايل السيستم لسه مش بتظهر فيه.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.2/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.2/app.zip",
-  "size": 3925566,
-  "sha256": "1054f3fe8082ae8bb78ea86d15b8a63c04493f9bd6f758275ed4ad046b740df5",
+  "version": "1.4.3",
+  "published_at": "2026-12-10T17:30:00+00:00",
+  "notes": "إصلاح اتصال الاستقبال: لو بيانات الصندوق غلط، البرنامج بقى يقفل الاتصال بالسيرفر بعد المحاولة الفاشلة بدل ما كل مزامنة تسيب اتصال مفتوح وراها. زائد مجموعة اختبارات كاملة للبرنامج (٤٩ اختبار) كلها بتعدي ١٠٠٪. الوارد وفلترة رسايل السيستم زي ١.٤.٢ بالظبط.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.3/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.3/app.zip",
+  "size": 3906715,
+  "sha256": "bff7845718e2d2154c089633efa9077ea6278fa06320f3592105895aaa5aac02",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
 }
