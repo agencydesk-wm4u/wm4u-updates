@@ -1,7 +1,12 @@
 {
-  "version": "0.6.4",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.4/1-app.zip",
-  "sha256": "51a119f6d9498d4c5e419164941afd406978e91db56c316af7f9e487fdfb6dc7",
-  "size": 713936,
-  "notes": "تبويب النشر بقى لكل بوست: كام جروب اتنشر فيه فعلًا بدليل، وكام مستني موافقة، وكام مرفوض/اتحذف، وكام فشل، وكام غير محقق — تدوس على البوست تشوف أسماء الجروبات وسبب كل حالة ولينك اللي اتنشر، وفيه زر تصدير CSV فيه صف لكل (بوست × جروب)"
+  "product": "sada",
+  "name": "صدى",
+  "version": "0.6.5",
+  "published_at": "2026-12-10T08:52:31+00:00",
+  "notes": "صدى وبرق بقوا برنامجين منفصلين تمامًا: كل برنامج ليه هوية إشعار خاصة بيه واختصار في قايمة ابدأ شايلها، ومجلد بيانات وقفل نسخة واحدة خاصين بيه. إشعار صدى كان بيطلع باسم برق، دلوقتي بيطلع باسم صدى وأيقونتها. المانيفست ده كمان بقى فيه product، والنسخ القديمة كانت بترفضه من غيره.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.5/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.5/app.zip",
+  "size": 718110,
+  "sha256": "d79b11005fb4f38082dd72d467f3009c08459741679c15611a861cb711527118",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
