@@ -1,0 +1,1 @@
+GATE app_identity: PASS - the program itself opened (title='رادار' url='file:///C:/Users/runneradmin/AppData/Local/Radar/resources/app/ui/index.html')

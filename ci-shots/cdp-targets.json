@@ -1,0 +1,9 @@
+{
+  "description": "",
+  "devtoolsFrontendUrl": "/devtools/inspector.html?ws=127.0.0.1:9222/devtools/page/17CE17055945A51A9DA5910CFE6A46A1",
+  "id": "17CE17055945A51A9DA5910CFE6A46A1",
+  "title": "رادار",
+  "type": "page",
+  "url": "file:///C:/Users/runneradmin/AppData/Local/Radar/resources/app/ui/index.html",
+  "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/17CE17055945A51A9DA5910CFE6A46A1"
+}
