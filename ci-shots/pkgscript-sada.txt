@@ -1,0 +1,8 @@
+=== Check-Sada-Window.ps1 ===
+exit code = 0
+      checking C:\Users\runneradmin\AppData\Local\Sada
+      version in the install folder: 0.6.17
+      window title: "صدى"
+      page: file:///C:/Users/runneradmin/AppData/Local/Sada/resources/app/ui/index.html
+
+WINDOW CHECK PASSED

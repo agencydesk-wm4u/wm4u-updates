@@ -1,0 +1,1 @@
+GATE app_identity: PASS - the program itself opened (title='صدى' url='file:///C:/Users/runneradmin/AppData/Local/Sada/resources/app/ui/index.html')
