@@ -391,7 +391,7 @@ jobs:
               await grab(out.replace('.png', '-filled.png'));
             }
             if (clickAnchor) {
-              const r2 = await evalJs('(async () => { const anc = ' + JSON.stringify(clickAnchor) + '; const inp = sel ? document.querySelector(sel) : null; if (!inp) return "NO INPUT FOR SELECTOR: " + sel; let node = inp, hit = null; for (let k = 0; k < 7 && node; k++) { node = node.parentElement; if (!node) break; const bs = [...node.querySelectorAll("button,[role=button],a")]; const t = bs.find(x => /^اختبر/.test((x.innerText||"").trim())); if (t) { hit = { save: bs.find(x => /^احفظ/.test((x.innerText||"").trim())), test: t }; break; } } if (!hit) return "NO TEST BUTTON NEAR THE INPUT"; if (hit.save) { hit.save.click(); await new Promise(r => setTimeout(r, 3000)); } hit.test.click(); return "row-clicked: " + (hit.save ? "saved then " : "") + (hit.test.innerText||"").trim().slice(0,40); })()');
+              const r2 = await evalJs('(async () => { const anc = ' + JSON.stringify(clickAnchor) + '; const inp = sel ? document.querySelector(sel) : null; if (!inp) return "NO INPUT FOR SELECTOR: " + sel; let node = inp, hit = null; for (let k = 0; k < 7 && node; k++) { node = node.parentElement; if (!node) break; const bs = [...node.querySelectorAll("button,[role=button],a")]; const t = bs.find(x => /^اختبر/.test((x.innerText||"").trim())); if (t) { hit = { save: bs.find(x => /^احفظ/.test((x.innerText||"").trim())), test: t }; break; } } if (!hit) return "NO TEST BUTTON NEAR THE INPUT"; const combo = [...node.querySelectorAll("button,[role=button],a")].find(x => /احفظ واختبر|حفظ واختبار|اختبر واحفظ/.test((x.innerText||""))); if (combo) { combo.click(); return "combo-clicked: " + (combo.innerText||"").trim().slice(0,40); } if (hit.save) { hit.save.click(); await new Promise(r => setTimeout(r, 3000)); } hit.test.click(); return "row-clicked: " + (hit.save ? "saved then " : "") + (hit.test.innerText||"").trim().slice(0,40); })()');
               console.log('anchor click -> ' + r2);
               await sleep(2000);
               await grab(out.replace('.png', '-anchorclick-2s.png'));
@@ -401,6 +401,11 @@ jobs:
               await grab(out.replace('.png', '-anchorclick-10s.png'));
               console.log('toast 10s after click: ' + await evalJs("(() => { const e=document.querySelector('#toast'); return e ? (e.innerText||'').trim() : 'NO TOAST'; })()"));
               console.log('page text 10s after click: ' + await pageText());
+              await evalJs('location.reload()');
+              await sleep(6000);
+              await grab(out.replace('.png', '-afterreload.png'));
+              console.log('page text after reload: ' + await pageText());
+              console.log('toast after reload: ' + await evalJs("(() => { const e=document.querySelector('#toast'); return e ? (e.innerText||'').trim() : 'NO TOAST'; })()"));
             }
             let n = 0;
             for (const label of clickList) {
