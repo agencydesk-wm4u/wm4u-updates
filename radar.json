@@ -1,12 +1,12 @@
 {
   "product": "radar",
   "name": "رادار",
-  "version": "2.0.8",
-  "published_at": "2026-12-10T20:01:20+00:00",
-  "notes": "نفس 2.0.7 بالحرف، والتغيير الوحيد إن أي pause في ملفات التسطيب بقى محمي بـif not defined WM4U_NO_PAUSE pause عشان التشغيل الآلي ما يتعلّقش. منطق التسطيب ما اتغيرش.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.8/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.8/app.zip",
+  "version": "2.0.9",
+  "published_at": "2026-12-10T20:19:46+00:00",
+  "notes": "إصلاح تعليق التسطيب في التشغيل الآلي: كل وقفة بقت محكومة بـ-NoPause، والـ.bat بينده بـ-NoPause، وكمان install.ps1 بيقرا WM4U_NO_PAUSE=1 ويطفي الوقفات كلها لوحده. مفيش وقفة في أي مسار (تثبيت، تحديث، فشل، إعادة تثبيت) من غير الشرط ده.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.9/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.9/app.zip",
   "size": 548972,
-  "sha256": "e080dc48c31e3e6956ffc80d755f48aea6ac4d07efa2fef714f1fd73c3c9d7ab",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.8-setup.zip"
+  "sha256": "41d7f4909436cf4061e0fcfe229ec0c2be0b612eb94129d234a44a003e3ab287",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.9-setup.zip"
 }
