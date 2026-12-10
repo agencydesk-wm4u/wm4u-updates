@@ -1,0 +1,13 @@
+first window: 196996|1|1080x720|رادار ; 131238|0|0x0| ; 196984|0|768x519| ; 262542|0|0x0| ; 131602|0|0x0|MSCTFIME UI ; 197008|0|0x0|Default IME
+windows after settle: 196996|1|1080x720|رادار ; 131238|0|0x0| ; 196984|0|768x519| ; 262542|0|0x0| ; 131602|0|0x0|MSCTFIME UI ; 197008|0|0x0|Default IME
+alive=True
+window shot ok=True mean_brightness=18.03 window=196996|1|1080x720|رادار
+desktop shot written
+update-block.json exists = False
+
+  Id ProcessName     MainWindowTitle
+  -- -----------     ---------------
+9952 Radar           رادار
+6644 WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
