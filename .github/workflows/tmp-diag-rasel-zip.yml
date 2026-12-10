@@ -1,0 +1,52 @@
+name: tmp-diag-rasel-zip
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-diag-rasel-zip.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: windows-latest
+    steps:
+      - name: download payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\t | Out-Null
+          curl.exe -fsSL -o C:\t\app.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.28/app.zip"
+          (Get-Item C:\t\app.zip).Length
+      - name: Expand-Archive (the way the app does it today)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          try { Expand-Archive -LiteralPath C:\t\app.zip -DestinationPath C:\t\x1 -Force } catch { "THREW: $($_.Exception.Message)" }
+          $sw.Stop()
+          "elapsed ms = $($sw.ElapsedMilliseconds)"
+          $files = @(Get-ChildItem C:\t\x1 -Recurse -File -ErrorAction SilentlyContinue)
+          "files extracted = $($files.Count)"
+          "root entries: " + ((Get-ChildItem C:\t\x1 -ErrorAction SilentlyContinue | Select-Object -First 12 -ExpandProperty Name) -join ', ')
+          "package.json at root = $(Test-Path C:\t\x1\package.json)"
+          "main.js at root = $(Test-Path C:\t\x1\main.js)"
+          if (Test-Path C:\t\x1\package.json) { "version = " + ((Get-Content C:\t\x1\package.json -Raw | ConvertFrom-Json).version) }
+      - name: tar.exe (bsdtar, shipped with Windows 10 1803+)
+        shell: pwsh
+        run: |
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          New-Item -ItemType Directory -Force -Path C:\t\x2 | Out-Null
+          tar.exe -xf C:\t\app.zip -C C:\t\x2
+          $rc = $LASTEXITCODE
+          $sw.Stop()
+          "tar exit = $rc, elapsed ms = $($sw.ElapsedMilliseconds)"
+          $files = @(Get-ChildItem C:\t\x2 -Recurse -File -ErrorAction SilentlyContinue)
+          "files extracted = $($files.Count)"
+          "package.json at root = $(Test-Path C:\t\x2\package.json)"
+          "main.js at root = $(Test-Path C:\t\x2\main.js)"
+          if (Test-Path C:\t\x2\package.json) { "version = " + ((Get-Content C:\t\x2\package.json -Raw | ConvertFrom-Json).version) }
+          "longest path length = " + (($files | ForEach-Object { $_.FullName.Length } | Measure-Object -Maximum).Maximum)
+      - name: what Expand-Archive actually complained about
+        shell: pwsh
+        run: |
+          $out = & powershell.exe -NoProfile -Command "Expand-Archive -LiteralPath C:\t\app.zip -DestinationPath C:\t\x3 -Force -Verbose 4>&1" 2>&1
+          ($out | Select-Object -Last 12) -join "`n"
