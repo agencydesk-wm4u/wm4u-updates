@@ -1,12 +1,12 @@
 {
   "product": "radar",
   "name": "رادار",
-  "version": "2.1.0",
-  "published_at": "2026-12-10T20:27:59+00:00",
-  "notes": "التسطيب بقى من غير نت: محرك Electron (151 ميجا) بقى جوّه الباكدج نفسه، والسكربت بيتحقق من حجمه وبصمته قبل الفك وبيرفض ببساطة لو ناقص أو تالف. وأي مسار فشل بقى بيرجع exit code 1 بدل 0، فمفيش أداة هتفتكر الفشل نجاح.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.1.0/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.1.0/app.zip",
-  "size": 548971,
-  "sha256": "15c84c260193e5c6c8bf312e14c7873f1f5ade204f1e5350d64378f3b0bd2cb8",
-  "setup": "https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/radar-2.1.0/Radar-2.1.0-setup.zip"
+  "version": "2.1.1",
+  "published_at": "2026-12-10T20:33:02+00:00",
+  "notes": "التسطيب من غير نت ومضمون: محرك Electron جوّه الباكدج، وفحص إجباري وقت البناء بيفك الباكدج النهائي ويتحقق من حجم وبصمة المحرك قبل النشر، والبناء بيفشل لو مش مطابق. الـ.bat بقى بيرجّع كود خروج PowerShell نفسه (set RC ثم exit /b %RC%)، وأي فشل بيرجع 1. ولو فيه نسخة قديمة تالفة في TEMP مش هيستخدمها - الباكدج بيقدّم نسخته دايمًا.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.1.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.1.1/app.zip",
+  "size": 548972,
+  "sha256": "2c5cdf2005aecc5fb8bcd0ce235f84b1f506e28cb6016418b8fe05fd462b5426",
+  "setup": "https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/radar-2.1.1/Radar-2.1.1-setup.zip"
 }
