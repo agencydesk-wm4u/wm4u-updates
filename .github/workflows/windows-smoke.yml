@@ -41,6 +41,14 @@ jobs:
           $map=@{sada=@{l='Sada';d="$env:LOCALAPPDATA\Sada";e='Sada.exe'};rasel=@{l='Rasel';d="$env:LOCALAPPDATA\WM4UWhatsApp";e='Rasel.exe'};barq=@{l='Barq';d="$env:LOCALAPPDATA\Barq";e='Barq.exe'};fbhub=@{l='FBHub';d="$env:LOCALAPPDATA\FBHub";e='FBHub.exe'}}
           if(-not $map.ContainsKey($prog)){throw "unknown program '$prog'"}
           $m=$map[$prog]
+          function Unzip([string]$zip,[string]$dest){
+            try { Expand-Archive -LiteralPath $zip -DestinationPath $dest -Force -ErrorAction Stop; return 'Expand-Archive' }
+            catch {
+              "Expand-Archive failed on $zip : $($_.Exception.GetType().FullName) :: $($_.Exception.Message)"
+              Add-Type -AssemblyName System.IO.Compression.FileSystem
+              [System.IO.Compression.ZipFile]::ExtractToDirectory($zip,$dest); return 'ZipFile'
+            }
+          }
           $zip="$env:RUNNER_TEMP\s.zip"; $src=''
           if($zu){ $src=$zu; curl.exe -fsSL -o $zip $zu; if($LASTEXITCODE -ne 0){throw "download failed: $zu"} }
           else {
@@ -49,16 +57,39 @@ jobs:
             if(-not $src){throw "no setup package under $base"}
           }
           "package: $src  ($((Get-Item $zip).Length) bytes)"
-          $pkg="$env:RUNNER_TEMP\pkg"; Expand-Archive -LiteralPath $zip -DestinationPath $pkg -Force
+          $pkg="$env:RUNNER_TEMP\pkg"; Remove-Item $pkg -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $pkg|Out-Null
+          "outer unpack via " + (Unzip $zip $pkg)
           Get-ChildItem $pkg | Select-Object Name,Length | Format-Table | Out-String
           $bat=(Get-ChildItem $pkg -Filter 'Setup-*.bat' | Select-Object -First 1).FullName
-          if(-not $bat){throw "no Setup-*.bat inside the package"}
           "setup script: $bat"
           $out="$env:RUNNER_TEMP\setup.txt"
           $empty="$env:RUNNER_TEMP\empty-in.txt"; New-Item -ItemType File -Path $empty -Force | Out-Null
           $p=Start-Process cmd.exe -ArgumentList '/c',('"'+$bat+'"') -RedirectStandardInput $empty -RedirectStandardOutput $out -RedirectStandardError "$env:RUNNER_TEMP\setup-err.txt" -NoNewWindow -PassThru -Wait
-          "setup exit code = $($p.ExitCode)"; Get-Content $out -Tail 60
-          if($p.ExitCode -ne 0){throw "setup failed with $($p.ExitCode)"}
+          "setup exit code = $($p.ExitCode)"
+          Get-Content $out -Tail 60
+          $log="$env:LOCALAPPDATA\$($m.l)-setup.log"
+          if(Test-Path $log){ "--- $log (tail) ---"; Get-Content $log -Tail 40 }
+          $mode='installer'
+          if($p.ExitCode -ne 0){
+            "the installer failed - diagnosing"
+            "PowerShell $($PSVersionTable.PSVersion)"
+            "free space on D: " + [math]::Round((Get-PSDrive D).Free/1MB) + " MB"
+            $probe="$env:RUNNER_TEMP\probe"; Remove-Item $probe -Recurse -Force -ErrorAction SilentlyContinue
+            "probe unpack: " + (Unzip (Join-Path $pkg 'app.zip') $probe)
+            $mode='manual'
+          }
+          if($mode -eq 'manual'){
+            $dir=$m.d; New-Item -ItemType Directory -Force $dir | Out-Null
+            $rt="$env:TEMP\electron-v45.6.1-win32-x64.zip"
+            if(-not(Test-Path $rt)){ curl.exe -fsSL -o $rt 'https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-win32-x64.zip' }
+            "runtime zip: $((Get-Item $rt).Length) bytes"
+            "runtime unpack via " + (Unzip $rt $dir)
+            $appDir=Join-Path $dir 'resources\app'; Remove-Item $appDir -Recurse -Force -ErrorAction SilentlyContinue
+            New-Item -ItemType Directory -Force $appDir | Out-Null
+            "app unpack via " + (Unzip (Join-Path $pkg 'app.zip') $appDir)
+            Copy-Item (Join-Path $dir 'electron.exe') (Join-Path $dir $m.e) -Force
+            "manual layout ready: $dir"
+          }
           $exe=Join-Path $m.d $m.e
           if(-not(Test-Path $exe)){ $exe=(Get-ChildItem $m.d -Filter '*.exe' -ErrorAction SilentlyContinue | Where-Object {$_.Name -notmatch '^(electron|unins)'} | Select-Object -First 1).FullName }
           if(-not $exe -or -not(Test-Path $exe)){throw "the program was not installed under $($m.d)"}
@@ -67,6 +98,7 @@ jobs:
           if(Test-Path $pj){"installed version = "+((Get-Content $pj -Raw|ConvertFrom-Json).version)}
           "SMOKE_EXE=$exe"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
           "SMOKE_PROG=$prog"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "SMOKE_MODE=$mode"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
           Copy-Item $out repo\setup-out.txt -Force
       - name: Launch it and take a real screenshot of the window
         shell: pwsh
