@@ -39,6 +39,10 @@ on:
         description: 'TEST ONLY: 1 = put the package app.zip payload into resources\app so a build with a broken installer can still be driven (never install evidence)'
         required: false
         default: ''
+      nest_dir:
+        description: 'optional: unpack the package into %USERPROFILE%\\Downloads\\<this> (a nested path, may contain spaces) and run the .bat from there'
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -78,6 +82,14 @@ jobs:
           Note ("package: $src  (" + (Get-Item $zip).Length + " bytes)")
           $pkg="$env:RUNNER_TEMP\pkg"; Remove-Item $pkg -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $pkg|Out-Null
           Note ("outer unpack via " + (Unzip $zip $pkg))
+          $nest='${{ inputs.nest_dir }}'.Trim()
+          if($nest){
+            $nd=Join-Path $env:USERPROFILE ("Downloads\" + $nest)
+            New-Item -ItemType Directory -Force $nd|Out-Null
+            Copy-Item (Join-Path $pkg '*') $nd -Recurse -Force
+            $pkg=$nd
+            Note ("nested path: $pkg  (spaces = " + ($pkg -match ' ') + ")")
+          }
           Get-ChildItem $pkg -Recurse -File | ForEach-Object { Note ('  ' + $_.FullName.Replace($pkg,'') + '  ' + $_.Length) }
           $bat=(Get-ChildItem $pkg -Recurse -Filter 'Setup-*.bat' -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
           if(-not $bat){
