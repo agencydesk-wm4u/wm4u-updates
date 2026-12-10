@@ -1,0 +1,146 @@
+package: https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/fbhub-1.9.8/8-FBHub-Desktop-v1.9.8.zip  (122648 bytes)
+outer unpack via Expand-Archive
+
+Name             Length
+----             ------
+app              
+install.ps1      28299
+README.txt       9406
+Setup-FBHub.bat  6138
+Update-FBHub.bat 1328
+
+
+setup script: D:\a\_temp\pkg\Setup-FBHub.bat
+setup exit code = 0
+      ... 67% (49 of 73 files, 85.6 MB, 13s)
+      ... 68% (50 of 73 files, 90.1 MB, 13s)
+      ... 70% (51 of 73 files, 90.8 MB, 13s)
+      ... 71% (52 of 73 files, 91.9 MB, 13s)
+      ... 73% (53 of 73 files, 92 MB, 13s)
+      ... 74% (54 of 73 files, 93.5 MB, 13s)
+      ... 75% (55 of 73 files, 94.5 MB, 13s)
+      ... 77% (56 of 73 files, 95 MB, 13s)
+      ... 78% (57 of 73 files, 95.9 MB, 13s)
+      ... 79% (58 of 73 files, 96.3 MB, 13s)
+      ... 81% (59 of 73 files, 106.6 MB, 13s)
+      ... 82% (60 of 73 files, 107.5 MB, 13s)
+      ... 84% (61 of 73 files, 108.1 MB, 13s)
+      ... 85% (62 of 73 files, 108.9 MB, 13s)
+      ... 86% (63 of 73 files, 109.8 MB, 13s)
+      ... 88% (64 of 73 files, 110.3 MB, 13s)
+      ... 89% (65 of 73 files, 111 MB, 13s)
+      ... 90% (66 of 73 files, 111.6 MB, 13s)
+      ... 92% (67 of 73 files, 112.3 MB, 13s)
+      ... 93% (68 of 73 files, 112.9 MB, 13s)
+      ... 95% (69 of 73 files, 352.1 MB, 15s)
+      ... 96% (70 of 73 files, 353.2 MB, 15s)
+      ... 97% (71 of 73 files, 354 MB, 15s)
+      ... 99% (72 of 73 files, 354.8 MB, 15s)
+      ... 100% (73 of 73 files, 357.7 MB, 15s)
+      unpacked in 15s
+
+[3/9] Checking that every unpacked file is complete
+      found 73 of 73 files
+      every file is complete (357.7 MB)
+
+[4/9] Closing a running FBHub so its files are free
+      done
+
+[5/9] Clearing the old install folder C:\Users\runneradmin\AppData\Local\FBHub
+      the old folder is 0 MB. It is replaced; your accounts and settings stay in %APPDATA%
+      old folder cleared in 1 attempt(s)
+
+[6/9] Putting the checked runtime in place at C:\Users\runneradmin\AppData\Local\FBHub
+      runtime is in place (357.7 MB)
+
+[7/9] Copying the FBHub app files
+      17 app files to copy
+      ... 6% (1 of 17 files, 0 MB, 17s)
+      ... 12% (2 of 17 files, 0 MB, 17s)
+      ... 18% (3 of 17 files, 0 MB, 17s)
+      ... 24% (4 of 17 files, 0 MB, 17s)
+      ... 29% (5 of 17 files, 0 MB, 17s)
+      ... 35% (6 of 17 files, 0 MB, 17s)
+      ... 41% (7 of 17 files, 0 MB, 17s)
+      ... 47% (8 of 17 files, 0 MB, 17s)
+      ... 53% (9 of 17 files, 0 MB, 17s)
+      ... 59% (10 of 17 files, 0 MB, 17s)
+      ... 65% (11 of 17 files, 0 MB, 17s)
+      ... 71% (12 of 17 files, 0 MB, 17s)
+      ... 76% (13 of 17 files, 0 MB, 17s)
+      ... 82% (14 of 17 files, 0 MB, 17s)
+      ... 88% (15 of 17 files, 0 MB, 17s)
+      ... 94% (16 of 17 files, 0 MB, 17s)
+      ... 100% (17 of 17 files, 0 MB, 17s)
+      17 app files copied and size-checked
+
+[8/9] Finishing the program file and the Desktop shortcut
+      FBHub.exe is ready
+      Desktop shortcut: C:\Users\runneradmin\Desktop\FBHub.lnk
+
+[9/9] Cleaning up and checking the result
+      downloaded runtime file removed (it can be downloaded again)
+      OK  FBHub.exe (244928 KB)
+      OK  app/main.js (15 KB)
+      OK  app/worker.bundle.js (118 KB)
+      OK  app/package.json (0 KB)
+
+  Done in 17 seconds. Every file is in place.
+  Install folder: C:\Users\runneradmin\AppData\Local\FBHub
+  Start FBHub from the Desktop shortcut, or from C:\Users\runneradmin\AppData\Local\FBHub\FBHub.exe
+  Setup log: C:\Users\runneradmin\AppData\Local\FBHub-setup.log
+
+ Setup finished. Open the FBHub shortcut on the Desktop.
+Press any key to continue . . . 
+
+#=#=#                                                                          
+                                                                           0.1%
+####                                                                       6.6%
+###################                                                       26.5%
+###############################                                           43.6%
+###########################################                               60.8%
+#########################################################                 79.3%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\FBHub-setup.log (tail) ---
+[17:42:09] 
+[17:42:09] [6/9] Putting the checked runtime in place at C:\Users\runneradmin\AppData\Local\FBHub
+[17:42:09]       runtime is in place (357.7 MB)
+[17:42:09] 
+[17:42:09] [7/9] Copying the FBHub app files
+[17:42:09]       17 app files to copy
+[17:42:09]       ... 6% (1 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 12% (2 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 18% (3 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 24% (4 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 29% (5 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 35% (6 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 41% (7 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 47% (8 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 53% (9 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 59% (10 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 65% (11 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 71% (12 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 76% (13 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 82% (14 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 88% (15 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 94% (16 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 100% (17 of 17 files, 0 MB, 17s)
+[17:42:09]       17 app files copied and size-checked
+[17:42:09] 
+[17:42:09] [8/9] Finishing the program file and the Desktop shortcut
+[17:42:09]       FBHub.exe is ready
+[17:42:09]       Desktop shortcut: C:\Users\runneradmin\Desktop\FBHub.lnk
+[17:42:09] 
+[17:42:09] [9/9] Cleaning up and checking the result
+[17:42:09]       downloaded runtime file removed (it can be downloaded again)
+[17:42:09]       OK  FBHub.exe (244928 KB)
+[17:42:09]       OK  app/main.js (15 KB)
+[17:42:09]       OK  app/worker.bundle.js (118 KB)
+[17:42:09]       OK  app/package.json (0 KB)
+[17:42:09] 
+[17:42:09]   Done in 17 seconds. Every file is in place.
+[17:42:09]   Install folder: C:\Users\runneradmin\AppData\Local\FBHub
+[17:42:09]   Start FBHub from the Desktop shortcut, or from C:\Users\runneradmin\AppData\Local\FBHub\FBHub.exe
+[17:42:09]   Setup log: C:\Users\runneradmin\AppData\Local\FBHub-setup.log
+installed: C:\Users\runneradmin\AppData\Local\FBHub\FBHub.exe
+installed version = 1.9.8

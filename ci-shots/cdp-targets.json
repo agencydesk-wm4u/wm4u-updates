@@ -1,0 +1,9 @@
+{
+  "description": "",
+  "devtoolsFrontendUrl": "/devtools/inspector.html?ws=127.0.0.1:9222/devtools/page/E6268AEA2C23B7F2C437DE2F35884A88",
+  "id": "E6268AEA2C23B7F2C437DE2F35884A88",
+  "title": "FBHub",
+  "type": "page",
+  "url": "http://127.0.0.1:47831/",
+  "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/E6268AEA2C23B7F2C437DE2F35884A88"
+}

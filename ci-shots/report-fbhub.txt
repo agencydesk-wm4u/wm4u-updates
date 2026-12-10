@@ -1,0 +1,38 @@
+first window: 589840|0|0x0| ; 131240|1|1024x720|FBHub ; 131472|0|768x519| ; 262532|0|0x0| ; 197116|0|0x0|MSCTFIME UI ; 328070|0|0x0|Default IME
+windows after settle: 589840|0|0x0| ; 131240|1|1024x720|FBHub ; 131472|0|768x519| ; 262532|0|0x0| ; 197116|0|0x0|MSCTFIME UI ; 328070|0|0x0|Default IME
+alive=True
+window shot ok=True mean_brightness=243 window=131240|1|1024x720|FBHub
+desktop shot written
+
+  Id ProcessName     MainWindowTitle
+  -- -----------     ---------------
+9464 FBHub           FBHub
+9952 WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
+--- C:\Users\runneradmin\AppData\Local\FBHub-setup.log ---
+[17:42:09]       ... 59% (10 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 65% (11 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 71% (12 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 76% (13 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 82% (14 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 88% (15 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 94% (16 of 17 files, 0 MB, 17s)
+[17:42:09]       ... 100% (17 of 17 files, 0 MB, 17s)
+[17:42:09]       17 app files copied and size-checked
+[17:42:09] 
+[17:42:09] [8/9] Finishing the program file and the Desktop shortcut
+[17:42:09]       FBHub.exe is ready
+[17:42:09]       Desktop shortcut: C:\Users\runneradmin\Desktop\FBHub.lnk
+[17:42:09] 
+[17:42:09] [9/9] Cleaning up and checking the result
+[17:42:09]       downloaded runtime file removed (it can be downloaded again)
+[17:42:09]       OK  FBHub.exe (244928 KB)
+[17:42:09]       OK  app/main.js (15 KB)
+[17:42:09]       OK  app/worker.bundle.js (118 KB)
+[17:42:09]       OK  app/package.json (0 KB)
+[17:42:09] 
+[17:42:09]   Done in 17 seconds. Every file is in place.
+[17:42:09]   Install folder: C:\Users\runneradmin\AppData\Local\FBHub
+[17:42:09]   Start FBHub from the Desktop shortcut, or from C:\Users\runneradmin\AppData\Local\FBHub\FBHub.exe
+[17:42:09]   Setup log: C:\Users\runneradmin\AppData\Local\FBHub-setup.log
