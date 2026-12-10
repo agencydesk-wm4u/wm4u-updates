@@ -248,7 +248,7 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"; New-Item -ItemType Directory -Force $shots|Out-Null
-          if('${{ inputs.net_block }}'.Trim() -eq '1'){
+          if([string]$env:NET_BLOCK -eq '1'){
             netsh advfirewall firewall add rule name="block-smoke-out" dir=out program="$env:SMOKE_EXE" remoteip=1.0.0.0-255.255.255.255 action=block | Out-Null
             "NET BLOCK: outbound to everything except loopback is blocked for $env:SMOKE_EXE" | Tee-Object -FilePath "$shots\netblock.txt"
           }
@@ -316,6 +316,9 @@ jobs:
           if(-not $p.HasExited){Stop-Process -Id $p.Id -Force}
       - name: Capture the app's own render, and drive it if asked
         shell: pwsh
+        env:
+          JS_STEPS: ${{ inputs.js_steps }}
+          NET_BLOCK: ${{ inputs.net_block }}
         run: |
           $ErrorActionPreference='Continue'
           $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"
@@ -327,7 +330,7 @@ jobs:
           $sel='${{ inputs.fill_selector }}'.Trim()
           $saveOnly='${{ inputs.save_only }}'.Trim()
           $tabTrip='${{ inputs.tab_roundtrip }}'.Trim()
-          $jsSteps='${{ inputs.js_steps }}'.Trim()
+          $jsSteps=[string]$env:JS_STEPS
           $p=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
           $ok=$false
           for($i=0;$i -lt 40;$i++){ Start-Sleep -Seconds 2; try{ $t=Invoke-RestMethod 'http://127.0.0.1:9222/json/list' -TimeoutSec 3; if($t){$ok=$true;break} }catch{} }
