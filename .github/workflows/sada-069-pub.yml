@@ -1,0 +1,50 @@
+name: sada-069-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-069-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1CSU7nMbIZNzb4_txCMsHZuc8AUsd7k3_&export=download&confirm=t"
+      - name: verify app
+        run: echo "77c7dc93f789db8dd8cd232b93fedcfaa53baaed2fb52ae55997db66309f405d  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1mS5GxVCQsFsAoleGeC2lQtHeMgDrkM_5&export=download&confirm=t"
+      - name: verify setup
+        run: echo "2e88cec16aaac5d1bfb2d67666d10b64510236f3f26bed692b9220711584490f  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.6.9 releases/sada/latest
+          mv app.zip releases/sada/0.6.9/app.zip
+          mv setup.zip releases/sada/0.6.9/Sada-Setup-0.6.9.zip
+          cp releases/sada/0.6.9/Sada-Setup-0.6.9.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.6.9",
+            "published_at": "2026-12-10T13:00:00+00:00",
+            "notes": "سجل نشر دائم لكل بوست: العلامة بتتكتب على الديسك (fsync) قبل ما «نشر» يتداس، وبعدها مفيش أي طريق تلقائي يضغط تاني لنفس البوست — لا بعد فشل ولا كراش ولا إعادة تشغيل. ضغطة واحدة بس لكل بوست. لو البرنامج قفل بعد الضغط وقبل التأكد، الجروب بيتحط «محتاج مراجعة» ومش بيتنشر عليه تاني لحد ما البوست يتلاقى في الجروب. ولو ملف السجل فيه تلف، البرنامج بيرفض يبدأ دورة نشر ويقول السبب. وكمان الصورة التشخيصية بتتاخد من النافذة وهي مخفية. وفيها إصلاحات 0.6.8: نافذة مخفية، الفاصل الزمني زي ما هو مكتوب، لصق النص واللينك مع تحقق كامل، بصمة مختلفة لكل بوست، وتوقف فوري عند الحظر.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.9/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.9/app.zip",
+            "size": 380232,
+            "sha256": "77c7dc93f789db8dd8cd232b93fedcfaa53baaed2fb52ae55997db66309f405d",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.6.9: durable submission journal (no duplicate posts)"
+          git push
