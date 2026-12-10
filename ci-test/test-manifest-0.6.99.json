@@ -1,0 +1,12 @@
+{
+  "product": "sada",
+  "name": "\u0635\u062f\u0649",
+  "version": "0.6.99",
+  "published_at": "2026-12-10T18:30:00+00:00",
+  "notes": "TEST ONLY - CI test manifest, never referenced by any distributed build.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.13/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.13/app.zip",
+  "size": 386756,
+  "sha256": "b4b0bdb9be1e87ff78d50cee8663abfb1e541796ab7c7467966b5f6e61efe4ab",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+}
