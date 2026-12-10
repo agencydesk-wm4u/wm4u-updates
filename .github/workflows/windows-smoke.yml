@@ -31,6 +31,18 @@ on:
         description: 'optional: click this label first (e.g. a settings tab), wait, then fill the text box'
         required: false
         default: ''
+      fill_anchor:
+        description: 'optional: text of the section that holds the input to fill (e.g. a settings card title)'
+        required: false
+        default: ''
+      click_anchor:
+        description: 'optional: after filling, click the first button inside the section with this text'
+        required: false
+        default: ''
+      relaunch_seconds:
+        description: 'optional: kill the app, start it again and wait this many seconds, then screenshot + page text (restart test)'
+        required: false
+        default: ''
       package_script:
         description: 'optional: name of a .ps1 inside the package to run after install (e.g. Check-Sada-Window.ps1)'
         required: false
@@ -286,6 +298,8 @@ jobs:
           $fill='${{ inputs.fill_text }}'.Trim()
           $clicks='${{ inputs.click_text }}'.Trim()
           $pre='${{ inputs.pre_click }}'.Trim()
+          $anchor='${{ inputs.fill_anchor }}'.Trim()
+          $clickAnchor='${{ inputs.click_anchor }}'.Trim()
           $p=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
           $ok=$false
           for($i=0;$i -lt 40;$i++){ Start-Sleep -Seconds 2; try{ $t=Invoke-RestMethod 'http://127.0.0.1:9222/json/list' -TimeoutSec 3; if($t){$ok=$true;break} }catch{} }
@@ -303,6 +317,8 @@ jobs:
           const fillText = process.argv[3] || '';
           const clickList = (process.argv[4] || '').split(',').map(s => s.trim()).filter(Boolean);
           const preClick = process.argv[5] || '';
+          const fillAnchor = process.argv[6] || '';
+          const clickAnchor = process.argv[7] || '';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
           (async () => {
             const list = await (await fetch('http://127.0.0.1:9222/json/list')).json();
@@ -350,7 +366,9 @@ jobs:
               const r = await evalJs(`(() => { const t = ${JSON.stringify(fillText)};
                 const vis = [...document.querySelectorAll('input,textarea')].filter(e => e.offsetParent !== null && !e.disabled && e.type !== 'hidden');
                 const re = new RegExp(${JSON.stringify(keyHint)}, 'i');
-                const el = vis.find(e => re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))) || vis[0];
+                const anc = ${JSON.stringify(fillAnchor)};
+                const secs = anc ? [...document.querySelectorAll('section,div')].filter(e => e.offsetParent !== null && (e.innerText||'').includes(anc)).sort((a,b)=>(a.innerText||'').length-(b.innerText||'').length) : [];
+                const el = (anc && secs[0] ? secs[0].querySelector('input:not([type=hidden]),textarea') : null) || vis.find(e => re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))) || vis[0];
                 if (!el) return 'NO INPUT FOUND';
                 const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
                 const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
@@ -361,6 +379,13 @@ jobs:
               console.log('fill -> ' + r);
               await sleep(1500);
               await grab(out.replace('.png', '-filled.png'));
+            }
+            if (clickAnchor) {
+              const r2 = await evalJs('(() => { const anc = ' + JSON.stringify(clickAnchor) + '; const secs = [...document.querySelectorAll("section,div")].filter(e => e.offsetParent !== null && (e.innerText||"").includes(anc)).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length); const sec = secs[0]; if (!sec) return "NO SECTION: " + anc; const bs = [...sec.querySelectorAll("button,a,[role=button]")]; const b = bs.find(x => /^اختبر/.test((x.innerText||"").trim())) || bs[0]; if (!b) return "NO BUTTON IN SECTION: " + anc; b.click(); return "anchor-clicked: " + (b.innerText||"").trim().slice(0,40); })()');
+              console.log('anchor click -> ' + r2);
+              await sleep(20000);
+              await grab(out.replace('.png', '-anchorclick.png'));
+              console.log('page text after anchor click: ' + await pageText());
             }
             let n = 0;
             for (const label of clickList) {
@@ -385,7 +410,16 @@ jobs:
           '@
           Push-Location $wd
           npm install ws --silent --no-audit --no-fund | Out-Null
-          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" "$pre" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" "$pre" "$anchor" "$clickAnchor" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+          $rl='${{ inputs.relaunch_seconds }}'.Trim()
+          if($rl){
+            "relaunch test: killing the app and starting it again, waiting $rl s" | Tee-Object -Append -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+            Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $env:SMOKE_EXE } | Stop-Process -Force
+            Start-Sleep -Seconds 4
+            $p3=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
+            Start-Sleep -Seconds ([int]$rl)
+            node "$wd\shot.js" "$shots\relaunch-$env:SMOKE_PROG.png" '' '' 2>&1 | Tee-Object -Append -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+          }
           Pop-Location
           $gateBad=$true; $gateLine='no page target recorded'
           try {
