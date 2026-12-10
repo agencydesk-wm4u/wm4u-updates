@@ -1,0 +1,204 @@
+name: tmp-test-rasel-2332
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-test-rasel-2332.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install-ps51:
+    runs-on: windows-latest
+    steps:
+      - name: reproduce the 2.3.31 failure with Expand-Archive on PowerShell 5.1
+        continue-on-error: true
+        shell: powershell
+        run: |
+          "PowerShell " + $PSVersionTable.PSVersion.ToString()
+          New-Item -ItemType Directory -Force -Path C:\t | Out-Null
+          curl.exe -fsSL -o C:\t\old2331.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.31/app.zip"
+          New-Item -ItemType Directory -Force -Path C:\t\oldout | Out-Null
+          try {
+            Expand-Archive -LiteralPath C:\t\old2331.zip -DestinationPath C:\t\oldout -Force
+            "OLD METHOD on this runner: succeeded"
+          } catch {
+            "OLD METHOD on this runner FAILED: " + $_.Exception.GetType().FullName
+            "message: " + $_.Exception.Message
+            "inner: " + $_.Exception.InnerException
+          }
+      - name: install 2.3.32 with the real setup script on PowerShell 5.1
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\t | Out-Null
+          curl.exe -fsSL -o C:\t\setup.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.32/Rasel-Setup-2.3.32.zip"
+          $h = (Get-FileHash C:\t\setup.zip -Algorithm SHA256).Hash.ToLower()
+          "setup sha256 = $h"
+          if ($h -ne '5d3ff641360300478dfad16ea4fcb6f3085c8f8b0e6f41a63057a03c953134f7') { throw "setup hash mismatch" }
+          Expand-Archive -LiteralPath C:\t\setup.zip -DestinationPath C:\t\setup -Force
+          curl.exe -fsSL -o C:\t\electron.zip "https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-win32-x64.zip"
+          $e = (Get-Item C:\t\electron.zip).Length
+          "electron zip bytes = $e"
+          if ($e -ne 158652403) { throw "electron size $e" }
+          $eh = (Get-FileHash C:\t\electron.zip -Algorithm SHA256).Hash.ToLower()
+          if ($eh -ne 'e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d') { throw "electron hash $eh" }
+          powershell.exe -NoProfile -NoLogo -ExecutionPolicy Bypass -NonInteractive -File C:\t\setup\install.ps1 -ZipPath C:\t\electron.zip -SourceDir C:\t\setup -InstallDir C:\t\RaselFresh -LogPath C:\t\setup.log -NoPause
+          $rc = $LASTEXITCODE
+          "install exit code = $rc"
+          Get-Content C:\t\setup.log
+          if ($rc -ne 0) { throw "setup exited $rc" }
+          $v = (Get-Content C:\t\RaselFresh\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "installed version = $v"
+          if ($v -ne '2.3.32') { throw "installed version is $v" }
+          foreach ($need in @('electron.exe','Rasel.exe','resources\app\main.js','resources\app\core\sched.js','resources\app\ui\index.html')) {
+            if (-not (Test-Path (Join-Path 'C:\t\RaselFresh' $need))) { throw "missing after install: $need" }
+          }
+          $n = (Get-ChildItem C:\t\RaselFresh\resources\app -Recurse -File).Count
+          "program files installed = $n"
+          if ($n -lt 3300) { throw "only $n program files landed" }
+  update-paths:
+    runs-on: windows-latest
+    steps:
+      - name: download the published 2.3.32 payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path C:\t | Out-Null
+          curl.exe -fsSL -o C:\t\app.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.32/app.zip"
+          $h = (Get-FileHash C:\t\app.zip -Algorithm SHA256).Hash.ToLower()
+          "payload sha256 = $h"
+          if ($h -ne '99340e6dea79ba6da1c9f492fed74e2f86acd5e2905716810a42d6d976df6263') { throw "payload hash mismatch" }
+      - name: build a 2.3.16 install to update
+        shell: pwsh
+        run: |
+          curl.exe -fsSL -o C:\t\old.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.16/app.zip"
+          New-Item -ItemType Directory -Force -Path C:\t\Rasel\resources\app | Out-Null
+          Expand-Archive -LiteralPath C:\t\old.zip -DestinationPath C:\t\Rasel\resources\app -Force
+          $v = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "installed version before update = $v"
+          if ($v -ne '2.3.16') { throw "the fake install is not 2.3.16" }
+      - name: stage through the app's own updater code (download + size + sha256 + inner version)
+        shell: pwsh
+        run: |
+          Expand-Archive -LiteralPath C:\t\app.zip -DestinationPath C:\t\payload -Force
+          @'
+          const U = require('C:/t/payload/core/updater.js');
+          (async () => {
+            const info = {
+              latest: '2.3.32',
+              url: 'https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.32/app.zip',
+              mirror: '',
+              size: 10529495,
+              sha256: '99340e6dea79ba6da1c9f492fed74e2f86acd5e2905716810a42d6d976df6263'
+            };
+            const st = await U.stage(info, null, p => console.log('progress ' + JSON.stringify(p)));
+            console.log('stage result ' + JSON.stringify(st));
+            if (!st.ok) { console.error('STAGE FAILED: ' + st.error); process.exit(2); }
+            const fs = require('fs');
+            if (!fs.existsSync(st.script)) { console.error('no apply.ps1 in the staged update'); process.exit(3); }
+            console.log('staged dir ' + st.dir);
+          })().catch(e => { console.error('STAGE THREW: ' + (e && e.message)); process.exit(4); });
+          '@ | Set-Content -LiteralPath C:\t\stage.js -Encoding UTF8
+          node C:\t\stage.js
+          if ($LASTEXITCODE -ne 0) { throw "staging failed with code $LASTEXITCODE" }
+      - name: classifier and one-message-per-recipient rules
+        shell: pwsh
+        run: |
+          @'
+          const H = require('C:/t/payload/core/health.js');
+          const cases = [['Error: 403 forbidden - spam','banned'],['429 rate over limit','limited'],['too many messages','limited'],['spam',''],['bad-request','bad_request'],['Connection Failure','offline'],['401 logged out','logged_out'],['440 conflict replaced','replaced']];
+          let bad = 0;
+          for (const [input, want] of cases) { const got = H.codeForError(input); if (got !== want) { console.error('FAIL ' + input + ' -> ' + got + ' want ' + want); bad++; } }
+          if (bad) process.exit(1);
+          console.log('classifier: 8/8');
+          '@ | Set-Content -LiteralPath C:\t\t_health.js -Encoding UTF8
+          node C:\t\t_health.js
+          if ($LASTEXITCODE -ne 0) { throw "classifier tests failed" }
+          @'
+          const { DatabaseSync } = require('node:sqlite');
+          const fs = require('fs');
+          const db = new DatabaseSync(':memory:');
+          db.exec(fs.readFileSync('C:/t/payload/core/schema.sql','utf8'));
+          const q = s => db.prepare(s); const run = (s,...a) => q(s).run(...a);
+          const GUARD = "SELECT id, status, kind FROM sends WHERE to_jid=? AND status IN ('planned','sending','sent','delivered','read','unknown') AND kind IN ('cold','manual','follow') ORDER BY id DESC LIMIT 1";
+          const PLANNER = "SELECT 1 FROM sends s WHERE s.kind IN ('cold','manual') AND s.to_jid=? AND s.status IN ('planned','sending','sent','delivered','read','unknown')";
+          let pass = 0, fail = 0; const t = (n,c) => { if (c) pass++; else { fail++; console.error('FAIL ' + n); } };
+          const J = '201000000001@s.whatsapp.net';
+          run("INSERT INTO sends(number_id,kind,to_jid,text,planned_at,status,created_at) VALUES(1,'cold',?, 'x', ?, 'planned', ?)", J, Date.now(), Date.now());
+          t('campaign blocks manual', !!q(GUARD).get(J));
+          const J2 = '201000000002@s.whatsapp.net';
+          run("INSERT INTO sends(number_id,kind,to_jid,text,planned_at,status,created_at) VALUES(1,'manual',?, 'y', ?, 'sent', ?)", J2, Date.now(), Date.now());
+          t('manual blocks campaign', !!q(PLANNER).get(J2));
+          const J3 = '201000000003@s.whatsapp.net';
+          run("INSERT INTO sends(number_id,kind,to_jid,text,planned_at,status,created_at) VALUES(1,'manual',?, 'z', ?, 'unknown', ?)", J3, Date.now(), Date.now());
+          t('unknown blocks campaign', !!q(PLANNER).get(J3));
+          const J4 = '201000000004@s.whatsapp.net';
+          run("INSERT INTO sends(number_id,kind,to_jid,text,planned_at,status,created_at) VALUES(1,'cold',?, 'w', ?, 'failed', ?)", J4, Date.now(), Date.now());
+          t('failed does not block', !q(GUARD).get(J4) && !q(PLANNER).get(J4));
+          console.log('guard: ' + pass + '/5');
+          if (fail) process.exit(1);
+          '@ | Set-Content -LiteralPath C:\t\t_guard.js -Encoding UTF8
+          node C:\t\t_guard.js
+          if ($LASTEXITCODE -ne 0) { throw "one-message-per-recipient tests failed" }
+      - name: apply the update and check the version on disk
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:TEMP 'Rasel-update\2.3.32'
+          if (-not (Test-Path (Join-Path $dir 'apply.ps1'))) { throw "apply.ps1 missing in $dir" }
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $dir 'apply.ps1') -SourceDir $dir -InstallDir C:\t\Rasel -ResultPath C:\t\result.json -Version 2.3.32 -LogPath C:\t\log.txt -WaitPid 0
+          "exit code = $LASTEXITCODE"
+          Get-Content C:\t\log.txt
+          $after = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "version after the swap = $after"
+          if ($after -ne '2.3.32') { throw "the live app folder is still $after" }
+          $res = Get-Content C:\t\result.json -Raw | ConvertFrom-Json
+          if (-not $res.ok) { throw "the script reported failure: $($res.message)" }
+          if (-not (Test-Path C:\t\Rasel\resources\app\core\sched.js)) { throw "the new app folder is missing core\sched.js" }
+          if (-not (Test-Path C:\t\Rasel\resources\app\ui\app.js)) { throw "the new app folder is missing ui\app.js" }
+          "the 2.1/2.2 fixes are in the live folder:"
+          Select-String -Path C:\t\Rasel\resources\app\core\wa.js -Pattern 'baileysVersion|wipeStates' | Select-Object -First 4 | ForEach-Object { $_.Line.Trim() }
+      - name: reinstalling the same version (the «جرّب التحديث» path) must also pass
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:TEMP 'Rasel-update\2.3.32'
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $dir 'apply.ps1') -SourceDir $dir -InstallDir C:\t\Rasel -ResultPath C:\t\result3.json -Version 2.3.32 -LogPath C:\t\log3.txt -WaitPid 0
+          "same-version exit code = $LASTEXITCODE"
+          Get-Content C:\t\log3.txt
+          $res = Get-Content C:\t\result3.json -Raw | ConvertFrom-Json
+          if (-not $res.ok) { throw "reinstalling the same version failed: $($res.message)" }
+          $after = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "version after the same-version reinstall = $after"
+          if ($after -ne '2.3.32') { throw "the live app folder is $after after the reinstall" }
+      - name: a manifest version that does not match the payload must be refused
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:TEMP 'Rasel-update\2.3.32'
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $dir 'apply.ps1') -SourceDir $dir -InstallDir C:\t\Rasel -ResultPath C:\t\result2.json -Version 9.9.9 -LogPath C:\t\log2.txt -WaitPid 0
+          "guard exit code = $LASTEXITCODE"
+          Get-Content C:\t\log2.txt
+          $res = Get-Content C:\t\result2.json -Raw | ConvertFrom-Json
+          "guard result ok = $($res.ok) code = $($res.code)"
+          $after = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "version after the refused update = $after"
+          if ($res.ok) { throw "a mismatched payload was accepted" }
+          if ($after -ne '2.3.32') { throw "the refused update damaged the live app ($after)" }
+          exit 0
+      - name: an incomplete payload must be refused and must not touch the live folder
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:TEMP 'Rasel-update\2.3.32'
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          New-Item -ItemType Directory -Force -Path C:\t\half | Out-Null
+          Copy-Item -LiteralPath C:\t\app.zip -Destination C:\t\half\app.zip -Force
+          $zip = [System.IO.Compression.ZipFile]::Open('C:\t\half\app.zip', [System.IO.Compression.ZipArchiveMode]::Update)
+          $e = $zip.GetEntry('main.js')
+          if ($e) { $e.Delete(); "removed main.js from the copy" } else { throw "main.js not found in the payload copy" }
+          $zip.Dispose()
+          & powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File (Join-Path $dir 'apply.ps1') -SourceDir C:\t\half -InstallDir C:\t\Rasel -ResultPath C:\t\result4.json -Version 2.3.32 -LogPath C:\t\log4.txt -WaitPid 0
+          "incomplete exit code = $LASTEXITCODE"
+          Get-Content C:\t\log4.txt
+          $res = Get-Content C:\t\result4.json -Raw | ConvertFrom-Json
+          "incomplete result ok = $($res.ok) code = $($res.code) message = $($res.message)"
+          $after = (Get-Content C:\t\Rasel\resources\app\package.json -Raw | ConvertFrom-Json).version
+          "version after the refused incomplete payload = $after"
+          if ($res.ok) { throw "an incomplete payload was accepted" }
+          if ($after -ne '2.3.32') { throw "the incomplete payload damaged the live app ($after)" }
+          exit 0
