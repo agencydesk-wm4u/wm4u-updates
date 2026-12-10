@@ -1,0 +1,55 @@
+name: barq-145-pub
+on:
+  push:
+    paths:
+      - .github/workflows/barq-145-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=18309eblNjhqUxQ5H36BHWqwlbSjPmfSB&export=download&confirm=t"
+      - name: verify app
+        run: echo "52c3d1b526413d514d45e8a26909238f7fe80e99788414ade76e20d9d61c1221  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1SfAFQbMDLYr0BQqOIYK64g2PilgKwGkO&export=download&confirm=t"
+      - name: verify setup
+        run: echo "f3e5cb18802b3e95165c6b5838e565f851a73034f31f53507607aaab775bb3f0  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/barq/1.4.5/setup releases/barq/latest
+          mv app.zip releases/barq/1.4.5/app.zip
+          mv setup.zip releases/barq/1.4.5/setup/Barq-Setup-1.4.5.zip
+          cp releases/barq/1.4.5/setup/Barq-Setup-1.4.5.zip releases/barq/latest/Barq-Setup.zip
+      - name: manifest
+        run: |
+          cat > barq.json <<'JSON'
+          {
+            "product": "barq",
+            "name": "برق",
+            "version": "1.4.5",
+            "published_at": "2026-12-10T19:27:00+00:00",
+            "notes": "السيتاب بقى بيفك ضغط ملفاته بواجهة الضغط اللي في ويندوز (.NET ZipFile) بدل Expand-Archive، فالتسطيب بيمشي على PowerShell 5.1 اللي على ويندوز ١٠ و١١. ولو فك الضغط فشل لأي سبب، الرسالة بقت بتطبع الخطأ الحقيقي من ويندوز بدل رسالة عامة. زائد سطر «installed to» بقى بيطبع مسار التسطيب الصح بدل مسار فاضي. البرنامج نفسه ما اتغيرش.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.5/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.5/app.zip",
+            "size": 3906718,
+            "sha256": "52c3d1b526413d514d45e8a26909238f7fe80e99788414ade76e20d9d61c1221",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/barq barq.json
+          git commit -m "barq 1.4.5: setup unpacks with the .NET zip API so it installs on PowerShell 5.1"
+          git pull --rebase origin main
+          git push
+      - name: purge cdn
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/barq.json" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.5/app.zip" || true
