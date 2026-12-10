@@ -1,0 +1,26 @@
+name: tmp-publish-rasel-2327
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-publish-rasel-2327.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch payload from drive
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1rcyKux_gcUf9322A5xYcSGsh7i6NPury&export=download&confirm=t"
+      - name: verify hash
+        run: echo "716e4e8ee3fa853754d15d540abf8aa87a7cccd3ef4ba1acb5383e2540ad3de8  app.zip" | sha256sum -c -
+      - name: place payload
+        run: mkdir -p releases/rasel/2.3.27 && mv app.zip releases/rasel/2.3.27/app.zip
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add releases/rasel/2.3.27/app.zip
+          git commit -m "rasel 2.3.27 payload"
+          git push
