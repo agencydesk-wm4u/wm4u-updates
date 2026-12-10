@@ -1,0 +1,20 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.6-setup.zip  (558990 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\radar\Radar-2.0.6-setup\Radar-2.0.6  (spaces = False)
+  \Radar-2.0.6\app.zip  548973
+  \Radar-2.0.6\install.ps1  21494
+  \Radar-2.0.6\README.txt  3955
+  \Radar-2.0.6\Setup-Radar.bat  5029
+  \Radar-2.0.6\Update-Radar.bat  2005
+setup script: C:\Users\runneradmin\Downloads\radar\Radar-2.0.6-setup\Radar-2.0.6\Radar-2.0.6\Setup-Radar.bat
+setup exit code = 255
+
+ Radar - setup v2.0.6
+
+ Part 1 gets the official Electron runtime (~150 MB) if it is not on this PC.
+ Part 2 installs the program. Every step prints its number.
+
+... was unexpected at this time.
+--- C:\Users\runneradmin\AppData\Local\Radar-setup.log (full) ---
+
+===== Radar setup v2.0.6 started Thu 12/10/2026 19:50:38.04 =====
