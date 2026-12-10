@@ -1,12 +1,12 @@
 {
   "product": "radar",
   "name": "رادار",
-  "version": "2.0.3",
-  "published_at": "2026-12-10T18:46:19+00:00",
-  "notes": "تسطيب أنضف: رسالة آخر خطوة بقت بتطبع مسار التسطيب، ولوج التسطيب بقى UTF-8 من أول بايت فالعربي فيه بيتقري صح في أي محرر (وبيحوّل اللوجات القديمة تلقائيًا)، وفك الملفات بيمشي على واجهة الضغط المدمجة وبيقدر يفك ملف ملف لو احتاج، وأي فشل بيطبع سببه الحقيقي. البرنامج نفسه ما اتغيرش عن 2.0.0 غير رقم الإصدار.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.3/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.3/app.zip",
-  "size": 548815,
-  "sha256": "f579fbca85e7d2e7c2a7f54c11438bfde0733bb2ebafc39b70ea3f73c3bfa5e2",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.3-setup.zip"
+  "version": "2.0.4",
+  "published_at": "2026-12-10T19:26:22+00:00",
+  "notes": "إصلاح التفعيل: السيرفر بيبعت التوكن في جزئين (payload.signature) والبرنامج كان مستني تلاتة، فكان بيقول «التوكن مش سليم» بعد ما التفعيل ينجح ويرجع لشاشة التفعيل. بقى بيقبل الاتنين، ومتأكد بمفتاح حقيقي: تفعيل على جهاز واحد، توكن بيتأكد أوفلاين، وجهاز تاني بيترفض. زائد تحسينات التسطيب من 2.0.3 (مسار التسطيب في الرسالة، ولوج UTF-8 مقروء).",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.4/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.4/app.zip",
+  "size": 548973,
+  "sha256": "6210ff7224c2a4d97b65ccaadb71868ce4d425659f435d80d48f37ef0b4d4886",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.4-setup.zip"
 }
