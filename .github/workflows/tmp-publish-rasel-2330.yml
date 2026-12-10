@@ -12,13 +12,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: fetch payload
-        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1-ABG2jQuCJaHxeb2HAUuOaiHq-6XULOc&export=download&confirm=t"
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1M7uJiolUu5w7fUx9YlrqJ5w1CUfkVjRU&export=download&confirm=t"
       - name: verify payload
-        run: echo "95088225f73e31fda003623480f14c42ab0c0d6a1018d762bc8aa3df5270808a  app.zip" | sha256sum -c -
+        run: echo "1f5d08605d815c2ca3afe4b191d2e1a12e6054e7b75c92e8fd919d6b85c0cd89  app.zip" | sha256sum -c -
       - name: fetch setup
-        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1DWBTv7ZR_Csq1RU56hlUlnw6dw1W01HF&export=download&confirm=t"
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1m2sxcVy8380zP_gM-bx4-9E80TPkdW2Z&export=download&confirm=t"
       - name: verify setup
-        run: echo "b449d8887831f6c74a86be7f7c35951f754d95f28501f72f96b56c0ddaca7af3  setup.zip" | sha256sum -c -
+        run: echo "cae7c8e0d41ef8e547dd9060fb41f8edc1515ef862691f39c1ef787228a325fd  setup.zip" | sha256sum -c -
       - name: place
         run: |
           mkdir -p releases/rasel/2.3.30
@@ -29,5 +29,6 @@ jobs:
           git config user.name WM4U
           git config user.email updates@wemarketing4u.com
           git add releases/rasel/2.3.30
-          git commit -m "rasel 2.3.30 payload + setup"
+          git commit -m "rasel 2.3.30 payload + setup (final)"
+          git pull --rebase origin main
           git push
