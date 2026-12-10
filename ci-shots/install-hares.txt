@@ -1,0 +1,66 @@
+package: https://drive.usercontent.google.com/download?id=10NLuVOk21O1IUIULDpbv41TW-R6Jm5pZ&export=download&confirm=t  (552876 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\hares test  (spaces = True)
+  \app.zip  541814
+  \install.ps1  18811
+  \README.txt  5032
+  \Setup-Hares.bat  4363
+  \Update-Hares.bat  1192
+setup script: C:\Users\runneradmin\Downloads\hares test\Setup-Hares.bat
+setup exit code = 2
+
+ Hares - setup v1.1.1
+
+ Part 1 downloads the official Electron runtime (~150 MB) if it is not on this PC.
+ Part 2 installs the program. Every step prints its number.
+
+ Downloading from GitHub ...
+ Checking the download (size and SHA-256)...
+ Download complete and correct.
+
+ Installing...
+
+[1/9] Closing the program if it is open
+      ok
+
+[2/9] Checking the package files
+      app.zip 0.5 MB
+
+[3/9] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Hares.new
+
+[4/9] Unpacking the Electron runtime (about 150 MB)
+
+  [FAILED] Setup stopped at step 4 of 9: the runtime archive could not be unpacked.
+  What to do: Delete the file in %TEMP% named electron-v45.6.1-win32-x64.zip and run Setup again.
+  The previous installation was not changed.
+
+ [FAILED] Setup stopped. Read the step number above, and the log: C:\Users\runneradmin\AppData\Local\Hares-setup.log
+
+#=#=#                                                                          
+                                                                           0.0%
+#########                                                                 13.2%
+###################                                                       27.2%
+##############################                                            43.0%
+##########################################                                59.5%
+######################################################                    75.6%
+################################################################          90.1%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\Hares-setup.log (full) ---
+
+===== Hares setup v1.1.1 started Thu 12/10/2026 20:27:07.26 =====
+[20:27:11] 
+[20:27:11] [1/9] Closing the program if it is open
+[20:27:12]       ok
+[20:27:12] 
+[20:27:12] [2/9] Checking the package files
+[20:27:12]       app.zip 0.5 MB
+[20:27:12] 
+[20:27:12] [3/9] Preparing the install folder
+[20:27:12]       C:\Users\runneradmin\AppData\Local\Hares.new
+[20:27:12] 
+[20:27:12] [4/9] Unpacking the Electron runtime (about 150 MB)
+[20:27:12] 
+[20:27:12]   [FAILED] Setup stopped at step 4 of 9: the runtime archive could not be unpacked.
+[20:27:12]   What to do: Delete the file in %TEMP% named electron-v45.6.1-win32-x64.zip and run Setup again.
+[20:27:12]   The previous installation was not changed.
