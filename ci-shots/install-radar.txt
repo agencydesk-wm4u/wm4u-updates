@@ -1,0 +1,119 @@
+package: https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/radar-2.1.2/Radar-2.1.2-setup.zip  (159213146 bytes)
+outer unpack via Expand-Archive
+  big file check: electron-v45.6.1-win32-x64.zip  size=158652403  sha256=E7677A96D51A3C6F4EB6B3D9FC68600F50720E31B9D9CE2F5AFAB1BBE091348D
+nested path: C:\Users\runneradmin\Downloads\radar\Radar 2.1.2-setup  (spaces = True)
+  \Radar-2.1.2\app.zip  548973
+  \Radar-2.1.2\electron-v45.6.1-win32-x64.zip  158652403
+  \Radar-2.1.2\install.ps1  29423
+  \Radar-2.1.2\README.txt  4196
+  \Radar-2.1.2\Setup-Radar.bat  181
+  \Radar-2.1.2\Update-Radar.bat  190
+setup script: C:\Users\runneradmin\Downloads\radar\Radar 2.1.2-setup\Radar-2.1.2\Setup-Radar.bat
+setup exit code = 0
+===== Radar 2.1.2 setup  2026-12-10 20:40:45  PowerShell 5.1.26100.33822 =====
+
+[1/10] Closing the program if it is open
+      ok
+
+[2/10] Checking the package files
+      app.zip 0.5 MB
+
+[3/10] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Radar.new
+
+[4/10] Checking the Electron runtime in this package
+      runtime file: C:\Users\runneradmin\Downloads\radar\Radar 2.1.2-setup\Radar-2.1.2\electron-v45.6.1-win32-x64.zip
+      size:   158652403 bytes (expected 158652403)
+      sha256: e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d
+      expect: e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d
+      runtime verified: 151.3 MB
+
+[5/10] Unpacking the Electron runtime
+      electron.exe in place
+      Radar.exe in place (its own process name)
+
+[6/10] Installing the program files
+      39 files installed
+
+[7/10] Finishing the installation
+      installed to C:\Users\runneradmin\AppData\Local\Radar
+
+[8/10] Creating the Desktop shortcut
+      shortcut points to C:\Users\runneradmin\AppData\Local\Radar\Radar.exe
+
+[9/10] Opening the program and reading its data
+      exit code 0
+      version 2.1.2 Â· build 2026-12-10T2038Z Â· sites 0 Â· keys 0
+      Ù…Ø¬Ù„Ø¯ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª: ok C:\Users\runneradmin\AppData\Roaming\Radar
+      Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª: ok 0 Ù…ÙˆÙ‚Ø¹
+      Ù…Ø­Ø±Ùƒ Ø§Ù„ÙØ­Øµ: ok 34 Ù‚Ø§Ø¹Ø¯Ø©
+      Ø¯Ø±Ø¬Ø© v3: ok 7 Ù…Ø¬Ø§Ù„Ø§Øª
+      ØªØµØ¯ÙŠØ± Excel: ok 3737 Ø¨Ø§ÙŠØª
+      Ù…ÙˆÙ„Ù‘Ø¯ Ø§Ù„ØªÙ‚Ø±ÙŠØ±: ok 14 Ù‚Ø³Ù…
+      Ø§Ù„ØªØ±Ø®ÙŠØµ: ok DEV-8F29-796F-9A31 Â· unknown
+      Ù…Ø­Ø¯Ù‘Ø« Ø§Ù„Ù†Ø³Ø®: ok radar.json
+      ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬: ok ui/index.html
+      Ø£ÙŠÙ‚ÙˆÙ†Ø© Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬: ok assets/icon.png
+
+[10/10] Done
+      Your site list, results and settings live in %APPDATA%\Radar and are kept on every update.
+      The program always installs to the same folder, so the Desktop shortcut keeps working on every update.
+      Open "Radar" from the Desktop.
+      The program opened on its own and read its site list and settings.
+
+  [OK] Setup finished.
+--- C:\Users\runneradmin\AppData\Local\Radar-setup.log (full) ---
+[20:40:45] ===== Radar 2.1.2 setup  2026-12-10 20:40:45  PowerShell 5.1.26100.33822 =====
+[20:40:45] 
+[20:40:45] [1/10] Closing the program if it is open
+[20:40:46]       ok
+[20:40:46] 
+[20:40:46] [2/10] Checking the package files
+[20:40:46]       app.zip 0.5 MB
+[20:40:46] 
+[20:40:46] [3/10] Preparing the install folder
+[20:40:46]       C:\Users\runneradmin\AppData\Local\Radar.new
+[20:40:46] 
+[20:40:46] [4/10] Checking the Electron runtime in this package
+[20:40:46]       runtime file: C:\Users\runneradmin\Downloads\radar\Radar 2.1.2-setup\Radar-2.1.2\electron-v45.6.1-win32-x64.zip
+[20:40:46]       size:   158652403 bytes (expected 158652403)
+[20:40:46]       sha256: e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d
+[20:40:46]       expect: e7677a96d51a3c6f4eb6b3d9fc68600f50720e31b9d9ce2f5afab1bbe091348d
+[20:40:46]       runtime verified: 151.3 MB
+[20:40:46] 
+[20:40:46] [5/10] Unpacking the Electron runtime
+[20:40:50]       electron.exe in place
+[20:40:50]       Radar.exe in place (its own process name)
+[20:40:50] 
+[20:40:50] [6/10] Installing the program files
+[20:40:50]       39 files installed
+[20:40:50] 
+[20:40:50] [7/10] Finishing the installation
+[20:40:52]       installed to C:\Users\runneradmin\AppData\Local\Radar
+[20:40:52] 
+[20:40:52] [8/10] Creating the Desktop shortcut
+[20:40:54]       shortcut points to C:\Users\runneradmin\AppData\Local\Radar\Radar.exe
+[20:40:54] 
+[20:40:54] [9/10] Opening the program and reading its data
+[20:40:55]       exit code 0
+[20:40:56]       version 2.1.2 Â· build 2026-12-10T2038Z Â· sites 0 Â· keys 0
+[20:40:56]       Ù…Ø¬Ù„Ø¯ Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª: ok C:\Users\runneradmin\AppData\Roaming\Radar
+[20:40:56]       Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª: ok 0 Ù…ÙˆÙ‚Ø¹
+[20:40:56]       Ù…Ø­Ø±Ùƒ Ø§Ù„ÙØ­Øµ: ok 34 Ù‚Ø§Ø¹Ø¯Ø©
+[20:40:56]       Ø¯Ø±Ø¬Ø© v3: ok 7 Ù…Ø¬Ø§Ù„Ø§Øª
+[20:40:56]       ØªØµØ¯ÙŠØ± Excel: ok 3737 Ø¨Ø§ÙŠØª
+[20:40:56]       Ù…ÙˆÙ„Ù‘Ø¯ Ø§Ù„ØªÙ‚Ø±ÙŠØ±: ok 14 Ù‚Ø³Ù…
+[20:40:56]       Ø§Ù„ØªØ±Ø®ÙŠØµ: ok DEV-8F29-796F-9A31 Â· unknown
+[20:40:56]       Ù…Ø­Ø¯Ù‘Ø« Ø§Ù„Ù†Ø³Ø®: ok radar.json
+[20:40:56]       ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬: ok ui/index.html
+[20:40:56]       Ø£ÙŠÙ‚ÙˆÙ†Ø© Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬: ok assets/icon.png
+[20:40:56] 
+[20:40:56] [10/10] Done
+[20:40:56]       Your site list, results and settings live in %APPDATA%\Radar and are kept on every update.
+[20:40:56]       The program always installs to the same folder, so the Desktop shortcut keeps working on every update.
+[20:40:56]       Open "Radar" from the Desktop.
+[20:40:56]       The program opened on its own and read its site list and settings.
+[20:40:56] 
+[20:40:56]   [OK] Setup finished.
+installed: C:\Users\runneradmin\AppData\Local\Radar\Radar.exe
+installed version = 2.1.2
