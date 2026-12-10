@@ -1,0 +1,118 @@
+package: https://drive.usercontent.google.com/download?id=1rY6jNzzT65sN7RCKApeAxmWlQZQHiuzt&export=download&confirm=t  (598838 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\hares 1.1.6 test  (spaces = True)
+  \app.zip  587398
+  \install.ps1  20305
+  \README.txt  5032
+  \Setup-Hares.bat  4613
+  \Update-Hares.bat  1225
+setup script: C:\Users\runneradmin\Downloads\hares 1.1.6 test\Setup-Hares.bat
+setup exit code = 0
+
+ Hares - setup v1.1.6
+
+ Part 1 downloads the official Electron runtime (~150 MB) if it is not on this PC.
+ Part 2 installs the program. Every step prints its number.
+
+ Downloading from GitHub ...
+ Checking the download (size and SHA-256)...
+ Download complete and correct.
+
+ Installing...
+
+[1/9] Closing the program if it is open
+      ok
+
+[2/9] Checking the package files
+      app.zip 0.6 MB
+
+[3/9] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Hares.new
+
+[4/9] Unpacking the Electron runtime (about 150 MB)
+      electron.exe in place
+      Hares.exe in place (its own process name)
+
+[5/9] Installing the program files
+      117 files installed
+
+[6/9] Finishing the installation
+      removed an empty leftover folder
+      installed to C:\Users\runneradmin\AppData\Local\Hares
+
+[7/9] Creating the Desktop shortcut
+      shortcut points to C:\Users\runneradmin\AppData\Local\Hares\Hares.exe
+
+[8/9] Opening the program and reading its data
+      exit code 0
+      version 1.1.6 Â· build 2026-12-10T224125Z Â· sites 0 Â· keys 0
+      data: ok Ø§Ù„Ù…ÙˆØ§Ù‚Ø¹: 0 Â· Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª: Ù…ÙˆØ¬ÙˆØ¯Ø©
+      datafile: ok Ù…ÙÙŠØ´ Ù…Ù„Ù Ø¨ÙŠØ§Ù†Ø§Øª Ù„Ø³Ù‡ â€” Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬ Ù‡ÙŠØ¹Ù…Ù„ ÙˆØ§Ø­Ø¯
+      keys: ok 0 Ù…ÙØªØ§Ø­ Ù…Ù‚Ø±ÙˆØ¡ Â· Ø§Ù„Ø­Ù…Ø§ÙŠØ©: Ù…Ù„Ù Ù…Ø­Ù„ÙŠ Ø¨Ø¯ÙˆÙ† ØªØ´ÙÙŠØ± Ø§Ù„Ù†Ø¸Ø§Ù…
+      creds: ok Ù…ÙÙŠØ´ Ù…ÙˆØ§Ù‚Ø¹ Ù…Ø¶Ø§ÙØ© Ù„Ø³Ù‡
+      queue: ok 0 Ø¹Ù†ØµØ± ÙÙŠ Ø§Ù„Ø·Ø§Ø¨ÙˆØ±
+      writable: ok C:\Users\runneradmin\AppData\Roaming\Hares
+      version: ok 1.1.6 Â· Ø¨Ù†Ø§Ø¡ 2026-12-10T224125Z
+
+[9/9] Done
+      Your mailboxes, templates and log live in %APPDATA%\Hares and are kept on every update.
+      The program always installs to the same folder, so the Desktop shortcut keeps working on every update.
+      Open "Hares" from the Desktop.
+      The program opened on its own and read its data and keys.
+
+ Setup finished. Open "Hares" from the Desktop.
+ The program always installs to the same folder, so this shortcut keeps working on every update.
+
+#=#=#                                                                          
+#######                                                                   10.8%
+###################                                                       26.5%
+################################                                          44.9%
+##########################################                                59.6%
+########################################################                  78.9%
+###################################################################       94.3%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\Hares-setup.log (full) ---
+
+===== Hares setup v1.1.6 started Thu 12/10/2026 22:49:11.11 =====
+[22:49:15] 
+[22:49:15] [1/9] Closing the program if it is open
+[22:49:15]       ok
+[22:49:15] 
+[22:49:15] [2/9] Checking the package files
+[22:49:15]       app.zip 0.6 MB
+[22:49:15] 
+[22:49:15] [3/9] Preparing the install folder
+[22:49:15]       C:\Users\runneradmin\AppData\Local\Hares.new
+[22:49:15] 
+[22:49:15] [4/9] Unpacking the Electron runtime (about 150 MB)
+[22:49:19]       electron.exe in place
+[22:49:19]       Hares.exe in place (its own process name)
+[22:49:19] 
+[22:49:19] [5/9] Installing the program files
+[22:49:19]       117 files installed
+[22:49:19] 
+[22:49:19] [6/9] Finishing the installation
+[22:49:21]       removed an empty leftover folder
+[22:49:21]       installed to C:\Users\runneradmin\AppData\Local\Hares
+[22:49:21] 
+[22:49:21] [7/9] Creating the Desktop shortcut
+[22:49:23]       shortcut points to C:\Users\runneradmin\AppData\Local\Hares\Hares.exe
+[22:49:23] 
+[22:49:23] [8/9] Opening the program and reading its data
+[22:49:24]       exit code 0
+[22:49:25]       version 1.1.6 Â· build 2026-12-10T224125Z Â· sites 0 Â· keys 0
+[22:49:25]       data: ok Ø§Ù„Ù…ÙˆØ§Ù‚Ø¹: 0 Â· Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª: Ù…ÙˆØ¬ÙˆØ¯Ø©
+[22:49:25]       datafile: ok Ù…ÙÙŠØ´ Ù…Ù„Ù Ø¨ÙŠØ§Ù†Ø§Øª Ù„Ø³Ù‡ â€” Ø§Ù„Ø¨Ø±Ù†Ø§Ù…Ø¬ Ù‡ÙŠØ¹Ù…Ù„ ÙˆØ§Ø­Ø¯
+[22:49:25]       keys: ok 0 Ù…ÙØªØ§Ø­ Ù…Ù‚Ø±ÙˆØ¡ Â· Ø§Ù„Ø­Ù…Ø§ÙŠØ©: Ù…Ù„Ù Ù…Ø­Ù„ÙŠ Ø¨Ø¯ÙˆÙ† ØªØ´ÙÙŠØ± Ø§Ù„Ù†Ø¸Ø§Ù…
+[22:49:25]       creds: ok Ù…ÙÙŠØ´ Ù…ÙˆØ§Ù‚Ø¹ Ù…Ø¶Ø§ÙØ© Ù„Ø³Ù‡
+[22:49:25]       queue: ok 0 Ø¹Ù†ØµØ± ÙÙŠ Ø§Ù„Ø·Ø§Ø¨ÙˆØ±
+[22:49:25]       writable: ok C:\Users\runneradmin\AppData\Roaming\Hares
+[22:49:25]       version: ok 1.1.6 Â· Ø¨Ù†Ø§Ø¡ 2026-12-10T224125Z
+[22:49:25] 
+[22:49:25] [9/9] Done
+[22:49:25]       Your mailboxes, templates and log live in %APPDATA%\Hares and are kept on every update.
+[22:49:25]       The program always installs to the same folder, so the Desktop shortcut keeps working on every update.
+[22:49:25]       Open "Hares" from the Desktop.
+[22:49:25]       The program opened on its own and read its data and keys.
+installed: C:\Users\runneradmin\AppData\Local\Hares\Hares.exe
+installed version = 1.1.6
