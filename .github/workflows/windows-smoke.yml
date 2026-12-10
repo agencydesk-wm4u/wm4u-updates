@@ -27,6 +27,10 @@ on:
         description: 'optional: button labels to click inside the app, in order, comma separated; a screenshot after each'
         required: false
         default: ''
+      pre_click:
+        description: 'optional: click this label first (e.g. a settings tab), wait, then fill the text box'
+        required: false
+        default: ''
       package_script:
         description: 'optional: name of a .ps1 inside the package to run after install (e.g. Check-Sada-Window.ps1)'
         required: false
@@ -281,6 +285,7 @@ jobs:
           $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"
           $fill='${{ inputs.fill_text }}'.Trim()
           $clicks='${{ inputs.click_text }}'.Trim()
+          $pre='${{ inputs.pre_click }}'.Trim()
           $p=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
           $ok=$false
           for($i=0;$i -lt 40;$i++){ Start-Sleep -Seconds 2; try{ $t=Invoke-RestMethod 'http://127.0.0.1:9222/json/list' -TimeoutSec 3; if($t){$ok=$true;break} }catch{} }
@@ -297,6 +302,7 @@ jobs:
           const out = process.argv[2];
           const fillText = process.argv[3] || '';
           const clickList = (process.argv[4] || '').split(',').map(s => s.trim()).filter(Boolean);
+          const preClick = process.argv[5] || '';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
           (async () => {
             const list = await (await fetch('http://127.0.0.1:9222/json/list')).json();
@@ -325,7 +331,14 @@ jobs:
             console.log('dom buttons: ' + await evalJs("(() => [...document.querySelectorAll('button,a,[role=button]')].map(e => ((e.offsetParent!==null)?'[vis] ':'[hid] ') + (e.innerText||e.value||e.getAttribute('aria-label')||'').trim().slice(0,40).split(String.fromCharCode(10)).join(' ')).filter(Boolean).join(' || ').slice(0,1500))()"));
             const keyHint = "XXXX|كود التفعيل|مفتاح|key|licen|serial";
             const pickKey = () => evalJs("(() => { const vis=[...document.querySelectorAll('input,textarea')].filter(e=>e.offsetParent!==null&&!e.disabled&&e.type!=='hidden'); const re=new RegExp('" + keyHint + "','i'); const hint=vis.find(e=>re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))); return hint ? 'KEY FIELD: '+(hint.placeholder||hint.name||'') : (vis[0] ? 'FIRST: '+(vis[0].placeholder||vis[0].name||'(no placeholder)') : 'NONE'); })()");
-            if (fillText) {
+            if (preClick) {
+  const r0 = await evalJs('(() => { const want = ' + JSON.stringify(preClick) + '; const els = [...document.querySelectorAll("button,a,[role=button]")]; let hit = els.filter(e => (e.innerText||"").trim() === want && e.offsetParent !== null)[0] || els.filter(e => (e.innerText||"").includes(want) && e.offsetParent !== null).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length)[0]; if (!hit) return "NOT FOUND: " + want; hit.click(); return "pre-clicked: " + (hit.innerText||"").trim().slice(0,40); })()');
+  console.log('pre-click -> ' + r0);
+  await sleep(4000);
+  await grab(out.replace('.png', '-pre.png'));
+  console.log('page text after pre-click: ' + await pageText());
+}
+if (fillText) {
               const probe = String(await pickKey());
               console.log('fill target probe: ' + probe);
               if (probe.indexOf('KEY FIELD') < 0) {
@@ -372,7 +385,7 @@ jobs:
           '@
           Push-Location $wd
           npm install ws --silent --no-audit --no-fund | Out-Null
-          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" "$pre" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
           Pop-Location
           $gateBad=$true; $gateLine='no page target recorded'
           try {
