@@ -1,0 +1,107 @@
+name: tmp-publish-rasel-2333-release
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-publish-rasel-2333-release.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch payload
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1aNMoAV2u4MpxFhuqWMV9S70HxrqsfJrI&export=download&confirm=t"
+      - name: verify payload
+        run: echo "075c55daaf96ccc119d9dc9aa630d3d77c95fd7fcf1b7793954ab511f810d073  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1V4-252-wTFonkCEHV8eb22u0MozahMaQ&export=download&confirm=t"
+      - name: verify setup
+        run: echo "b7f124951e732d8210825cb3e6e517dc794c516e6c86dc0ebababc174c22a14c  setup.zip" | sha256sum -c -
+      - name: build check 1 - no lone LF in any .bat or .ps1
+        run: |
+          set -e
+          rm -rf /tmp/chk && mkdir -p /tmp/chk/app /tmp/chk/setup
+          unzip -q app.zip -d /tmp/chk/app
+          unzip -q setup.zip -d /tmp/chk/setup
+          bad=0
+          while IFS= read -r f; do
+            lone=$(python3 -c "import sys;b=open(sys.argv[1],'rb').read();print(b.count(b'\n')-b.count(b'\r\n'))" "$f")
+            echo "$lone  $f"
+            if [ "$lone" != "0" ]; then bad=1; fi
+          done < <(find /tmp/chk -type f \( -iname '*.bat' -o -iname '*.ps1' \))
+          if [ "$bad" != "0" ]; then echo "BUILD CHECK FAILED: a .bat or .ps1 has a lone LF"; exit 1; fi
+          echo "build check 1 passed"
+      - name: build check 2 - every core module loads, and local.js loads
+        run: |
+          set -e
+          cd /tmp/chk/app
+          for f in core/*.js; do
+            node -e "require('./$f')" || { echo "BUILD CHECK FAILED: $f threw on require"; exit 1; }
+          done
+          node -e "require('./local.js')" || { echo "BUILD CHECK FAILED: local.js threw on require"; exit 1; }
+          echo "every core module and local.js load cleanly"
+      - name: build check 3 - the send guard exists on the scheduler instance
+        run: |
+          set -e
+          cat > /tmp/g.js <<'JS'
+          const { open } = require('/tmp/chk/app/core/db.js');
+          const { createScheduler } = require('/tmp/chk/app/core/sched.js');
+          const db = open('/tmp/g.db');
+          const sched = createScheduler({ db, wa: {}, onEvent: () => {} });
+          if (typeof sched.directSendGuard !== 'function') { console.error('guard missing on the instance'); process.exit(1); }
+          const J = '201000000001@s.whatsapp.net';
+          db.run("INSERT INTO numbers (id, phone, label, status) VALUES (1,'201000000001','t','connected')");
+          db.run("INSERT INTO sends(number_id,kind,to_jid,text,planned_at,status,created_at) VALUES(1,'cold',?, 'x', ?, 'planned', ?)", J, Date.now(), Date.now());
+          const g = sched.directSendGuard(1, J);
+          if (!g || !g.blocked) { console.error('the guard did not block a busy number'); process.exit(1); }
+          const g2 = sched.directSendGuard(1, '201000000002@s.whatsapp.net');
+          if (g2 && g2.blocked) { console.error('the guard blocked a clean number'); process.exit(1); }
+          console.log('build check 3 passed');
+          JS
+          node /tmp/g.js
+      - name: place the files
+        run: |
+          mkdir -p releases/rasel/2.3.33 releases/rasel/latest
+          mv app.zip releases/rasel/2.3.33/app.zip
+          mv setup.zip releases/rasel/2.3.33/Rasel-Setup-2.3.33.zip
+          cp releases/rasel/2.3.33/Rasel-Setup-2.3.33.zip releases/rasel/latest/Rasel-Setup.zip
+          ls -l releases/rasel/2.3.33 releases/rasel/latest
+      - name: commit the payloads
+        id: payload
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add releases/rasel/2.3.33 releases/rasel/latest/Rasel-Setup.zip
+          git commit -m "rasel 2.3.33 payload + setup"
+          git pull --rebase origin main
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "payload commit $(git rev-parse HEAD)"
+      - name: write rasel.json
+        run: |
+          python3 - <<'PY'
+          import json
+          sha = "${{ steps.payload.outputs.sha }}"
+          p = 'rasel.json'
+          d = json.load(open(p, encoding='utf-8'))
+          d['version'] = '2.3.33'
+          d['published_at'] = '2026-12-10T22:05:00+02:00'
+          d['notes'] = ('2.3.33: البرنامج مابقاش ينهار عند الفتح — كان فيه ReferenceError في وحدة الجدولة بيقتل الـmain process قبل ما أي نافذة تفتح، فمكانش بيفتح خالص. '
+                        'وملفات التسطيب والتحديث (‎.bat و‎.ps1) بقت بنهايات سطور ويندوز CRLF بعد ما كانت لينكس، واللي كان بيوقّع الـ.bat على أي مسار فيه مجلد متداخل. '
+                        'وسطر آخر خطوة في التسطيب بقى بيطبع مسار التثبيت بدل ما يسيبه فاضي.')
+          d['url'] = 'https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.33/app.zip'
+          d['mirror'] = 'https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@' + sha + '/releases/rasel/2.3.33/app.zip'
+          d['size'] = 10529551
+          d['sha256'] = '075c55daaf96ccc119d9dc9aa630d3d77c95fd7fcf1b7793954ab511f810d073'
+          d['setup'] = 'https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.33/Rasel-Setup-2.3.33.zip'
+          open(p, 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + "\n")
+          print(open(p, encoding='utf-8').read())
+          PY
+      - name: commit the manifest
+        run: |
+          git add rasel.json
+          git commit -m "rasel.json: 2.3.33"
+          git pull --rebase origin main
+          git push
