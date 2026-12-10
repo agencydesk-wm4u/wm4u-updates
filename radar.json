@@ -1,12 +1,12 @@
 {
   "product": "radar",
   "name": "رادار",
-  "version": "2.0.5",
-  "published_at": "2026-12-10T19:40:27+00:00",
-  "notes": "إصلاح التسطيب على ويندوز: ملفات التسطيب كانت محفوظة بنهايات سطور لينكس (LF) بدل CRLF، وقارئ أوامر ويندوز كان بيتوه عند القفز لخطوة التسطيب فينادي install.ps1 كأنه أمر ويفشل بـCommandNotFound. الملفات بقت CRLF زي الأصل، والـ.bat بيتأكد إن install.ps1 موجود جنبه (وبيدوّر عليه في مجلد فرعي لو الفك لفّه) وبيقول رسالة مفهومة بدل خطأ PowerShell، وبيحافظ على كود الخروج بعد الرجوع من المجلد. البرنامج نفسه ما اتغيرش غير رقم الإصدار.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.5/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.5/app.zip",
+  "version": "2.0.6",
+  "published_at": "2026-12-10T19:49:13+00:00",
+  "notes": "إعادة كتابة ملفات التسطيب: كل الأوامر بقت متتالية بدون goto أو call لأي label، والـ.bat بيدخل فولدر نفسه بـcd /d وينادي install.ps1 بمسار نسبي قصير، ولو النداء رجع غير 0 بيجرب مرة تانية بـ-Command، وبيطبع سطر الأمر قبل تنفيذه، ولو فشل بيطبع وجود الملف وحجمه وإصدار PowerShell وExecutionPolicy، والنجاح ما بيتقالش غير بكود 0.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.6/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.6/app.zip",
   "size": 548973,
-  "sha256": "8c222b256eb1f188e9f300593bf1cd91d1a521ee8eb24fc3e39977cd9270e24b",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.5-setup.zip"
+  "sha256": "dd6521e8597c1b5e4e6084f15ae9acdafeee8fa27abc6eb7ad73bdee741b1966",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.6-setup.zip"
 }
