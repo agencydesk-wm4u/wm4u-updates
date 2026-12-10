@@ -39,6 +39,10 @@ on:
         description: 'TEST ONLY: 1 = put the package app.zip payload into resources\app so a build with a broken installer can still be driven (never install evidence)'
         required: false
         default: ''
+      launcher_name:
+        description: 'optional: exact launcher file name to run, e.g. Update-Radar.bat (default: the first Setup-*.bat)'
+        required: false
+        default: ''
       nest_dir:
         description: 'optional: unpack the package into %USERPROFILE%\\Downloads\\<this> (a nested path, may contain spaces) and run the .bat from there'
         required: false
@@ -94,7 +98,9 @@ jobs:
             Note ("nested path: $pkg  (spaces = " + ($pkg -match ' ') + ")")
           }
           Get-ChildItem $pkg -Recurse -File | ForEach-Object { Note ('  ' + $_.FullName.Replace($pkg,'') + '  ' + $_.Length) }
-          $bat=(Get-ChildItem $pkg -Recurse -Filter 'Setup-*.bat' -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          $ln='${{ inputs.launcher_name }}'.Trim()
+          if($ln){ $bat=(Get-ChildItem $pkg -Recurse -Filter $ln -ErrorAction SilentlyContinue | Select-Object -First 1).FullName; Note ("launcher requested by name: $ln") }
+          else { $bat=(Get-ChildItem $pkg -Recurse -Filter 'Setup-*.bat' -ErrorAction SilentlyContinue | Select-Object -First 1).FullName }
           if(-not $bat){
             Note 'NO setup script (Setup-*.bat) anywhere in the package - nothing will be installed'
             $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8
