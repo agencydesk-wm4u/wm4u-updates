@@ -1,0 +1,34 @@
+name: tmp-publish-rasel-2332
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-publish-rasel-2332.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch payload
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=16n6Sc4OZZag7fx6pkYnrWxdmJSTY5XoH&export=download&confirm=t"
+      - name: verify payload
+        run: echo "99340e6dea79ba6da1c9f492fed74e2f86acd5e2905716810a42d6d976df6263  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1t-By8txNUy39SfU7qfN00So21nwKnSKu&export=download&confirm=t"
+      - name: verify setup
+        run: echo "5d3ff641360300478dfad16ea4fcb6f3085c8f8b0e6f41a63057a03c953134f7  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/rasel/2.3.32
+          mv app.zip releases/rasel/2.3.32/app.zip
+          mv setup.zip releases/rasel/2.3.32/Rasel-Setup-2.3.32.zip
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add releases/rasel/2.3.32
+          git commit -m "rasel 2.3.32 payload + setup"
+          git pull --rebase origin main
+          git push
