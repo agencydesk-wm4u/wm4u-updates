@@ -348,9 +348,12 @@ jobs:
             const keyHint = "XXXX|كود التفعيل|مفتاح|key|licen|serial";
             const pickKey = () => evalJs("(() => { const vis=[...document.querySelectorAll('input,textarea')].filter(e=>e.offsetParent!==null&&!e.disabled&&e.type!=='hidden'); const re=new RegExp('" + keyHint + "','i'); const hint=vis.find(e=>re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))); return hint ? 'KEY FIELD: '+(hint.placeholder||hint.name||'') : (vis[0] ? 'FIRST: '+(vis[0].placeholder||vis[0].name||'(no placeholder)') : 'NONE'); })()");
                       if (preClick) {
-            const r0 = await evalJs('(() => { const want = ' + JSON.stringify(preClick) + '; const els = [...document.querySelectorAll("button,a,[role=button]")]; let hit = els.filter(e => (e.innerText||"").trim() === want && e.offsetParent !== null)[0] || els.filter(e => (e.innerText||"").includes(want) && e.offsetParent !== null).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length)[0]; if (!hit) return "NOT FOUND: " + want; hit.click(); return "pre-clicked: " + (hit.innerText||"").trim().slice(0,40); })()');
-            console.log('pre-click -> ' + r0);
-            await sleep(4000);
+            for (const pl of preClick.split(',').map(s => s.trim()).filter(Boolean)) {
+              const r0 = await evalJs('(() => { const want = ' + JSON.stringify(pl) + '; const els = [...document.querySelectorAll("button,a,[role=button]")]; let hit = els.filter(e => (e.innerText||"").trim() === want && e.offsetParent !== null)[0] || els.filter(e => (e.innerText||"").includes(want) && e.offsetParent !== null).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length)[0]; if (!hit) return "NOT FOUND: " + want; hit.click(); return "pre-clicked: " + (hit.innerText||"").trim().slice(0,40); })()');
+              console.log('pre-click -> ' + r0);
+              await sleep(2500);
+            }
+            await sleep(1500);
             await grab(out.replace('.png', '-pre.png'));
             console.log('page text after pre-click: ' + await pageText());
           }
@@ -367,7 +370,7 @@ jobs:
                 const vis = [...document.querySelectorAll('input,textarea')].filter(e => e.offsetParent !== null && !e.disabled && e.type !== 'hidden');
                 const re = new RegExp(${JSON.stringify(keyHint)}, 'i');
                 const anc = ${JSON.stringify(fillAnchor)};
-                const secs = anc ? [...document.querySelectorAll('section,div')].filter(e => e.offsetParent !== null && (e.innerText||'').includes(anc)).sort((a,b)=>(a.innerText||'').length-(b.innerText||'').length) : [];
+                const secs = anc ? [...document.querySelectorAll('section,div')].filter(e => e.offsetParent !== null && (e.innerText||'').includes(anc) && e.querySelector('input:not([type=hidden]),textarea')).sort((a,b)=>(a.innerText||'').length-(b.innerText||'').length) : [];
                 const el = (anc && secs[0] ? secs[0].querySelector('input:not([type=hidden]),textarea') : null) || vis.find(e => re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))) || vis[0];
                 if (!el) return 'NO INPUT FOUND';
                 const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
@@ -381,7 +384,7 @@ jobs:
               await grab(out.replace('.png', '-filled.png'));
             }
             if (clickAnchor) {
-              const r2 = await evalJs('(() => { const anc = ' + JSON.stringify(clickAnchor) + '; const secs = [...document.querySelectorAll("section,div")].filter(e => e.offsetParent !== null && (e.innerText||"").includes(anc)).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length); const sec = secs[0]; if (!sec) return "NO SECTION: " + anc; const bs = [...sec.querySelectorAll("button,a,[role=button]")]; const b = bs.find(x => /^اختبر/.test((x.innerText||"").trim())) || bs[0]; if (!b) return "NO BUTTON IN SECTION: " + anc; b.click(); return "anchor-clicked: " + (b.innerText||"").trim().slice(0,40); })()');
+              const r2 = await evalJs('(() => { const anc = ' + JSON.stringify(clickAnchor) + '; const secs = [...document.querySelectorAll("section,div")].filter(e => e.offsetParent !== null && (e.innerText||"").includes(anc) && e.querySelector("button,a,[role=button]")).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length); const sec = secs[0]; if (!sec) return "NO SECTION: " + anc; const bs = [...sec.querySelectorAll("button,a,[role=button]")]; const b = bs.find(x => /^اختبر/.test((x.innerText||"").trim())) || bs[0]; if (!b) return "NO BUTTON IN SECTION: " + anc; b.click(); return "anchor-clicked: " + (b.innerText||"").trim().slice(0,40); })()');
               console.log('anchor click -> ' + r2);
               await sleep(20000);
               await grab(out.replace('.png', '-anchorclick.png'));
