@@ -32,3 +32,4 @@ jobs:
           git commit -m "rasel 2.3.30 payload + setup (final)"
           git pull --rebase origin main
           git push
+# re-run after sharing the Drive files
