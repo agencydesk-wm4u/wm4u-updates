@@ -1,0 +1,1 @@
+GATE app_identity: PASS - the program itself opened (title='حارس' url='file:///C:/Users/runneradmin/AppData/Local/Hares/resources/app/ui/index.html')
