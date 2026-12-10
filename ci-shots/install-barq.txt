@@ -1,0 +1,64 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.4/setup/Barq-Setup-1.4.4.zip  (3921404 bytes)
+outer unpack via Expand-Archive
+  \app.zip  3906718
+  \install.ps1  18816
+  \README.txt  17701
+  \Setup-Barq.bat  4270
+  \Update-Barq.bat  1069
+setup script: D:\a\_temp\pkg\Setup-Barq.bat
+setup exit code = 2
+
+ Barq - setup v1.4.4
+
+ Part 1 downloads the official Electron runtime (~150 MB) if it is not on this PC.
+ Part 2 installs the program. Every step prints its number.
+
+ Downloading from GitHub ...
+ Checking the download (size and SHA-256)...
+ Download complete and correct.
+
+ Installing...
+
+[1/9] Closing the program if it is open
+      ok
+
+[2/9] Checking the package files
+      app.zip 3.7 MB
+
+[3/9] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Barq.new
+
+[4/9] Unpacking the Electron runtime (about 150 MB)
+
+  [FAILED] Setup stopped at step 4 of 9: the runtime archive could not be unpacked.
+  What to do: Delete the file in %TEMP% named electron-v45.6.1-win32-x64.zip and run Setup again.
+  The previous installation was not changed.
+
+ [FAILED] Setup stopped. Read the step number above, and the log: C:\Users\runneradmin\AppData\Local\Barq-setup.log
+Press any key to continue . . . 
+
+                                                                           0.0%
+##                                                                         3.6%
+###################                                                       26.4%
+#################################                                         46.3%
+#################################################                         68.1%
+#########################################################                 79.3%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\Barq-setup.log (full) ---
+
+===== Barq setup v1.4.4 started Thu 12/10/2026 19:15:24.03 =====
+[19:15:28] 
+[19:15:28] [1/9] Closing the program if it is open
+[19:15:29]       ok
+[19:15:29] 
+[19:15:29] [2/9] Checking the package files
+[19:15:29]       app.zip 3.7 MB
+[19:15:29] 
+[19:15:29] [3/9] Preparing the install folder
+[19:15:29]       C:\Users\runneradmin\AppData\Local\Barq.new
+[19:15:29] 
+[19:15:29] [4/9] Unpacking the Electron runtime (about 150 MB)
+[19:15:29] 
+[19:15:29]   [FAILED] Setup stopped at step 4 of 9: the runtime archive could not be unpacked.
+[19:15:29]   What to do: Delete the file in %TEMP% named electron-v45.6.1-win32-x64.zip and run Setup again.
+[19:15:29]   The previous installation was not changed.
