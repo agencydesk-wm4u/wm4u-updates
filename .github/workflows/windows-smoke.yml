@@ -79,6 +79,10 @@ on:
         description: 'optional: tab labels to click in order after the row test (comma separated); a screenshot and the row result text after each'
         required: false
         default: ''
+      js_steps:
+        description: 'optional: JS to run in the app page after the fill/click steps (async IIFE returning a string); screenshot + page text right after and 5s later'
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -315,6 +319,7 @@ jobs:
           $sel='${{ inputs.fill_selector }}'.Trim()
           $saveOnly='${{ inputs.save_only }}'.Trim()
           $tabTrip='${{ inputs.tab_roundtrip }}'.Trim()
+          $jsSteps='${{ inputs.js_steps }}'.Trim()
           $p=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
           $ok=$false
           for($i=0;$i -lt 40;$i++){ Start-Sleep -Seconds 2; try{ $t=Invoke-RestMethod 'http://127.0.0.1:9222/json/list' -TimeoutSec 3; if($t){$ok=$true;break} }catch{} }
@@ -337,6 +342,7 @@ jobs:
           const fillSelector = process.argv[8] || '';
           const saveOnly = process.argv[9] || '';
           const tabTrip = process.argv[10] || '';
+          const jsSteps = process.argv[11] || '';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
           (async () => {
             const list = await (await fetch('http://127.0.0.1:9222/json/list')).json();
@@ -405,7 +411,29 @@ jobs:
             if (clickAnchor && saveOnly === '1') {
               const rs = await evalJs('(() => { const anc = ' + JSON.stringify(clickAnchor) + '; const inp = document.querySelector("[data-inp=" + anc + "]"); if (!inp) return "NO INPUT FOR: " + anc; let node = inp; for (let k = 0; k < 7 && node; k++) { node = node.parentElement; if (!node) break; const bs = [...node.querySelectorAll("button,[role=button],a")]; const s = bs.find(x => (x.innerText||"").trim() === "احفظ"); if (s) { s.click(); return "save-clicked: " + (s.innerText||"").trim(); } } return "NO SAVE BUTTON NEAR THE INPUT"; })()');
               console.log('save click -> ' + rs);
-              await sleep(500);
+              const boxJs = "(() => { const e = document.querySelector('#setConn [data-res=\"" + clickAnchor + "\"]'); return e ? (e.innerText||'').trim() : 'NO BOX'; })()";
+              const seen = [];
+              let caught = false;
+              const t0 = Date.now();
+              for (let i = 0; i < 200; i++) {
+                const t = await evalJs(boxJs);
+                if (t && t !== 'NO BOX') {
+                  const last = seen.length ? seen[seen.length - 1].t : null;
+                  if (t !== last) {
+                    const ms = Date.now() - t0;
+                    seen.push({ms: ms, t: t});
+                    if (!caught) { caught = true; await grab(out.replace('.png', '-firstres-' + ms + 'ms.png')); }
+                    if (t.indexOf('بيتأكد') >= 0) { await grab(out.replace('.png', '-pending-' + ms + 'ms.png')); console.log('PENDING LINE CAUGHT at ' + ms + 'ms: ' + t); }
+                    if (t.indexOf('بيتأكد') < 0 && seen.length > 1) break;
+                  }
+                }
+                await sleep(25);
+              }
+              console.log('result-line timeline: ' + JSON.stringify(seen).slice(0, 600));
+              await grab(out.replace('.png', '-save-now.png'));
+              console.log('res now: ' + await evalJs("(() => { const b = document.querySelector('#setConn'); if (!b) return 'no settings screen'; return [...b.querySelectorAll('[data-res]')].map(e => (e.getAttribute('data-res')||'') + '=' + ((e.innerText||'').trim()||'(empty)')).join(' || ').slice(0,1200); })()"));
+              console.log('page text now: ' + await pageText());
+              await sleep(2500);
               await grab(out.replace('.png', '-save-500ms.png'));
               console.log('res at 500ms: ' + await evalJs("(() => { const b = document.querySelector('#setConn'); if (!b) return 'no settings screen'; return [...b.querySelectorAll('[data-res]')].map(e => (e.getAttribute('data-res')||'') + '=' + ((e.innerText||'').trim()||'(empty)')).join(' || ').slice(0,1200); })()"));
               console.log('page text at 500ms: ' + await pageText());
@@ -450,6 +478,16 @@ jobs:
                 console.log('page text after tab ' + k + ': ' + await pageText());
               }
             }
+            if (jsSteps) {
+              const rj = await evalJs(jsSteps);
+              console.log('js_steps -> ' + JSON.stringify(rj).slice(0, 800));
+              await sleep(1500);
+              await grab(out.replace('.png', '-steps.png'));
+              console.log('page text after steps: ' + await pageText());
+              await sleep(4000);
+              await grab(out.replace('.png', '-steps-5s.png'));
+              console.log('page text after steps 5s: ' + await pageText());
+            }
             let n = 0;
             for (const label of clickList) {
               n++;
@@ -473,7 +511,7 @@ jobs:
           '@
           Push-Location $wd
           npm install ws --silent --no-audit --no-fund | Out-Null
-          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" "$pre" "$anchor" "$clickAnchor" "$sel" "$saveOnly" "$tabTrip" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+          node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" "$pre" "$anchor" "$clickAnchor" "$sel" "$saveOnly" "$tabTrip" "$jsSteps" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
           $rl='${{ inputs.relaunch_seconds }}'.Trim()
           if($rl){
             "relaunch test: killing the app and starting it again, waiting $rl s" | Tee-Object -Append -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
