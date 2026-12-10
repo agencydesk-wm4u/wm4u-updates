@@ -1,0 +1,55 @@
+name: barq-144-pub
+on:
+  push:
+    paths:
+      - .github/workflows/barq-144-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1lsbpcY1PhMzS2oaITvHifZReAZG3lEnE&export=download&confirm=t"
+      - name: verify app
+        run: echo "27a91f82dfe2e33933afd89b4ee59cf601e16a1f5c85acce868e77ec5b5a888b  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1UxCHs6_vEFjFq32PlcJ_DFpztNj47eD_&export=download&confirm=t"
+      - name: verify setup
+        run: echo "a18ee7dfcb411389b994bb46e47b882796ad6eda264d4273f3dea88a11294fdd  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/barq/1.4.4/setup releases/barq/latest
+          mv app.zip releases/barq/1.4.4/app.zip
+          mv setup.zip releases/barq/1.4.4/setup/Barq-Setup-1.4.4.zip
+          cp releases/barq/1.4.4/setup/Barq-Setup-1.4.4.zip releases/barq/latest/Barq-Setup.zip
+      - name: manifest
+        run: |
+          cat > barq.json <<'JSON'
+          {
+            "product": "barq",
+            "name": "برق",
+            "version": "1.4.4",
+            "published_at": "2026-12-10T17:36:00+00:00",
+            "notes": "النسخة اللي بتتحفظ في مجلد «المُرسَل» بقت فيها نفس هيدر إلغاء الاشتراك اللي بيتبعت فعليًا (List-Unsubscribe-Post: List-Unsubscribe=One-Click). الرسالة اللي بتوصل للمستلم ما كانتش متأثرة. زائد اختبار بيمسك الفرق، والمجموعة بقت ٨٤ اختبار كلها بتعدي.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.4/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.4/app.zip",
+            "size": 3906718,
+            "sha256": "27a91f82dfe2e33933afd89b4ee59cf601e16a1f5c85acce868e77ec5b5a888b",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/barq barq.json
+          git commit -m "barq 1.4.4: the saved Sent copy carries the same one-click unsubscribe header"
+          git pull --rebase origin main
+          git push
+      - name: purge cdn
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/barq.json" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.4/app.zip" || true
