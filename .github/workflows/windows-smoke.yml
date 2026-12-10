@@ -55,7 +55,7 @@ jobs:
           $ErrorActionPreference='Stop'
           $prog='${{ inputs.program }}'.Trim().ToLower(); $ver='${{ inputs.version }}'.Trim(); $zu='${{ inputs.zip_url }}'.Trim()
           $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"; New-Item -ItemType Directory -Force $shots|Out-Null
-          $map=@{sada=@{l='Sada';d="$env:LOCALAPPDATA\Sada";e='Sada.exe'};rasel=@{l='Rasel';d="$env:LOCALAPPDATA\WM4UWhatsApp";e='Rasel.exe'};barq=@{l='Barq';d="$env:LOCALAPPDATA\Barq";e='Barq.exe'};fbhub=@{l='FBHub';d="$env:LOCALAPPDATA\FBHub";e='FBHub.exe'}}
+          $map=@{sada=@{l='Sada';d="$env:LOCALAPPDATA\Sada";e='Sada.exe'};rasel=@{l='Rasel';d="$env:LOCALAPPDATA\WM4UWhatsApp";e='Rasel.exe'};barq=@{l='Barq';d="$env:LOCALAPPDATA\Barq";e='Barq.exe'};fbhub=@{l='FBHub';d="$env:LOCALAPPDATA\FBHub";e='FBHub.exe'};radar=@{l='Radar';d="$env:LOCALAPPDATA\Radar";e='Radar.exe'}}
           if(-not $map.ContainsKey($prog)){throw "unknown program '$prog'"}
           $m=$map[$prog]
           $rep=New-Object System.Collections.Generic.List[string]
