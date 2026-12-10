@@ -1,0 +1,50 @@
+name: sada-0610-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0610-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1SlGdmN2dyFHBAne_LvLG1EgTK4afEfsq&export=download&confirm=t"
+      - name: verify app
+        run: echo "7a9320ab67aaddf3a5a4a31ce3021b2f174e6bd1ccc891c5b84ce82e19490073  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1TE297tGu3Wf7--KjRFlcf-zvlCevDp3A&export=download&confirm=t"
+      - name: verify setup
+        run: echo "20c65699ab273a626e5f799c03a892700a07602da55d6712461f2c676f894f55  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.6.10 releases/sada/latest
+          mv app.zip releases/sada/0.6.10/app.zip
+          mv setup.zip releases/sada/0.6.10/Sada-Setup-0.6.10.zip
+          cp releases/sada/0.6.10/Sada-Setup-0.6.10.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.6.10",
+            "published_at": "2026-12-10T13:32:00+00:00",
+            "notes": "الشاشة مابقتش ساكتة: «أكونت جديد» بقى له أثر ظاهر فورًا (الفورم يتفضى + مؤشر في خانة الاسم + رسالة بالخطوة الجاية)، وزرار «اجلب الصفحات من فيسبوك» مابيتقفلش أبدًا وكل دوسة بتقول السبب (مفيش اسم / الاسم مش محفوظ / الأكونت مش متصل / جلب شغال بالفعل)، وسطر تحت الزرار بيوضح الحالة الحقيقية، والحفظ لو فشل بيقول السبب. مفيش حفظ تلقائي للأكونت — قرار المستخدم. وفيها كل اللي في 0.6.9: سجل النشر الدائم ضد البوست المكرر، النافذة المخفية، الفاصل الزمني، لصق النص واللينك، بصمة مختلفة لكل بوست، والتوقف عند الحظر.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.10/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.10/app.zip",
+            "size": 381209,
+            "sha256": "7a9320ab67aaddf3a5a4a31ce3021b2f174e6bd1ccc891c5b84ce82e19490073",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.6.10: no silent buttons in accounts/pages UI"
+          git push
