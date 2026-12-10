@@ -1,0 +1,43 @@
+package: https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/radar-2.1.1/Radar-2.1.1-setup.zip  (159211530 bytes)
+outer unpack via Expand-Archive
+  big file check: electron-v45.6.1-win32-x64.zip  size=158652403  sha256=E7677A96D51A3C6F4EB6B3D9FC68600F50720E31B9D9CE2F5AFAB1BBE091348D
+nested path: C:\Users\runneradmin\Downloads\radar\Radar 2.1.1-setup  (spaces = True)
+  \Radar-2.1.1\app.zip  548972
+  \Radar-2.1.1\electron-v45.6.1-win32-x64.zip  158652403
+  \Radar-2.1.1\install.ps1  23988
+  \Radar-2.1.1\README.txt  3955
+  \Radar-2.1.1\Setup-Radar.bat  181
+  \Radar-2.1.1\Update-Radar.bat  190
+setup script: C:\Users\runneradmin\Downloads\radar\Radar 2.1.1-setup\Radar-2.1.1\Setup-Radar.bat
+setup exit code = 1
+
+[1/10] Closing the program if it is open
+      ok
+
+[2/10] Checking the package files
+      app.zip 0.5 MB
+
+[3/10] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Radar.new
+
+[4/10] Checking the Electron runtime in this package
+
+  [FAILED] Setup stopped at step 4 of 10: the program runtime file in this package is damaged.
+  What to do: Download the setup package again. The copy on this PC does not match the expected size and hash. Nothing on your PC was changed.
+  The previous installation was not changed.
+--- C:\Users\runneradmin\AppData\Local\Radar-setup.log (full) ---
+[20:38:18] 
+[20:38:18] [1/10] Closing the program if it is open
+[20:38:19]       ok
+[20:38:19] 
+[20:38:19] [2/10] Checking the package files
+[20:38:19]       app.zip 0.5 MB
+[20:38:19] 
+[20:38:19] [3/10] Preparing the install folder
+[20:38:19]       C:\Users\runneradmin\AppData\Local\Radar.new
+[20:38:19] 
+[20:38:19] [4/10] Checking the Electron runtime in this package
+[20:38:19] 
+[20:38:19]   [FAILED] Setup stopped at step 4 of 10: the program runtime file in this package is damaged.
+[20:38:19]   What to do: Download the setup package again. The copy on this PC does not match the expected size and hash. Nothing on your PC was changed.
+[20:38:19]   The previous installation was not changed.
