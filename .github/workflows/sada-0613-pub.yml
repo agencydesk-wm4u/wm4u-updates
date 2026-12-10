@@ -1,0 +1,64 @@
+name: sada-0613-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0613-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1r_zvJle4hrjAnJWMnhUEyX5bH3Q2rD_E&export=download&confirm=t"
+      - name: verify app
+        run: echo "b4b0bdb9be1e87ff78d50cee8663abfb1e541796ab7c7467966b5f6e61efe4ab  app.zip" | sha256sum -c -
+      - name: assert inner version matches the manifest version
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "package.json inside app.zip says: $inner"
+          if [ "$inner" != "0.6.13" ]; then echo "::error::inner version $inner does not match 0.6.13"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing from payload"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1NWIFEAyMWV1CeGTnErYDbSer3SpqVevV&export=download&confirm=t"
+      - name: verify setup
+        run: echo "db4d429029fdffdd1c97ccf1a9991a06d3e123d2c97df28b622622814cef014b  setup.zip" | sha256sum -c -
+      - name: assert setup artifact carries the same version
+        run: |
+          set -e
+          unzip -p setup.zip app.zip > /tmp/inner.zip
+          inner=$(unzip -p /tmp/inner.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "package.json inside the setup artifact says: $inner"
+          if [ "$inner" != "0.6.13" ]; then echo "::error::setup artifact inner version $inner does not match 0.6.13"; exit 1; fi
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.6.13 releases/sada/latest
+          mv app.zip releases/sada/0.6.13/app.zip
+          mv setup.zip releases/sada/0.6.13/Sada-Setup-0.6.13.zip
+          cp releases/sada/0.6.13/Sada-Setup-0.6.13.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.6.13",
+            "published_at": "2026-12-10T16:05:00+00:00",
+            "notes": "إصلاح «اجلب الصفحات»: الكراش اللي كان بيطلع بنص إنجليزي جاي من إدخال سكربت القراءة في الصفحة وهي لسه بتتنقل — دلوقتي القراءة بتستنى الصفحة تستقر، ولو فيسبوك حوّل لصفحة دخول أو تأكيد البرنامج يقول كده بالعربي، ولو الإدخال اتقطع بيجرب مرة تانية وبيقول آخر عنوان. كل فشل بقى برسالة عربية + مسار السجل، ومفيش أي نص إنجليزي خام بيوصل للشاشة. وفيه كمان: التحديث الذاتي (ثبّت النسخة) مع تحقق بعد التبديل ورجوع تلقائي، و«جرّب مسار التحديث»، ومنع التحديث والبرنامج بينشر، وإصلاح ثغرة نشر البوست مرتين بعد مهلة.",,
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.13/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.13/app.zip",
+            "size": 386756,
+            "sha256": "b4b0bdb9be1e87ff78d50cee8663abfb1e541796ab7c7467966b5f6e61efe4ab",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.6.13: in-app self-update + no duplicate post after a timeout"
+          git push
