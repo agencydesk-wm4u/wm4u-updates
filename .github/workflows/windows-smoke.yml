@@ -391,11 +391,14 @@ jobs:
               await grab(out.replace('.png', '-filled.png'));
             }
             if (clickAnchor) {
-              const r2 = await evalJs('(() => { const anc = ' + JSON.stringify(clickAnchor) + '; const secs = [...document.querySelectorAll("section,div")].filter(e => e.offsetParent !== null && (e.innerText||"").includes(anc) && e.querySelector("button,a,[role=button]")).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length); const sec = secs[0]; if (!sec) return "NO SECTION: " + anc; const bs = [...sec.querySelectorAll("button,a,[role=button]")]; const b = bs.find(x => /^اختبر/.test((x.innerText||"").trim())) || bs[0]; if (!b) return "NO BUTTON IN SECTION: " + anc; b.click(); return "anchor-clicked: " + (b.innerText||"").trim().slice(0,40); })()');
+              const r2 = await evalJs('(async () => { const anc = ' + JSON.stringify(clickAnchor) + '; const secs = [...document.querySelectorAll("section,div")].filter(e => e.offsetParent !== null && (e.innerText||"").includes(anc) && e.querySelector("button,a,[role=button]")).sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length); const sec = secs[0]; if (!sec) return "NO SECTION: " + anc; const bs = [...sec.querySelectorAll("button,a,[role=button]")]; const sv = bs.find(x => /^احفظ/.test((x.innerText||"").trim())); if (sv) { sv.click(); await new Promise(r => setTimeout(r, 2500)); } const b = bs.find(x => /^اختبر/.test((x.innerText||"").trim())) || bs[0]; if (!b) return "NO BUTTON IN SECTION: " + anc; b.click(); return "anchor-clicked: " + (sv ? "saved then " : "") + (b.innerText||"").trim().slice(0,40); })()');
               console.log('anchor click -> ' + r2);
-              await sleep(20000);
-              await grab(out.replace('.png', '-anchorclick.png'));
-              console.log('page text after anchor click: ' + await pageText());
+              await sleep(2000);
+              await grab(out.replace('.png', '-anchorclick-2s.png'));
+              console.log('page text 2s after click: ' + await pageText());
+              await sleep(8000);
+              await grab(out.replace('.png', '-anchorclick-10s.png'));
+              console.log('page text 10s after click: ' + await pageText());
             }
             let n = 0;
             for (const label of clickList) {
