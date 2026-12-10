@@ -1,0 +1,4 @@
+target: {"title":"Electron","url":"file:///C:/Users/runneradmin/AppData/Local/Sada/resources/default_app.asar/index.html"}
+saved D:\a\wm4u-updates\wm4u-updates\repo\ci-shots\app-sada.png 46201 bytes
+page text: Electron v45.6.1 | Chromium v156.0.8078.129 | Node v24.23.0 | v8 v15.6.75.95-electron.3a67486a9f260d90 |  | To run a local app, execute the following on the command line: |  | C:\Users\runneradmin\AppData\Local\Sada\Sada.exe path-to-app | Blog |   | Repository |   | Docs |   | API Demos |   | Forge
+dom buttons: [vis] Electron v45.6.1 || [vis] Chromium v156.0.8078.129 || [vis] Node v24.23.0 || [vis] v8 v15.6.75.95-electron.3a67486a9f260d90 || [vis] Blog || [vis] Repository || [vis] Docs || [vis] API Demos || [vis] Forge

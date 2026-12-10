@@ -1,0 +1,9 @@
+{
+  "description": "",
+  "devtoolsFrontendUrl": "/devtools/inspector.html?ws=127.0.0.1:9222/devtools/page/0FCF00C37C591B078D8B404BA229E31A",
+  "id": "0FCF00C37C591B078D8B404BA229E31A",
+  "title": "Electron",
+  "type": "page",
+  "url": "file:///C:/Users/runneradmin/AppData/Local/Sada/resources/default_app.asar/index.html",
+  "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/0FCF00C37C591B078D8B404BA229E31A"
+}
