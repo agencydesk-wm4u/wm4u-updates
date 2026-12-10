@@ -1,0 +1,1 @@
+NET BLOCK: outbound to everything except loopback is blocked for C:\Users\runneradmin\AppData\Local\Hares\Hares.exe
