@@ -83,6 +83,10 @@ on:
         description: 'optional: JS to run in the app page after the fill/click steps (async IIFE returning a string); screenshot + page text right after and 5s later'
         required: false
         default: ''
+      net_block:
+        description: 'optional: 1 = block the app outbound to every address except loopback with the Windows firewall before it launches (offline test)'
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -244,6 +248,10 @@ jobs:
         run: |
           $ErrorActionPreference='Stop'
           $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"; New-Item -ItemType Directory -Force $shots|Out-Null
+          if('${{ inputs.net_block }}'.Trim() -eq '1'){
+            netsh advfirewall firewall add rule name="block-smoke-out" dir=out program="$env:SMOKE_EXE" remoteip=1.0.0.0-255.255.255.255 action=block | Out-Null
+            "NET BLOCK: outbound to everything except loopback is blocked for $env:SMOKE_EXE" | Tee-Object -FilePath "$shots\netblock.txt"
+          }
           Add-Type -AssemblyName System.Drawing
           Add-Type -TypeDefinition @'
           using System; using System.Text; using System.Runtime.InteropServices;
