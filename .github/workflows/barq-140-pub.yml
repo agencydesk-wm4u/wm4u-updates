@@ -47,4 +47,5 @@ jobs:
           git config user.email updates@wemarketing4u.com
           git add -A releases/barq barq.json
           git commit -m "barq 1.4.0: inbox, people-only mail, system mail filtered out"
+          git pull --rebase origin main
           git push
