@@ -105,6 +105,20 @@ jobs:
           Note "setup exit code = $($p.ExitCode)"
           if(Test-Path $out){ Get-Content $out -Tail 80 | ForEach-Object { Note $_ } }
           if(Test-Path "$env:RUNNER_TEMP\setup-err.txt"){ Get-Content "$env:RUNNER_TEMP\setup-err.txt" -Tail 20 | ForEach-Object { Note $_ } }
+          $launcherFail=$false
+          $allOut=''
+          if(Test-Path $out){ $allOut += (Get-Content $out -Raw) }
+          if(Test-Path "$env:RUNNER_TEMP\setup-err.txt"){ $allOut += (Get-Content "$env:RUNNER_TEMP\setup-err.txt" -Raw) }
+          foreach($bad in @('was unexpected at this time','is not recognized','CommandNotFoundException')){
+            if($allOut -and ($allOut -match [regex]::Escape($bad))){
+              $launcherFail=$true
+              Note ("LAUNCHER FAIL: the .bat output contains '" + $bad + "' - the launcher itself is broken, whatever the exit code says")
+            }
+          }
+          if($launcherFail){
+            $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8
+            throw 'the .bat launcher failed - see LAUNCHER FAIL above'
+          }
           $log="$env:LOCALAPPDATA\$($m.l)-setup.log"
           if(Test-Path $log){ Note "--- $log (full) ---"; Get-Content $log | ForEach-Object { Note $_ } }
           $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8
