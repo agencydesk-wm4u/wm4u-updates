@@ -27,6 +27,18 @@ on:
         description: 'optional: button labels to click inside the app, in order, comma separated; a screenshot after each'
         required: false
         default: ''
+      package_script:
+        description: 'optional: name of a .ps1 inside the package to run after install (e.g. Check-Sada-Window.ps1)'
+        required: false
+        default: ''
+      manifest_url:
+        description: 'TEST ONLY: rewrite the app update manifest URL before launch (test-manifest runs, never the real channel)'
+        required: false
+        default: ''
+      app_payload_from_package:
+        description: 'TEST ONLY: 1 = put the package app.zip payload into resources\app so a build with a broken installer can still be driven (never install evidence)'
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -88,6 +100,50 @@ jobs:
           "SMOKE_PROG=$prog"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
           "SMOKE_MODE=installer"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
           $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8
+      - name: Run a script that ships inside the package
+        shell: pwsh
+        run: |
+          $ps='${{ inputs.package_script }}'.Trim()
+          if(-not $ps){ Write-Host 'no package script requested'; exit 0 }
+          $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"
+          $p=Join-Path "$env:RUNNER_TEMP\pkg" $ps
+          if(-not (Test-Path $p)){ throw "the package does not carry $ps" }
+          $out="$env:RUNNER_TEMP\pkgscript.txt"; $err="$env:RUNNER_TEMP\pkgscript-err.txt"
+          $lg="$shots\pkgscript-$env:SMOKE_PROG.txt"
+          "=== $ps ===" | Set-Content $lg -Encoding UTF8
+          $p2=Start-Process powershell.exe -ArgumentList '-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+$p+'"') -RedirectStandardOutput $out -RedirectStandardError $err -NoNewWindow -PassThru -Wait
+          "exit code = $($p2.ExitCode)" | Tee-Object -Append -FilePath $lg
+          if(Test-Path $out){ Get-Content $out | Tee-Object -Append -FilePath $lg }
+          if(Test-Path $err){ Get-Content $err | Tee-Object -Append -FilePath $lg }
+      - name: TEST ONLY - prepare the app for a test run
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"
+          $mu='${{ inputs.manifest_url }}'.Trim()
+          $ap='${{ inputs.app_payload_from_package }}'.Trim()
+          $rep=New-Object System.Collections.Generic.List[string]
+          function Note([string]$t){ $script:rep.Add($t); Write-Host $t }
+          if($ap -eq '1'){
+            Note 'TEST-ONLY: replacing the app payload from the package - this run is NOT install evidence'
+            $dir=Split-Path -Parent $env:SMOKE_EXE
+            $appDir=Join-Path $dir 'resources\app'
+            Remove-Item $appDir -Recurse -Force -ErrorAction SilentlyContinue
+            New-Item -ItemType Directory -Force $appDir | Out-Null
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            [System.IO.Compression.ZipFile]::ExtractToDirectory("$env:RUNNER_TEMP\pkg\app.zip", $appDir)
+            Note ('TEST-ONLY: payload files = ' + @(Get-ChildItem $appDir -Recurse -File).Count + '; main.js = ' + (Test-Path (Join-Path $appDir 'main.js')))
+          }
+          if($mu){
+            Note ('TEST-ONLY: pointing the app update manifest at ' + $mu + ' - the real channel is not touched')
+            $u=Join-Path (Split-Path -Parent $env:SMOKE_EXE) 'resources\app\core\updater.js'
+            $t=Get-Content $u -Raw
+            $t=[regex]::Replace($t, 'const MANIFESTS = \[[\s\S]*?\];', "const MANIFESTS = ['$mu'];")
+            Set-Content -Path $u -Value $t -NoNewline -Encoding UTF8
+            $chk=Get-Content $u -Raw
+            Note ('TEST-ONLY: manifest line now = ' + (($chk -split "`n" | Where-Object { $_ -match 'MANIFESTS = ' }) -join ' '))
+          }
+          $rep -join "`n" | Set-Content (Join-Path $shots "test-prep-$env:SMOKE_PROG.txt") -Encoding UTF8
       - name: Launch it and take a real screenshot of the window
         shell: pwsh
         run: |
@@ -165,7 +221,11 @@ jobs:
           $p=Start-Process -FilePath $env:SMOKE_EXE -ArgumentList '--remote-debugging-port=9222' -PassThru
           $ok=$false
           for($i=0;$i -lt 40;$i++){ Start-Sleep -Seconds 2; try{ $t=Invoke-RestMethod 'http://127.0.0.1:9222/json/list' -TimeoutSec 3; if($t){$ok=$true;break} }catch{} }
-          if(-not $ok){ "the app never opened a debug port" | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"; exit 0 }
+          if(-not $ok){
+            "the app never opened a debug port" | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
+            "GATE app_identity: FAIL - the installed program never opened" | Set-Content "$shots\gate-$env:SMOKE_PROG.txt" -Encoding UTF8
+            throw 'gate failed: the installed program never opened'
+          }
           $t | ConvertTo-Json -Depth 5 | Set-Content "$shots\cdp-targets.json" -Encoding UTF8
           $wd="$env:RUNNER_TEMP\cdp"; New-Item -ItemType Directory -Force $wd|Out-Null
           Set-Content "$wd\shot.js" @'
@@ -239,6 +299,19 @@ jobs:
           npm install ws --silent --no-audit --no-fund | Out-Null
           node "$wd\shot.js" "$shots\app-$env:SMOKE_PROG.png" "$fill" "$clicks" 2>&1 | Tee-Object -FilePath "$shots\drive-$env:SMOKE_PROG.txt"
           Pop-Location
+          $gateBad=$true; $gateLine='no page target recorded'
+          try {
+            $tgt=Get-Content "$shots\cdp-targets.json" -Raw | ConvertFrom-Json
+            $pg=@($tgt | Where-Object { $_.type -eq 'page' }) | Select-Object -First 1
+            if($pg){ $gu=[string]$pg.url; $gt=[string]$pg.title; $gateLine="title='$gt' url='$gu'"
+              $gateBad = ($gu -match 'default_app\.asar') -or ($gt -eq 'Electron') }
+          } catch { $gateLine='could not read cdp-targets.json: ' + $_.Exception.Message }
+          if($gateBad){
+            "GATE app_identity: FAIL - Electron default app, the program payload is not in place ($gateLine)" | Set-Content "$shots\gate-$env:SMOKE_PROG.txt" -Encoding UTF8
+            if(-not $p.HasExited){Stop-Process -Id $p.Id -Force}
+            throw "gate failed: $gateLine"
+          }
+          "GATE app_identity: PASS - the program itself opened ($gateLine)" | Set-Content "$shots\gate-$env:SMOKE_PROG.txt" -Encoding UTF8
           if(-not $p.HasExited){Stop-Process -Id $p.Id -Force}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -261,4 +334,5 @@ jobs:
           git status --short
           git commit -m "windows smoke: ${{ inputs.program }} ${{ inputs.version }} (run ${{ github.run_number }})"
           git push -u origin "ci/smoke-${{ github.run_id }}"
+
 
