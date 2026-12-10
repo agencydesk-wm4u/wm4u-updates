@@ -1,0 +1,51 @@
+name: barq-142-pub
+on:
+  push:
+    paths:
+      - .github/workflows/barq-142-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1e3GVHbse33_KbL-leOcIWf7XB-Uhq7Q6&export=download&confirm=t"
+      - name: verify app
+        run: echo "1054f3fe8082ae8bb78ea86d15b8a63c04493f9bd6f758275ed4ad046b740df5  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=17Q1RE3SOL6aiMoXoAhYShA8Rf8_IRfWV&export=download&confirm=t"
+      - name: verify setup
+        run: echo "fa8d2ade5446ca47e193d173e5c891ce1f0d533e05924276fd8e7e1cdda436ce  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/barq/1.4.2/setup releases/barq/latest
+          mv app.zip releases/barq/1.4.2/app.zip
+          mv setup.zip releases/barq/1.4.2/setup/Barq-Setup-1.4.2.zip
+          cp releases/barq/1.4.2/setup/Barq-Setup-1.4.2.zip releases/barq/latest/Barq-Setup.zip
+      - name: manifest
+        run: |
+          cat > barq.json <<'JSON'
+          {
+            "product": "barq",
+            "name": "برق",
+            "version": "1.4.2",
+            "published_at": "2026-12-10T14:32:00+00:00",
+            "notes": "الارتداد النهائي اللي بيوصل كإيميل بقى بيتحسب: لو سيرفر الاستقبال رجّع DSN نهائي بعد الإرسال، العنوان بيتضاف لقايمة الحجب ويتسجل ارتداد نهائي في سجل التسليم ويدخل في حساب نسبة الارتداد وتنبيه إيقاف الحملة. الارتداد المؤقت (تأجيل 4.x.x) مش بيتحسب ومش بيتضاف للحجب. الوارد البشري زي ما هو: رسايل السيستم لسه مش بتظهر فيه.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.2/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.2/app.zip",
+            "size": 3925566,
+            "sha256": "1054f3fe8082ae8bb78ea86d15b8a63c04493f9bd6f758275ed4ad046b740df5",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/barq barq.json
+          git commit -m "barq 1.4.2: DSN hard bounces reach suppression, delays do not"
+          git pull --rebase origin main
+          git push
