@@ -1,0 +1,55 @@
+name: barq-147-pub
+on:
+  push:
+    paths:
+      - .github/workflows/barq-147-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1Fj9w37tJxNgGNiQVp3hEIchzV9Mn6uO0&export=download&confirm=t"
+      - name: verify app
+        run: echo "e91e0c63602da5c44ecd9ad98e7bd027335c069b3f2b3fe8e3993605bcb1d1bd  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1FSN9zyiIQQpdn4LvEqkvWSmWC7EsVd_8&export=download&confirm=t"
+      - name: verify setup
+        run: echo "151251e3589e42cf9e8cbdfaa18175f7bcb7361e7d1d1e6f90f1598d1b711e4b  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/barq/1.4.7/setup releases/barq/latest
+          mv app.zip releases/barq/1.4.7/app.zip
+          mv setup.zip releases/barq/1.4.7/setup/Barq-Setup-1.4.7.zip
+          cp releases/barq/1.4.7/setup/Barq-Setup-1.4.7.zip releases/barq/latest/Barq-Setup.zip
+      - name: manifest
+        run: |
+          cat > barq.json <<'JSON'
+          {
+            "product": "barq",
+            "name": "برق",
+            "version": "1.4.7",
+            "published_at": "2026-12-10T19:52:00+00:00",
+            "notes": "ملفات التسطيب والتحديث (.bat و.ps1) بقت بنهايات سطور ويندوز (CRLF)، لأن cmd.exe كان بيقطع السطر لما الباكدج يتفك في فولدر جوه فولدر ويطلع «The term install.ps1 is not recognized». زائد فحص في البناء بيرفض أي نسخة فيها سطر LF واحد في الملفات دي. البرنامج نفسه ما اتغيرش.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.7/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.7/app.zip",
+            "size": 3908728,
+            "sha256": "e91e0c63602da5c44ecd9ad98e7bd027335c069b3f2b3fe8e3993605bcb1d1bd",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/barq barq.json
+          git commit -m "barq 1.4.7: windows line endings for every .bat and .ps1"
+          git pull --rebase origin main
+          git push
+      - name: purge cdn
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/barq.json" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.7/app.zip" || true
