@@ -16,9 +16,9 @@ jobs:
       - name: verify app
         run: echo "6a83caf267a038f2ef874d52a9edb33fab43f1156d4b093febf51fa6e73de889  app.zip" | sha256sum -c -
       - name: fetch setup
-        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=14xJ2PKNKIKpLVUoIzsB5ZBJyjsKvMVKv&export=download&confirm=t"
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=16wuxk7y2sNyEtB4IcXQUnkTuROYoS36p&export=download&confirm=t"
       - name: verify setup
-        run: echo "fc91b80c0f3f561af26e3361a6748d37149056fbfc3c88176198bb7e14efa06b  setup.zip" | sha256sum -c -
+        run: echo "ab71fcde6d18d6e7f986e59bb256db94cca62157e022d43431b731488bdaab1c  setup.zip" | sha256sum -c -
       - name: place
         run: |
           mkdir -p releases/sada/0.6.7 releases/sada/latest
@@ -46,5 +46,5 @@ jobs:
           git config user.name WM4U
           git config user.email updates@wemarketing4u.com
           git add -A releases/sada sada.json
-          git commit -m "sada 0.6.7 payload + setup + manifest"
+          git commit -m "sada 0.6.7 setup with corrected README"
           git push
