@@ -1,0 +1,136 @@
+name: windows-smoke
+run-name: windows-smoke ${{ inputs.program }} ${{ inputs.version }}
+on:
+  workflow_dispatch:
+    inputs:
+      program:
+        description: 'sada | rasel | barq'
+        required: true
+        default: sada
+      version:
+        description: 'release folder: latest, or an exact version like 0.6.13'
+        required: true
+        default: latest
+      settle_seconds:
+        description: 'seconds after launch before the screenshot'
+        required: true
+        default: '25'
+permissions:
+  contents: write
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: repo
+      - name: Install it the way a user does
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $prog='${{ inputs.program }}'.Trim().ToLower(); $ver='${{ inputs.version }}'.Trim()
+          $map=@{sada=@{l='Sada';b='Setup-Sada.bat';e='Sada.exe';d="$env:LOCALAPPDATA\Sada"};rasel=@{l='Rasel';b='Setup-WM4U-WhatsApp.bat';e='Rasel.exe';d="$env:LOCALAPPDATA\WM4UWhatsApp"};barq=@{l='Barq';b='Setup-Barq.bat';e='Barq.exe';d="$env:LOCALAPPDATA\Barq"}}
+          if(-not $map.ContainsKey($prog)){throw "unknown program '$prog'"}
+          $m=$map[$prog]
+          $base="https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/$prog/$ver"
+          $zip="$env:RUNNER_TEMP\s.zip"; $got=$null
+          foreach($c in @("$($m.l)-Setup.zip","$($m.l)-Setup-$ver.zip")){curl.exe -fsSL -o $zip "$base/$c"; if($LASTEXITCODE -eq 0){$got=$c;break}}
+          if(-not $got){throw "no setup package under $base"}
+          "package: $base/$got"
+          $pkg="$env:RUNNER_TEMP\pkg"; Expand-Archive -LiteralPath $zip -DestinationPath $pkg -Force
+          Get-ChildItem $pkg | Select-Object Name,Length | Format-Table | Out-String
+          $out="$env:RUNNER_TEMP\setup.txt"
+          $p=Start-Process cmd.exe -ArgumentList '/c',('"'+(Join-Path $pkg $m.b)+'"') -RedirectStandardInput NUL -RedirectStandardOutput $out -RedirectStandardError "$env:RUNNER_TEMP\setup-err.txt" -NoNewWindow -PassThru -Wait
+          "setup exit code = $($p.ExitCode)"; Get-Content $out -Tail 50
+          if($p.ExitCode -ne 0){throw "setup failed with $($p.ExitCode)"}
+          $exe=Join-Path $m.d $m.e
+          if(-not(Test-Path $exe)){throw "$exe was not installed"}
+          "installed: $exe"
+          $pj=Join-Path $m.d 'resources\app\package.json'
+          if(Test-Path $pj){"installed version = "+((Get-Content $pj -Raw|ConvertFrom-Json).version)}
+          "SMOKE_EXE=$exe"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          "SMOKE_PROG=$prog"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
+          Copy-Item $out repo\setup-out.txt -Force
+      - name: Launch it and take a real screenshot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"; New-Item -ItemType Directory -Force $shots|Out-Null
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -TypeDefinition @'
+          using System; using System.Text; using System.Runtime.InteropServices;
+          public class W {
+            public delegate bool P(IntPtr h, IntPtr l);
+            [DllImport("user32.dll")] public static extern bool EnumWindows(P cb, IntPtr l);
+            [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+            [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+            [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowTextW(IntPtr h, StringBuilder s, int n);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out R r);
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr dc, uint f);
+            [StructLayout(LayoutKind.Sequential)] public struct R { public int L,T,Rt,B; }
+            public static string[] List(uint pid) {
+              var o = new System.Collections.Generic.List<string>();
+              EnumWindows(delegate(IntPtr h, IntPtr l) {
+                uint p; GetWindowThreadProcessId(h, out p);
+                if (p == pid) { var t = new StringBuilder(512); GetWindowTextW(h,t,512); R r; GetWindowRect(h, out r);
+                  o.Add(h.ToInt64()+"|"+(IsWindowVisible(h)?1:0)+"|"+(r.Rt-r.L)+"x"+(r.B-r.T)+"|"+t); }
+                return true; }, IntPtr.Zero);
+              return o.ToArray();
+            }
+          }
+          '@
+          $p=Start-Process -FilePath $env:SMOKE_EXE -PassThru
+          $rep=New-Object System.Collections.Generic.List[string]
+          for($i=0;$i -lt 30;$i++){Start-Sleep -Seconds 3; if($p.HasExited){$rep.Add("EXITED code=$($p.ExitCode)");break}
+            $w=[W]::List([uint32]$p.Id); if($w){$rep.Add("windows: "+($w -join ' ; ')); break}}
+          Start-Sleep -Seconds ([int]'${{ inputs.settle_seconds }}')
+          $wins=[W]::List([uint32]$p.Id)
+          $rep.Add("after settle:"); $rep.Add("windows: "+($wins -join ' ; '))
+          $rep.Add("alive=" + (-not $p.HasExited))
+          $best=$wins | Where-Object {$_ -match '\|1\|'} | Sort-Object { [int](($_ -split '\|')[2] -split 'x')[0] * [int](($_ -split '\|')[2] -split 'x')[1] } -Descending | Select-Object -First 1
+          if($best){
+            $h=[IntPtr][long](($best -split '\|')[0]); $r=New-Object W+R
+            [void][W]::GetWindowRect($h,[ref]$r); $wd=$r.Rt-$r.L; $ht=$r.B-$r.T
+            if($wd -gt 10 -and $ht -gt 10){
+              $bmp=New-Object System.Drawing.Bitmap $wd,$ht; $g=[System.Drawing.Graphics]::FromImage($bmp); $dc=$g.GetHdc()
+              $ok=[W]::PrintWindow($h,$dc,2); $g.ReleaseHdc($dc); $g.Dispose()
+              $bmp.Save("$shots\window-$env:SMOKE_PROG.png",[System.Drawing.Imaging.ImageFormat]::Png)
+              $sum=0;$n=0; for($x=0;$x -lt $wd;$x+=17){for($y=0;$y -lt $ht;$y+=17){$c=$bmp.GetPixel($x,$y);$sum+=($c.R+$c.G+$c.B)/3.0;$n++}}
+              $bmp.Dispose(); $mean=[math]::Round($sum/[math]::Max($n,1),2)
+              $rep.Add("window shot ok=$ok mean_brightness=$mean  window=$best")
+              "SHOT_MEAN=$mean"|Out-File $env:GITHUB_ENV -Append -Encoding utf8
+            } else { $rep.Add("window too small: $best") }
+          } else { $rep.Add("NO VISIBLE WINDOW for pid $($p.Id)") }
+          Add-Type -AssemblyName System.Windows.Forms
+          $vs=[System.Windows.Forms.SystemInformation]::VirtualScreen
+          $db=New-Object System.Drawing.Bitmap $vs.Width,$vs.Height; $dg=[System.Drawing.Graphics]::FromImage($db)
+          $dg.CopyFromScreen($vs.Left,$vs.Top,0,0,$db.Size); $dg.Dispose()
+          $db.Save("$shots\desktop-$env:SMOKE_PROG.png",[System.Drawing.Imaging.ImageFormat]::Png); $db.Dispose()
+          $rep.Add("desktop shot: $shots\desktop-$env:SMOKE_PROG.png")
+          Get-Process | Where-Object {$_.MainWindowTitle} | Select-Object Id,ProcessName,MainWindowTitle | Format-Table | Out-String | ForEach-Object {$rep.Add($_)}
+          foreach($lg in @("$env:LOCALAPPDATA\Sada-setup.log","$env:LOCALAPPDATA\Barq-setup.log","$env:LOCALAPPDATA\Rasel-setup.log")){ if(Test-Path $lg){$rep.Add("--- $lg ---"); $rep.Add(((Get-Content $lg -Tail 25) -join "`n"))} }
+          foreach($ap in @("$env:APPDATA\Sada","$env:APPDATA\Barq","$env:APPDATA\Rasel")){ if(Test-Path $ap){$rep.Add("--- $ap ---"); $rep.Add(((Get-ChildItem $ap -Recurse -File | Select-Object -First 30 | ForEach-Object {"$($_.FullName) $($_.Length)"}) -join "`n"))} }
+          $rep -join "`n" | Set-Content "$shots\report-$env:SMOKE_PROG.txt" -Encoding UTF8
+          $rep | Write-Host
+          if(-not $p.HasExited){Stop-Process -Id $p.Id -Force}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ inputs.program }}-${{ inputs.version }}-${{ github.run_number }}
+          path: |
+            repo/ci-shots
+            repo/setup-out.txt
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publish the shots on a branch so they can be linked
+        if: always()
+        shell: pwsh
+        run: |
+          cd repo
+          git config user.name 'WM4U CI'
+          git config user.email 'ci@wemarketing4u.com'
+          git checkout -b "ci/smoke-${{ github.run_id }}"
+          git add -A ci-shots setup-out.txt
+          git commit -m "windows smoke: ${{ inputs.program }} ${{ inputs.version }} (run ${{ github.run_number }})"
+          git push -u origin "ci/smoke-${{ github.run_id }}"
