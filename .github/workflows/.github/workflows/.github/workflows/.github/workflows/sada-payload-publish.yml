@@ -1,0 +1,26 @@
+# Temporary helper: publishes the Sada 0.6.4 payload into the releases folder.
+# It fetches the file, verifies its sha256, and commits it. Removed right after it runs.
+name: sada-payload-publish
+on:
+  push:
+    paths:
+      - '.github/workflows/sada-payload-publish.yml'
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch, verify, commit
+        run: |
+          set -euo pipefail
+          curl -sSL "https://drive.usercontent.google.com/download?id=1e_W-IzuO81Rp6qHyROy6GsrezNTLfcft&export=download&confirm=t" -o /tmp/sada-0.6.4-payload.zip
+          echo "51a119f6d9498d4c5e419164941afd406978e91db56c316af7f9e487fdfb6dc7  /tmp/sada-0.6.4-payload.zip" | sha256sum -c -
+          mkdir -p releases/sada/0.6.4
+          cp /tmp/sada-0.6.4-payload.zip releases/sada/0.6.4/1-app.zip
+          git config user.name "sada publish"
+          git config user.email "actions@users.noreply.github.com"
+          git add releases/sada/0.6.4/1-app.zip
+          git commit -m "sada 0.6.4 payload"
+          git push
