@@ -1,0 +1,42 @@
+package: https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/radar-2.1.0/Radar-2.1.0-setup.zip  (159211393 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\radar\Radar 2.1.0-setup  (spaces = True)
+  \Radar-2.1.0\app.zip  548971
+  \Radar-2.1.0\electron-v45.6.1-win32-x64.zip  158652403
+  \Radar-2.1.0\install.ps1  23686
+  \Radar-2.1.0\README.txt  3955
+  \Radar-2.1.0\Setup-Radar.bat  144
+  \Radar-2.1.0\Update-Radar.bat  153
+setup script: C:\Users\runneradmin\Downloads\radar\Radar 2.1.0-setup\Radar-2.1.0\Setup-Radar.bat
+setup exit code = 0
+
+[1/10] Closing the program if it is open
+      ok
+
+[2/10] Checking the package files
+      app.zip 0.5 MB
+
+[3/10] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Radar.new
+
+[4/10] Checking the Electron runtime in this package
+
+  [FAILED] Setup stopped at step 4 of 10: the program runtime file in this package is damaged.
+  What to do: Download the setup package again. The copy on this PC does not match the expected size and hash. Nothing on your PC was changed.
+  The previous installation was not changed.
+--- C:\Users\runneradmin\AppData\Local\Radar-setup.log (full) ---
+[20:30:50] 
+[20:30:50] [1/10] Closing the program if it is open
+[20:30:51]       ok
+[20:30:51] 
+[20:30:51] [2/10] Checking the package files
+[20:30:51]       app.zip 0.5 MB
+[20:30:51] 
+[20:30:51] [3/10] Preparing the install folder
+[20:30:51]       C:\Users\runneradmin\AppData\Local\Radar.new
+[20:30:51] 
+[20:30:51] [4/10] Checking the Electron runtime in this package
+[20:30:51] 
+[20:30:51]   [FAILED] Setup stopped at step 4 of 10: the program runtime file in this package is damaged.
+[20:30:51]   What to do: Download the setup package again. The copy on this PC does not match the expected size and hash. Nothing on your PC was changed.
+[20:30:51]   The previous installation was not changed.
