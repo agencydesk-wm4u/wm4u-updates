@@ -1,0 +1,76 @@
+first window: 196976|1|1116x728|صدى ; 131442|0|0x0| ; 262444|0|768x519| ; 196732|0|0x0| ; 196744|0|0x0|MSCTFIME UI ; 2097176|0|0x0|Default IME
+windows after settle: 196976|1|1116x728|صدى ; 131442|0|0x0| ; 262444|0|768x519| ; 196732|0|0x0| ; 196744|0|0x0|MSCTFIME UI ; 2097176|0|0x0|Default IME
+alive=True
+window shot ok=True mean_brightness=237.13 window=196976|1|1116x728|صدى
+desktop shot written
+update-block.json exists = False
+--- C:\Users\runneradmin\AppData\Local\Sada ---
+chrome_100_percent.pak 568479, chrome_200_percent.pak 927818, d3dcompiler_47.dll 4753864, dxcompiler.dll 25784320, electron_wer.dll 425472, electron.exe 250806784, ffmpeg.dll 3097600, icudtl.dat 10824576, LICENSE 1096, LICENSES.chromium.html 5705935, resources.pak 13372232, Sada.exe 250806784, snapshot_blob.bin 374568, v8_context_snapshot.bin 753600, version 6, vk_swiftshader_icd.json 106, vk_swiftshader.dll 5453312, vulkan-1.dll 957440
+--- C:\Users\runneradmin\AppData\Local\Sada-update.log ---
+[2026-12-10T18:32:30.513Z] jobs.log replayed 0 records
+[2026-12-10T18:32:30.515Z] app started, version 0.6.17, pid 9088, app dir C:\Users\runneradmin\AppData\Local\Sada\resources\app, exe C:\Users\runneradmin\AppData\Local\Sada\Sada.exe, name Sada, data C:\Users\runneradmin\AppData\Roaming\Sada, aumid com.wemarketing4u.sada
+[2026-12-10T18:32:35.985Z] manifest: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/ci-test/test-manifest-0.6.99.json -> version 0.6.99 (current 0.6.17, available true)
+
+  Id ProcessName     MainWindowTitle
+  -- -----------     ---------------
+9088 Sada            صدى
+6356 WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
+--- C:\Users\runneradmin\AppData\Local\Sada-setup.log ---
+[18:32:19] [6/9] Installing the program files
+[18:32:19]       appStage = C:\Users\RUNNER~1\AppData\Local\Temp\sada-app-183206
+[18:32:19]       installRoot = C:\Users\runneradmin\AppData\Local\Sada
+[18:32:19]       stageFolder = C:\Users\runneradmin\AppData\Local\Sada.new
+[18:32:19]       appDest = C:\Users\runneradmin\AppData\Local\Sada.new\resources\app
+[18:32:19]       33 files copied into the install folder
+[18:32:19]       33 files in the install folder
+[18:32:22]       removed an empty leftover folder
+[18:32:22]       payload check: 4 of 4 expected files are in place
+[18:32:22]       installed to C:\Users\runneradmin\AppData\Local\Sada
+[18:32:22] 
+[18:32:22] [7/9] Desktop shortcut
+[18:32:23]       shortcut points to C:\Users\runneradmin\AppData\Local\Sada\Sada.exe
+[18:32:23] 
+[18:32:23] [8/9] Windows notification identity
+[18:32:24]       Start Menu shortcut carries the id com.wemarketing4u.sada
+[18:32:24] 
+[18:32:24] [9/9] Done
+[18:32:24]       installRoot = C:\Users\runneradmin\AppData\Local\Sada
+[18:32:24]       logPath = C:\Users\runneradmin\AppData\Local\Sada-setup.log
+[18:32:24] 
+[18:32:24]   Sada 0.6.17 installed at C:\Users\runneradmin\AppData\Local\Sada - the version that opens now: 0.6.17
+[18:32:24]   اتصطّبت Sada 0.6.17 في C:\Users\runneradmin\AppData\Local\Sada — النسخة اللي هتفتح دلوقتي: 0.6.17
+[18:32:24]   Data folder (kept on every update): %APPDATA%\Sada
+[18:32:24]   Full log: C:\Users\runneradmin\AppData\Local\Sada-setup.log
+--- C:\Users\runneradmin\AppData\Roaming\Sada ---
+C:\Users\runneradmin\AppData\Roaming\Sada\declarative_performance_observer.db 32768
+C:\Users\runneradmin\AppData\Roaming\Sada\declarative_performance_observer.db-journal 0
+C:\Users\runneradmin\AppData\Roaming\Sada\device.json 36
+C:\Users\runneradmin\AppData\Roaming\Sada\DIPS 4096
+C:\Users\runneradmin\AppData\Roaming\Sada\DIPS-wal 32
+C:\Users\runneradmin\AppData\Roaming\Sada\Local State 490
+C:\Users\runneradmin\AppData\Roaming\Sada\lockfile 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Preferences 57
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\electron-preload\7361E3CAF090DCC1DFF0E3CB7830ECA473B68A830BF20A90C51B01489AF6E021-046EE14B76106E2E39DCF4D74A8AEE393DEDA01000D21673491EB8D652BB29D2.cache 11316
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\js\index 24
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\js\index-dir\the-real-index 48
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\wasm\index 24
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\wasm\index-dir\the-real-index 48
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_1 270336
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_2 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_3 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\index 262512
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_1 270336
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_2 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_3 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\index 262512
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\000003.log 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\CURRENT 16
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\LOCK 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\LOG 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\MANIFEST-000001 41
+C:\Users\runneradmin\AppData\Roaming\Sada\GPUCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\GPUCache\data_1 270336
