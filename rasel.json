@@ -1,11 +1,11 @@
 {
   "product": "rasel",
   "name": "راسل",
-  "version": "2.3.23",
-  "published_at": "2026-12-09T13:34:26.511Z",
-  "notes": "التحديث بقى مايجيبش نسخة قديمة: المرايا بتشاور على commit ثابت، ونسخة المانيفست بتتكتب جوه مجلد الإصدار تلقائي وقت النشر.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.23/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@8a0c72265ac0d54a40183eb39339336dbfcb9f87/releases/rasel/2.3.23/app.zip",
-  "size": 10576857,
-  "sha256": "8c0abf958ffb8d701f6cce04bb9de51178401cb65a471f88915b31d9b617c8e8"
+  "version": "2.3.24",
+  "published_at": "2026-12-10T07:29:36.394Z",
+  "notes": "الأرقام: الحملة بقت تحترم الأرقام اللي اخترتها في الإرسال نفسه، مش في الشاشة بس — أي رسالة من رقم مش مختار بتتوقف وتتسجل بسببها، وأي طابور قديم من أرقام تانية بيتوقف مؤقتًا ويرجع لوحده بعد الحملة. الفشل: كل رسالة فاشلة بقى مكتوب لها سبب بالتفصيل — رقم المستلم، ورقم المُرسِل، وكود واتساب، ونتيجة فحص الرقم — والرسالة اللي بتعيد المحاولة بقت ظاهرة في التقرير بدل ما تتعد صفر فشل. وحد واتساب المؤقت بقى بيوقف رقمه شوية بدل ما يتحول لفشل رسايل.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.24/5-app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/rasel/2.3.24/5-app.zip",
+  "size": 10579659,
+  "sha256": "dbed8f74554edadf14e64273cda330967d5ad28eb765a0e766e8d10065532894"
 }
