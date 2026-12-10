@@ -28,18 +28,18 @@ jobs:
       - name: manifest
         run: |
           cat > barq.json <<'JSON'
-{
-  "product": "barq",
-  "name": "برق",
-  "version": "1.4.1",
-  "published_at": "2026-12-10T14:00:00+00:00",
-  "notes": "تظبيط الوارد بعد مراجعة التصميم: عدّاد رسايل السيستم اتشال من الوارد خالص، ومكانه بقى «متصل — آخر مزامنة منذ لحظات»، والمستبعدات بقت تتسجل في سجل داخلي في الإعدادات بس. وحالة غير المقروء بقت متسقة: نقطة واسم بولد وزرار «علّم كمقروء»، والعداد بيتحدّث فورًا والحالة بتتحفظ بعد قفل البرنامج. وتلات حالات فراغ منفصلة: اختر رسالة / الوارد فاضي / مفيش نتايج للبحث مع زرار مسح الفلاتر. وشارة غير المقروء بقت في شريط التنقل بس، وزرار الصور بقى «عرض الصور الخارجية»، و«فتح في المتصفح» ظاهر في الإجراءات.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.1/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.1/app.zip",
-  "size": 3924448,
-  "sha256": "51da381c845467555b05079f86cd394cd2530000c9276aa737ab9885f5f3ceb6",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
-}
+          {
+            "product": "barq",
+            "name": "برق",
+            "version": "1.4.1",
+            "published_at": "2026-12-10T14:00:00+00:00",
+            "notes": "تظبيط الوارد بعد مراجعة التصميم: عدّاد رسايل السيستم اتشال من الوارد خالص، ومكانه بقى «متصل — آخر مزامنة منذ لحظات»، والمستبعدات بقت تتسجل في سجل داخلي في الإعدادات بس. وحالة غير المقروء بقت متسقة: نقطة واسم بولد وزرار «علّم كمقروء»، والعداد بيتحدّث فورًا والحالة بتتحفظ بعد قفل البرنامج. وتلات حالات فراغ منفصلة: اختر رسالة / الوارد فاضي / مفيش نتايج للبحث مع زرار مسح الفلاتر. وشارة غير المقروء بقت في شريط التنقل بس، وزرار الصور بقى «عرض الصور الخارجية»، و«فتح في المتصفح» ظاهر في الإجراءات.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.1/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.1/app.zip",
+            "size": 3924448,
+            "sha256": "51da381c845467555b05079f86cd394cd2530000c9276aa737ab9885f5f3ceb6",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+          }
           JSON
       - name: commit
         run: |
