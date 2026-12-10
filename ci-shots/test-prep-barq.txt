@@ -1,0 +1,2 @@
+TEST-ONLY: pointing the app update manifest at https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/ci-test/test-manifest-barq-1.4.99.json - the real channel is not touched
+TEST-ONLY: manifest line now = const MANIFESTS = ['https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/ci-test/test-manifest-barq-1.4.99.json'];
