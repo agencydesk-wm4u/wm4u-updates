@@ -55,7 +55,8 @@ jobs:
           if(-not $bat){throw "no Setup-*.bat inside the package"}
           "setup script: $bat"
           $out="$env:RUNNER_TEMP\setup.txt"
-          $p=Start-Process cmd.exe -ArgumentList '/c',('"'+$bat+'"') -RedirectStandardInput NUL -RedirectStandardOutput $out -RedirectStandardError "$env:RUNNER_TEMP\setup-err.txt" -NoNewWindow -PassThru -Wait
+          $empty="$env:RUNNER_TEMP\empty-in.txt"; New-Item -ItemType File -Path $empty -Force | Out-Null
+          $p=Start-Process cmd.exe -ArgumentList '/c',('"'+$bat+'"') -RedirectStandardInput $empty -RedirectStandardOutput $out -RedirectStandardError "$env:RUNNER_TEMP\setup-err.txt" -NoNewWindow -PassThru -Wait
           "setup exit code = $($p.ExitCode)"; Get-Content $out -Tail 60
           if($p.ExitCode -ne 0){throw "setup failed with $($p.ExitCode)"}
           $exe=Join-Path $m.d $m.e
