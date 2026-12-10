@@ -78,9 +78,15 @@ jobs:
           Note ("package: $src  (" + (Get-Item $zip).Length + " bytes)")
           $pkg="$env:RUNNER_TEMP\pkg"; Remove-Item $pkg -Recurse -Force -ErrorAction SilentlyContinue; New-Item -ItemType Directory -Force $pkg|Out-Null
           Note ("outer unpack via " + (Unzip $zip $pkg))
-          Get-ChildItem $pkg | Select-Object Name,Length | Format-Table | Out-String | ForEach-Object { Note $_ }
-          $bat=(Get-ChildItem $pkg -Filter 'Setup-*.bat' | Select-Object -First 1).FullName
+          Get-ChildItem $pkg -Recurse -File | ForEach-Object { Note ('  ' + $_.FullName.Replace($pkg,'') + '  ' + $_.Length) }
+          $bat=(Get-ChildItem $pkg -Recurse -Filter 'Setup-*.bat' -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+          if(-not $bat){
+            Note 'NO setup script (Setup-*.bat) anywhere in the package - nothing will be installed'
+            $rep -join "`n" | Set-Content (Join-Path $shots "install-$prog.txt") -Encoding UTF8
+            throw 'the package has no Setup-*.bat: nothing was installed'
+          }
           Note "setup script: $bat"
+          Set-Location (Split-Path $bat)
           $out="$env:RUNNER_TEMP\setup.txt"
           $empty="$env:RUNNER_TEMP\empty-in.txt"; New-Item -ItemType File -Path $empty -Force | Out-Null
           $p=Start-Process cmd.exe -ArgumentList '/c',('"'+$bat+'"') -RedirectStandardInput $empty -RedirectStandardOutput $out -RedirectStandardError "$env:RUNNER_TEMP\setup-err.txt" -NoNewWindow -PassThru -Wait
