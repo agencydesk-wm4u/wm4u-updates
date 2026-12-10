@@ -76,7 +76,7 @@ jobs:
           if(Test-Path $out){ Get-Content $out -Tail 80 | ForEach-Object { Note $_ } }
           if(Test-Path "$env:RUNNER_TEMP\setup-err.txt"){ Get-Content "$env:RUNNER_TEMP\setup-err.txt" -Tail 20 | ForEach-Object { Note $_ } }
           $log="$env:LOCALAPPDATA\$($m.l)-setup.log"
-          if(Test-Path $log){ Note "--- $log (tail) ---"; Get-Content $log -Tail 40 | ForEach-Object { Note $_ } }
+          if(Test-Path $log){ Note "--- $log (full) ---"; Get-Content $log | ForEach-Object { Note $_ } }
           $mode='installer'
           if($p.ExitCode -ne 0){
             Note "the installer failed - falling back to a direct layout"
@@ -167,6 +167,12 @@ jobs:
           $dg.CopyFromScreen($vs.Left,$vs.Top,0,0,$db.Size); $dg.Dispose()
           $db.Save("$shots\desktop-$env:SMOKE_PROG.png",[System.Drawing.Imaging.ImageFormat]::Png); $db.Dispose()
           $rep.Add("desktop shot written")
+          $blk=Join-Path $env:LOCALAPPDATA 'Sada\update-block.json'
+          $rep.Add("update-block.json exists = " + (Test-Path $blk))
+          if(Test-Path $blk){ $rep.Add("update-block.json content: " + (Get-Content $blk -Raw)) }
+          foreach($d in @("$env:LOCALAPPDATA\Sada","$env:LOCALAPPDATA\FBHub","$env:LOCALAPPDATA\Barq","$env:LOCALAPPDATA\WM4UWhatsApp")){ if(Test-Path $d){ $rep.Add("--- $d ---"); $rep.Add(((Get-ChildItem $d -File | Select-Object -First 40 | ForEach-Object {"$($_.Name) $($_.Length)"}) -join ", ")) } }
+          $ulog=Join-Path $env:LOCALAPPDATA 'Sada-update.log'
+          if(Test-Path $ulog){ $rep.Add("--- $ulog ---"); $rep.Add(((Get-Content $ulog -Tail 40) -join "`n")) }
           Get-Process | Where-Object {$_.MainWindowTitle} | Select-Object Id,ProcessName,MainWindowTitle | Format-Table | Out-String | ForEach-Object {$rep.Add($_)}
           foreach($lg in @("$env:LOCALAPPDATA\Sada-setup.log","$env:LOCALAPPDATA\Barq-setup.log","$env:LOCALAPPDATA\Rasel-setup.log","$env:LOCALAPPDATA\FBHub-setup.log")){ if(Test-Path $lg){$rep.Add("--- $lg ---"); $rep.Add(((Get-Content $lg -Tail 25) -join "`n"))} }
           foreach($ap in @("$env:APPDATA\Sada","$env:APPDATA\Barq","$env:APPDATA\Rasel","$env:APPDATA\FBHub")){ if(Test-Path $ap){$rep.Add("--- $ap ---"); $rep.Add(((Get-ChildItem $ap -Recurse -File | Select-Object -First 30 | ForEach-Object {"$($_.FullName) $($_.Length)"}) -join "`n"))} }
@@ -216,6 +222,7 @@ jobs:
             await sleep(3000);
             await grab(out);
             console.log('page text: ' + await pageText());
+            console.log('dom buttons: ' + await evalJs("(() => [...document.querySelectorAll('button,a,[role=button]')].map(e => ((e.offsetParent!==null)?'[vis] ':'[hid] ') + (e.innerText||e.value||e.getAttribute('aria-label')||'').trim().slice(0,40).split(String.fromCharCode(10)).join(' ')).filter(Boolean).join(' || ').slice(0,1500))()"));
             if (fillText) {
               const r = await evalJs(`(() => { const t = ${JSON.stringify(fillText)};
                 const el = [...document.querySelectorAll('input,textarea')].filter(e => e.offsetParent !== null && !e.disabled && e.type !== 'hidden')[0];
@@ -235,10 +242,12 @@ jobs:
               n++;
               const r = await evalJs(`(() => { const want = ${JSON.stringify(label)};
                 const els = [...document.querySelectorAll('button,a,[role=button],div,span')];
-                const hit = els.filter(e => (e.innerText||'').includes(want) && e.offsetParent !== null)
+                let hit = els.filter(e => (e.innerText||'').includes(want) && e.offsetParent !== null)
                                .sort((a,b) => (a.innerText||'').length - (b.innerText||'').length)[0];
+                let how = 'visible';
+                if (!hit) { hit = els.filter(e => (e.innerText||'').includes(want)).sort((a,b) => (a.innerText||'').length - (b.innerText||'').length)[0]; how = 'hidden'; }
                 if (!hit) return 'NOT FOUND: ' + want;
-                hit.click(); return 'clicked: ' + (hit.innerText||'').trim().slice(0,60); })()`);
+                hit.click(); return 'clicked (' + how + '): ' + (hit.innerText||'').trim().slice(0,60); })()`);
               console.log('click ' + n + ' (' + label + ') -> ' + r);
               await sleep(20000);
               await grab(out.replace('.png', '-after' + n + '.png'));
