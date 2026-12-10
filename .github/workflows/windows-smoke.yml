@@ -39,6 +39,10 @@ on:
         description: 'TEST ONLY: 1 = put the package app.zip payload into resources\app so a build with a broken installer can still be driven (never install evidence)'
         required: false
         default: ''
+      phase2_launcher:
+        description: 'optional: a second launcher to run right after the first (e.g. Update-Radar.bat), from the same folder'
+        required: false
+        default: ''
       launcher_name:
         description: 'optional: exact launcher file name to run, e.g. Update-Radar.bat (default: the first Setup-*.bat)'
         required: false
@@ -58,7 +62,7 @@ jobs:
         with:
           path: repo
       - name: Install it the way a user does
-        timeout-minutes: 10
+        timeout-minutes: 15
         env:
           WM4U_NO_PAUSE: '1'
         shell: pwsh
@@ -114,6 +118,21 @@ jobs:
           Note "setup exit code = $($p.ExitCode)"
           if(Test-Path $out){ Get-Content $out -Tail 80 | ForEach-Object { Note $_ } }
           if(Test-Path "$env:RUNNER_TEMP\setup-err.txt"){ Get-Content "$env:RUNNER_TEMP\setup-err.txt" -Tail 20 | ForEach-Object { Note $_ } }
+          $p2='${{ inputs.phase2_launcher }}'.Trim()
+          if($p2){
+            $bat2=(Get-ChildItem $pkg -Recurse -Filter $p2 -ErrorAction SilentlyContinue | Select-Object -First 1).FullName
+            if(-not $bat2){ Note ('PHASE2: launcher not found: ' + $p2) }
+            else {
+              Note ('PHASE2 launcher: ' + $bat2)
+              Set-Location (Split-Path $bat2)
+              $out2="$env:RUNNER_TEMP\setup2.txt"; $err2="$env:RUNNER_TEMP\setup2-err.txt"
+              $p2p=Start-Process cmd.exe -ArgumentList '/c',('"'+$bat2+'"') -RedirectStandardInput $empty -RedirectStandardOutput $out2 -RedirectStandardError $err2 -NoNewWindow -PassThru -Wait
+              Note ('PHASE2 exit code = ' + $p2p.ExitCode)
+              if(Test-Path $out2){ Get-Content $out2 -Tail 80 | ForEach-Object { Note ('PHASE2: ' + $_) } }
+              if(Test-Path $err2){ Get-Content $err2 -Tail 20 | ForEach-Object { Note ('PHASE2 ERR: ' + $_) } }
+              if($p2p.ExitCode -ne 0){ Note 'PHASE2 FAILED: the update launcher returned a non-zero exit code' }
+            }
+          }
           $launcherFail=$false
           $allOut=''
           if(Test-Path $out){ $allOut += (Get-Content $out -Raw) }
