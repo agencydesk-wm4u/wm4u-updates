@@ -1,0 +1,1 @@
+GATE app_identity: FAIL - the installed program never opened
