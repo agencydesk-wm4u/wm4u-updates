@@ -1,0 +1,42 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.9-setup.zip  (557430 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\radar\Radar 2.0.9-setup  (spaces = True)
+  \Radar-2.0.9\app.zip  548972
+  \Radar-2.0.9\install.ps1  24231
+  \Radar-2.0.9\README.txt  3955
+  \Radar-2.0.9\Setup-Radar.bat  144
+  \Radar-2.0.9\Update-Radar.bat  153
+launcher requested by name: Update-Radar.bat
+setup script: C:\Users\runneradmin\Downloads\radar\Radar 2.0.9-setup\Radar-2.0.9\Update-Radar.bat
+setup exit code = 0
+
+[1/10] Closing the program if it is open
+      ok
+
+[2/10] Checking the package files
+      app.zip 0.5 MB
+
+[3/10] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Radar.new
+
+[4/10] Keeping the existing runtime (update)
+
+  [FAILED] Setup stopped at step 4 of 10: the program is not installed yet.
+  What to do: Run Setup-Radar.bat first.
+  The previous installation was not changed.
+--- C:\Users\runneradmin\AppData\Local\Radar-setup.log (full) ---
+[20:22:30] 
+[20:22:30] [1/10] Closing the program if it is open
+[20:22:31]       ok
+[20:22:31] 
+[20:22:31] [2/10] Checking the package files
+[20:22:31]       app.zip 0.5 MB
+[20:22:31] 
+[20:22:31] [3/10] Preparing the install folder
+[20:22:31]       C:\Users\runneradmin\AppData\Local\Radar.new
+[20:22:31] 
+[20:22:31] [4/10] Keeping the existing runtime (update)
+[20:22:31] 
+[20:22:31]   [FAILED] Setup stopped at step 4 of 10: the program is not installed yet.
+[20:22:31]   What to do: Run Setup-Radar.bat first.
+[20:22:31]   The previous installation was not changed.
