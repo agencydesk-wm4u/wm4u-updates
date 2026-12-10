@@ -1,12 +1,12 @@
 {
   "product": "radar",
   "name": "رادار",
-  "version": "2.0.0",
-  "published_at": "2026-12-10T18:13:23+00:00",
-  "notes": "نسخة سطح المكتب الجديدة: نفس محرك رادار بالكامل، وغلاف جديد فيه ٨ صفحات (لوحة تحكم، مواقع، تقرير كامل، مقارنة، رحلة زائر، سلة، إعدادات، ترخيص)، فحص مجدول، تصدير PDF وExcel وCSV، درج تفاصيل ٦ تابات، وألوان لوجو WeMarketing4U.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.0/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.0/app.zip",
-  "size": 548814,
-  "sha256": "24d62048205c4be274ffab05a425ac5f4af7e3175423da2b87f4c35531cb20c3",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.0-setup.zip"
+  "version": "2.0.1",
+  "published_at": "2026-12-10T18:27:29+00:00",
+  "notes": "إصلاح التسطيب: فك ملفات Electron والبرنامج بقى بيمشي على واجهة الضغط المدمجة في ويندوز بدل Expand-Archive اللي كانت بترفض الملف عند الخطوة 4 من 9، ولو فشلت بيرجع يفك الملف ملف ملف، ورسالة الفشل بقت بتطبع سبب المشكلة الحقيقي. مفيش تغيير في البرنامج نفسه عن 2.0.0.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.1/app.zip",
+  "size": 548815,
+  "sha256": "26b996e6a24d35ee01bee17c3910c5e73fd245d8af67f0be895f2d9221d1399f",
+  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.1-setup.zip"
 }
