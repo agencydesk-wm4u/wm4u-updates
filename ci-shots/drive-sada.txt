@@ -1,0 +1,11 @@
+target: {"title":"صدى","url":"file:///C:/Users/runneradmin/AppData/Local/Sada/resources/app/ui/index.html"}
+saved D:\a\wm4u-updates\wm4u-updates\repo\ci-shots\app-sada.png 100486 bytes
+page text: صدى | WeMarketing4U |  | برنامج نشر الجروبات. فعّل الجهاز بمفتاحك الأول. |  | مفتاح التفعيل |  تفعيل
+fill -> typed into the input, value length 24
+saved D:\a\wm4u-updates\wm4u-updates\repo\ci-shots\app-sada-filled.png 101226 bytes
+click 1 (تفعيل) -> clicked: تفعيل
+saved D:\a\wm4u-updates\wm4u-updates\repo\ci-shots\app-sada-after1.png 69269 bytes
+page text after click 1: صدى | WeMarketing4U | النشر | الأكونتات | الجروبات | التقرير | التحديث | متوقف | ليلي | — | ▢ | ✕ | ابدأ بضيف أكونت وجروبه من تبويب الأكونتات والجروبات. | تشغيل النشر | إيقاف مؤقت | إيقاف | متوقف | اكتب نص البوست. تقدر تضيف لينك أو صورة أو فيديو أو ملف، وتضيف نصوص تانية تتبدل بالترتيب. | 1 نص محفوظ | بوست 1 | صورة / فيديو | ملف | من غير مرفق | + نص جديد | تشغيل تجريبي بدون نشر | نُشر 0 · غير محقق 
+click 2 (اجلب الصفحات) -> NOT FOUND: اجلب الصفحات
+saved D:\a\wm4u-updates\wm4u-updates\repo\ci-shots\app-sada-after2.png 69269 bytes
+page text after click 2: صدى | WeMarketing4U | النشر | الأكونتات | الجروبات | التقرير | التحديث | متوقف | ليلي | — | ▢ | ✕ | ابدأ بضيف أكونت وجروبه من تبويب الأكونتات والجروبات. | تشغيل النشر | إيقاف مؤقت | إيقاف | متوقف | اكتب نص البوست. تقدر تضيف لينك أو صورة أو فيديو أو ملف، وتضيف نصوص تانية تتبدل بالترتيب. | 1 نص محفوظ | بوست 1 | صورة / فيديو | ملف | من غير مرفق | + نص جديد | تشغيل تجريبي بدون نشر | نُشر 0 · غير محقق 

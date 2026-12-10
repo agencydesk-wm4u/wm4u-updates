@@ -1,0 +1,152 @@
+package: https://drive.usercontent.google.com/download?id=1stfA5H33dk9P3-KgXhdoo1wvlbJWrOpp&export=download&confirm=t  (405122 bytes)
+outer unpack via Expand-Archive
+
+Name            Length
+----            ------
+app.zip         394824
+install.ps1      24068
+README.txt         466
+Setup-Sada.bat    4273
+Update-Sada.bat   1071
+
+
+setup script: D:\a\_temp\pkg\Setup-Sada.bat
+setup exit code = 2
+      shortcut Python 3.13 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe
+      shortcut Python 3.13 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.13.17\x64\Doc\html\index.html
+      shortcut Python 3.13 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe
+      shortcut IDLE (Python 3.14 64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\pythonw.exe
+      shortcut Python 3.14 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\python.exe
+      shortcut Python 3.14 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\Doc\html\index.html
+      shortcut Python 3.14 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.14.10\x64\python.exe
+      shortcut IDLE (Python 3.15 64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\pythonw.exe
+      shortcut Python 3.15 (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\python.exe
+      shortcut Python 3.15 Manuals (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\Doc\html\index.html
+      shortcut Python 3.15 Module Docs (64-bit).lnk -> C:\hostedtoolcache\windows\Python\3.15.2\x64\python.exe
+      shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+      shortcut Rtools45 Bash.lnk -> C:\rtools45\msys2.exe
+      shortcut Uninstall Rtools.lnk -> C:\rtools45\unins000.exe
+      shortcut Service Fabric Local Cluster Manager.lnk -> C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager\ServiceFabricLocalClusterManager.exe
+      shortcut Service Fabric Local Cluster Manager.lnk -> C:\Program Files\Microsoft SDKs\Service Fabric\Tools\ServiceFabricLocalClusterManager\ServiceFabricLocalClusterManager.exe
+      shortcut Perl (command line).lnk -> C:\Windows\SysWOW64\cmd.exe
+      shortcut Strawberry Perl README.lnk -> C:\Strawberry\README.txt
+      shortcut Strawberry Perl Release Notes.lnk -> C:\Strawberry\win32\Strawberry Perl Release Notes.url
+      shortcut CPAN Module Search.lnk -> C:\Strawberry\win32\CPAN Module Search.url
+      shortcut Learning Perl (tutorials, examples).lnk -> C:\Strawberry\win32\Learning Perl (tutorials, examples).url
+      shortcut Live Support (chat).lnk -> C:\Strawberry\win32\Live Support (chat).url
+      shortcut MetaCPAN Search Engine.lnk -> C:\Strawberry\win32\MetaCPAN Search Engine.url
+      shortcut Perl Documentation.lnk -> C:\Strawberry\win32\Perl Documentation.url
+      shortcut Strawberry Perl Website.lnk -> C:\Strawberry\win32\Strawberry Perl Website.url
+      shortcut CPAN Client.lnk -> C:\Strawberry\perl\bin\cpan.bat
+      shortcut Create local library areas.lnk -> C:\Strawberry\perl\bin\llw32helper.bat
+      shortcut Task Manager.lnk -> C:\Windows\system32\taskmgr.exe
+      shortcut Developer Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut Developer PowerShell for VS.lnk -> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+      shortcut Debuggable Package Manager.lnk -> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+      shortcut x64 Native Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut x64_x86 Cross Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut x86 Native Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut x86_x64 Cross Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut Application Verifier (X64).lnk -> C:\Windows\System32\appverif.exe
+      shortcut Application Verifier (WOW).lnk -> C:\Windows\SysWOW64\appverif.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\debugger.chm
+      shortcut Global Flags (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\gflags.exe
+      shortcut WinDbg (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\windbg.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\debugger.chm
+      shortcut Global Flags (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\gflags.exe
+      shortcut WinDbg (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\windbg.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\debugger.chm
+      shortcut Global Flags (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\gflags.exe
+      shortcut WinDbg (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\windbg.exe
+      shortcut Windows App Cert Kit.lnk -> C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcertui.exe
+      shortcut GPUView.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\gpuview\GPUView.exe
+      shortcut Windows Performance Analyzer.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\wpa.exe
+      shortcut Windows Performance Recorder.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\WPRUI.exe
+      shortcut Documentation for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsDocumentation.url
+      shortcut Documentation for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsDocumentation.url
+      shortcut Sample Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsSamples.url
+      shortcut Sample UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsSamples.url
+      shortcut Tools for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsToolsDocumentation.url
+      shortcut Tools for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsToolsDocumentation.url
+      shortcut Windows Software Development Kit.lnk -> C:\Windows\explorer.exe
+      shortcut Windows PowerShell ISE 5.1 (x86).lnk -> C:\Windows\syswow64\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+      shortcut Windows PowerShell ISE 5.1.lnk -> C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+      shortcut DTF Documentation.lnk -> C:\Windows\Installer\{6FF12BB3-1207-4575-B263-642D44C019A7}\WixSetupIcons.ico
+      shortcut MSI SDK Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+      shortcut WiX Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+      shortcut Firefox.lnk -> C:\Program Files\Mozilla Firefox\firefox.exe
+      shortcut Google Chrome.lnk -> C:\Program Files\Google\Chrome\Application\chrome.exe
+      shortcut Microsoft Edge.lnk -> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+      shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+      shortcut Unity Hub.lnk -> C:\Program Files\Unity Hub\Unity Hub.exe
+      no installed copy found: this will be a fresh install
+
+[3/9] Checking the package files
+      app.zip 0.4 MB
+
+[4/9] Unpacking the program files
+
+  [FAILED] Setup stopped at step 4 of 9: the program files could not be unpacked.
+  What to do: Download the package again; the zip may be incomplete.
+  Log: C:\Users\runneradmin\AppData\Local\Sada-setup.log
+
+ [FAILED] Setup stopped. Read the step number above, and the log: C:\Users\runneradmin\AppData\Local\Sada-setup.log
+Press any key to continue . . . 
+
+#=#=#                                                                          
+##                                                                         3.9%
+###################                                                       27.1%
+##################################                                        48.0%
+#################################################                         68.9%
+#####################################################################     96.6%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\Sada-setup.log (tail) ---
+[17:44:43]       shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\debugger.chm
+[17:44:43]       shortcut Global Flags (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\gflags.exe
+[17:44:43]       shortcut WinDbg (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\windbg.exe
+[17:44:43]       shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\debugger.chm
+[17:44:43]       shortcut Global Flags (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\gflags.exe
+[17:44:43]       shortcut WinDbg (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\windbg.exe
+[17:44:43]       shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\debugger.chm
+[17:44:43]       shortcut Global Flags (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\gflags.exe
+[17:44:43]       shortcut WinDbg (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\windbg.exe
+[17:44:43]       shortcut Windows App Cert Kit.lnk -> C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcertui.exe
+[17:44:43]       shortcut GPUView.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\gpuview\GPUView.exe
+[17:44:43]       shortcut Windows Performance Analyzer.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\wpa.exe
+[17:44:43]       shortcut Windows Performance Recorder.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\WPRUI.exe
+[17:44:43]       shortcut Documentation for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsDocumentation.url
+[17:44:43]       shortcut Documentation for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsDocumentation.url
+[17:44:43]       shortcut Sample Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsSamples.url
+[17:44:43]       shortcut Sample UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsSamples.url
+[17:44:43]       shortcut Tools for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsToolsDocumentation.url
+[17:44:43]       shortcut Tools for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsToolsDocumentation.url
+[17:44:43]       shortcut Windows Software Development Kit.lnk -> C:\Windows\explorer.exe
+[17:44:43]       shortcut Windows PowerShell ISE 5.1 (x86).lnk -> C:\Windows\syswow64\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+[17:44:43]       shortcut Windows PowerShell ISE 5.1.lnk -> C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+[17:44:43]       shortcut DTF Documentation.lnk -> C:\Windows\Installer\{6FF12BB3-1207-4575-B263-642D44C019A7}\WixSetupIcons.ico
+[17:44:43]       shortcut MSI SDK Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+[17:44:43]       shortcut WiX Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+[17:44:43]       shortcut Firefox.lnk -> C:\Program Files\Mozilla Firefox\firefox.exe
+[17:44:43]       shortcut Google Chrome.lnk -> C:\Program Files\Google\Chrome\Application\chrome.exe
+[17:44:43]       shortcut Microsoft Edge.lnk -> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[17:44:43]       shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+[17:44:43]       shortcut Unity Hub.lnk -> C:\Program Files\Unity Hub\Unity Hub.exe
+[17:44:44]       no installed copy found: this will be a fresh install
+[17:44:44] 
+[17:44:44] [3/9] Checking the package files
+[17:44:44]       app.zip 0.4 MB
+[17:44:44] 
+[17:44:44] [4/9] Unpacking the program files
+[17:44:45] 
+[17:44:45]   [FAILED] Setup stopped at step 4 of 9: the program files could not be unpacked.
+[17:44:45]   What to do: Download the package again; the zip may be incomplete.
+[17:44:45]   Log: C:\Users\runneradmin\AppData\Local\Sada-setup.log
+the installer failed - falling back to a direct layout
+PowerShell 7.6.10
+free space on D: 224423 MB
+runtime zip: 158652403 bytes (electron 45.6.1)
+runtime unpack via Expand-Archive
+app unpack via Expand-Archive
+manual layout ready: C:\Users\runneradmin\AppData\Local\Sada
+installed: C:\Users\runneradmin\AppData\Local\Sada\Sada.exe
+installed version = 0.6.14

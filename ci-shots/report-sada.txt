@@ -1,0 +1,69 @@
+first window: 66082|1|1116x728|صدى ; 66088|0|0x0| ; 2621976|0|768x519| ; 131578|0|0x0| ; 66118|0|0x0|MSCTFIME UI ; 983572|0|0x0|Default IME
+windows after settle: 66082|1|1116x728|صدى ; 66088|0|0x0| ; 2621976|0|768x519| ; 131578|0|0x0| ; 66118|0|0x0|MSCTFIME UI ; 983572|0|0x0|Default IME
+alive=True
+window shot ok=True mean_brightness=237.13 window=66082|1|1116x728|صدى
+desktop shot written
+
+  Id ProcessName     MainWindowTitle
+  -- -----------     ---------------
+8176 Sada            صدى
+8560 WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
+--- C:\Users\runneradmin\AppData\Local\Sada-setup.log ---
+[17:44:43]       shortcut Sample Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsSamples.url
+[17:44:43]       shortcut Sample UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsSamples.url
+[17:44:43]       shortcut Tools for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsToolsDocumentation.url
+[17:44:43]       shortcut Tools for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsToolsDocumentation.url
+[17:44:43]       shortcut Windows Software Development Kit.lnk -> C:\Windows\explorer.exe
+[17:44:43]       shortcut Windows PowerShell ISE 5.1 (x86).lnk -> C:\Windows\syswow64\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+[17:44:43]       shortcut Windows PowerShell ISE 5.1.lnk -> C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+[17:44:43]       shortcut DTF Documentation.lnk -> C:\Windows\Installer\{6FF12BB3-1207-4575-B263-642D44C019A7}\WixSetupIcons.ico
+[17:44:43]       shortcut MSI SDK Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+[17:44:43]       shortcut WiX Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+[17:44:43]       shortcut Firefox.lnk -> C:\Program Files\Mozilla Firefox\firefox.exe
+[17:44:43]       shortcut Google Chrome.lnk -> C:\Program Files\Google\Chrome\Application\chrome.exe
+[17:44:43]       shortcut Microsoft Edge.lnk -> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+[17:44:43]       shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+[17:44:43]       shortcut Unity Hub.lnk -> C:\Program Files\Unity Hub\Unity Hub.exe
+[17:44:44]       no installed copy found: this will be a fresh install
+[17:44:44] 
+[17:44:44] [3/9] Checking the package files
+[17:44:44]       app.zip 0.4 MB
+[17:44:44] 
+[17:44:44] [4/9] Unpacking the program files
+[17:44:45] 
+[17:44:45]   [FAILED] Setup stopped at step 4 of 9: the program files could not be unpacked.
+[17:44:45]   What to do: Download the package again; the zip may be incomplete.
+[17:44:45]   Log: C:\Users\runneradmin\AppData\Local\Sada-setup.log
+--- C:\Users\runneradmin\AppData\Roaming\Sada ---
+C:\Users\runneradmin\AppData\Roaming\Sada\declarative_performance_observer.db 32768
+C:\Users\runneradmin\AppData\Roaming\Sada\declarative_performance_observer.db-journal 0
+C:\Users\runneradmin\AppData\Roaming\Sada\device.json 36
+C:\Users\runneradmin\AppData\Roaming\Sada\DIPS 4096
+C:\Users\runneradmin\AppData\Roaming\Sada\DIPS-wal 32
+C:\Users\runneradmin\AppData\Roaming\Sada\Local State 490
+C:\Users\runneradmin\AppData\Roaming\Sada\lockfile 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Preferences 57
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\electron-preload\7361E3CAF090DCC1DFF0E3CB7830ECA473B68A830BF20A90C51B01489AF6E021-046EE14B76106E2E39DCF4D74A8AEE393DEDA01000D21673491EB8D652BB29D2.cache 11316
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\js\index 24
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\js\index-dir\the-real-index 48
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\wasm\index 24
+C:\Users\runneradmin\AppData\Roaming\Sada\Code Cache\wasm\index-dir\the-real-index 48
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_1 270336
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_2 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\data_3 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnGraphiteCache\index 262512
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_1 270336
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_2 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\data_3 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\DawnWebGPUCache\index 262512
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\000003.log 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\CURRENT 16
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\LOCK 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\LOG 0
+C:\Users\runneradmin\AppData\Roaming\Sada\Extension State\MANIFEST-000001 41
+C:\Users\runneradmin\AppData\Roaming\Sada\GPUCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Sada\GPUCache\data_1 270336
