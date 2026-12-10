@@ -1,0 +1,64 @@
+name: sada-0612-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0612-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1VfnWwehW5P0_sVP82eEQF5e77TFcwUzB&export=download&confirm=t"
+      - name: verify app
+        run: echo "4e36fe47d256c1e81dbdddf6f031ec20545bcb3d178172e4cebb9d52772dcbbd  app.zip" | sha256sum -c -
+      - name: assert inner version matches the manifest version
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "package.json inside app.zip says: $inner"
+          if [ "$inner" != "0.6.12" ]; then echo "::error::inner version $inner does not match 0.6.12"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing from payload"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1CZ7niZ_-DkoaH4a6IhBlfigVlXkikz7Z&export=download&confirm=t"
+      - name: verify setup
+        run: echo "e8c322791c9b52f6f6619a752b3e40715f7152d61bbdd2db06d92f69d583c0ee  setup.zip" | sha256sum -c -
+      - name: assert setup artifact carries the same version
+        run: |
+          set -e
+          unzip -p setup.zip app.zip > /tmp/inner.zip
+          inner=$(unzip -p /tmp/inner.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "package.json inside the setup artifact says: $inner"
+          if [ "$inner" != "0.6.12" ]; then echo "::error::setup artifact inner version $inner does not match 0.6.12"; exit 1; fi
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.6.12 releases/sada/latest
+          mv app.zip releases/sada/0.6.12/app.zip
+          mv setup.zip releases/sada/0.6.12/Sada-Setup-0.6.12.zip
+          cp releases/sada/0.6.12/Sada-Setup-0.6.12.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.6.12",
+            "published_at": "2026-12-10T15:30:00+00:00",
+            "notes": "التحديث بقى بيتثبت من جوه البرنامج: «ثبّت النسخة» بينزّل ويتحقق من الحجم والبصمة، بيقفل البرنامج، بيبدّل الفولدر، ويفتح تاني لوحده — وبعد الفتح بيتأكد إن الرقم اتغيّر فعلًا ويكتب «اتحدّثت من X لـY». لو الرقم ماتغيّرش بيرجع للنسخة القديمة ويقول السبب + مسار السجل + زرار تحميل يدوي. وفيها «جرّب مسار التحديث» اللي بيعيد تثبيت نفس النسخة للتأكد إن المسار شغال. وصلّحنا ثغرة كانت ممكن تنشر البوست مرتين: أي Timeout بعد ما دوسنا «نشر» بقى بيتعامل معاه كـ«ممكن يكون اتنشر» ومش بيتعاد ولا بيتحول لفشل، والـwatchdog مابقاش يفتح قفل الدورة قبل ما العملية تخلص. ورقم الإصدار جوه الحزمة بقى مطابق للمانيفست مع فحص في البناء.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.12/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.12/app.zip",
+            "size": 385361,
+            "sha256": "4e36fe47d256c1e81dbdddf6f031ec20545bcb3d178172e4cebb9d52772dcbbd",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.6.12: in-app self-update + no duplicate post after a timeout"
+          git push
