@@ -1,12 +1,12 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.3.0",
-  "published_at": "2026-12-10T08:52:31+00:00",
-  "notes": "برق وصدى بقوا برنامجين منفصلين تمامًا: برق بقى ليه هوية إشعار خاصة بيه (com.wemarketing4u.barq) واختصار في قايمة ابدأ شايلها، ومجلد بيانات مثبّت (%APPDATA%\\Barq) وقفل نسخة واحدة خاص بيه. إشعار صدى كان بيطلع باسم برق، وده اتصلح من ناحية صدى كمان.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.3.0/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.3.0/app.zip",
-  "size": 7655913,
-  "sha256": "edef53abc7f11177a0dd5a9bab92cb2bfd158a3868782946a8a9fb3e1250acac",
+  "version": "1.4.0",
+  "published_at": "2026-12-10T13:30:00+00:00",
+  "notes": "برق بقى بيستقبل الإيميل كمان: شاشة وارد فيها قايمة الرسايل على جنب والقارئ على الناحية التانية، بحث وفلاتر (الكل / غير مقروء / فيه مرفق)، واختيار الصندوق والفترة الزمنية، وعلامة على كل صندوق فيها عدد الغير مقروء. وكل رسالة بتتصنّف قبل ما تتخزن، فإيميلات النظام (فشل الإرسال، الارتدادات، MAILER-DAEMON، تنبيهات تلقائية) مش بتظهر في الوارد خالص ومش بتتحسب في العدّاد ولا في البحث. الإيميلات من الناس بس هي اللي بتظهر. ولو حد رد على حملة، الرد بيوصل في الوارد بنفس المرسل، وفيه رد سريع من جوه البرنامج وزرار «اسمح للمرسل» لو رسالة من شخص اتصنّفت بالغلط. المزامنة بتمشي كل ٣ دقايق، وكل صندوق ليه مؤشره لوحده، ولو باسورد صندوق غلط بيظهر خطأ مفهوم باسم الصندوق بدل ما يسكت.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.0/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.0/app.zip",
+  "size": 3922338,
+  "sha256": "e821b6aa7fc560ccda0e2a782f698d934f290ef508761299b175bbc4d79662c4",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
 }
