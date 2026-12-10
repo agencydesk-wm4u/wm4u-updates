@@ -1,0 +1,9 @@
+{
+  "description": "",
+  "devtoolsFrontendUrl": "/devtools/inspector.html?ws=127.0.0.1:9222/devtools/page/7C3A630F56EAFB7024E30A9AB9EC43DF",
+  "id": "7C3A630F56EAFB7024E30A9AB9EC43DF",
+  "title": "Rasel",
+  "type": "page",
+  "url": "http://127.0.0.1:47841/",
+  "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/7C3A630F56EAFB7024E30A9AB9EC43DF"
+}
