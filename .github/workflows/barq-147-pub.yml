@@ -46,9 +46,14 @@ jobs:
           git config user.name WM4U
           git config user.email updates@wemarketing4u.com
           git add -A releases/barq barq.json
-          git commit -m "barq 1.4.7: windows line endings for every .bat and .ps1"
-          git pull --rebase origin main
-          git push
+          git commit -m "barq 1.4.7: windows line endings for every .bat and .ps1" || true
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 7
+          done
+          echo "the push kept being rejected by concurrent commits"
+          exit 1
       - name: purge cdn
         run: |
           curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/barq.json" || true
