@@ -1,0 +1,65 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.0-setup.zip  (557751 bytes)
+outer unpack via Expand-Archive
+  \Radar-2.0.0\app.zip  548814
+  \Radar-2.0.0\install.ps1  19078
+  \Radar-2.0.0\README.txt  3914
+  \Radar-2.0.0\Setup-Radar.bat  4410
+  \Radar-2.0.0\Update-Radar.bat  1159
+setup script: D:\a\_temp\pkg\Radar-2.0.0\Setup-Radar.bat
+setup exit code = 2
+
+ Radar - setup v2.0.0
+
+ Part 1 downloads the official Electron runtime (~150 MB) if it is not on this PC.
+ Part 2 installs the program. Every step prints its number.
+
+ Downloading from GitHub ...
+ Checking the download (size and SHA-256)...
+ Download complete and correct.
+
+ Installing...
+
+[1/9] Closing the program if it is open
+      ok
+
+[2/9] Checking the package files
+      app.zip 0.5 MB
+
+[3/9] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Radar.new
+
+[4/9] Unpacking the Electron runtime (about 150 MB)
+
+  [FAILED] Setup stopped at step 4 of 9: the runtime archive could not be unpacked.
+  What to do: Delete the file in %TEMP% named electron-v45.6.1-win32-x64.zip and run Setup again.
+  The previous installation was not changed.
+
+ [FAILED] Setup stopped. Read the step number above, and the log: C:\Users\runneradmin\AppData\Local\Radar-setup.log
+Press any key to continue . . . 
+
+#####                                                                      7.3%
+##############                                                            19.8%
+#######################                                                   33.1%
+##################################                                        47.6%
+###############################################                           66.1%
+######################################################                    75.4%
+##############################################################            86.6%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\Radar-setup.log (full) ---
+
+===== Radar setup v2.0.0 started Thu 12/10/2026 18:24:40.07 =====
+[18:24:45] 
+[18:24:45] [1/9] Closing the program if it is open
+[18:24:45]       ok
+[18:24:45] 
+[18:24:45] [2/9] Checking the package files
+[18:24:45]       app.zip 0.5 MB
+[18:24:45] 
+[18:24:45] [3/9] Preparing the install folder
+[18:24:45]       C:\Users\runneradmin\AppData\Local\Radar.new
+[18:24:45] 
+[18:24:45] [4/9] Unpacking the Electron runtime (about 150 MB)
+[18:24:46] 
+[18:24:46]   [FAILED] Setup stopped at step 4 of 9: the runtime archive could not be unpacked.
+[18:24:46]   What to do: Delete the file in %TEMP% named electron-v45.6.1-win32-x64.zip and run Setup again.
+[18:24:46]   The previous installation was not changed.
