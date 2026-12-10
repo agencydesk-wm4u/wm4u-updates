@@ -1,0 +1,72 @@
+first window: 197082|1|1116x728|برق ; 196996|0|768x519| ; 131412|0|0x0| ; 393326|0|0x0|MSCTFIME UI ; 262480|0|0x0|Default IME
+windows after settle: 197082|1|1116x728|برق ; 196996|0|768x519| ; 131412|0|0x0| ; 393326|0|0x0|MSCTFIME UI ; 262480|0|0x0|Default IME
+alive=True
+window shot ok=True mean_brightness=237.21 window=197082|1|1116x728|برق
+desktop shot written
+update-block.json exists = False
+--- C:\Users\runneradmin\AppData\Local\Barq ---
+Barq.exe 250806784, chrome_100_percent.pak 568479, chrome_200_percent.pak 927818, d3dcompiler_47.dll 4753864, dxcompiler.dll 25784320, electron_wer.dll 425472, electron.exe 250806784, ffmpeg.dll 3097600, icudtl.dat 10824576, LICENSE 1096, LICENSES.chromium.html 5705935, resources.pak 13372232, snapshot_blob.bin 374568, v8_context_snapshot.bin 753600, version 6, vk_swiftshader_icd.json 106, vk_swiftshader.dll 5453312, vulkan-1.dll 957440
+
+  Id ProcessName     MainWindowTitle
+  -- -----------     ---------------
+8456 Barq            برق
+5536 WindowsTerminal C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+
+
+--- C:\Users\runneradmin\AppData\Local\Barq-setup.log ---
+[19:20:20] 
+[19:20:20] [3/9] Preparing the install folder
+[19:20:20]       C:\Users\runneradmin\AppData\Local\Barq.new
+[19:20:20] 
+[19:20:20] [4/9] Unpacking the Electron runtime (about 150 MB)
+[19:20:24]       electron.exe in place
+[19:20:24]       Barq.exe in place (its own process name)
+[19:20:24] 
+[19:20:24] [5/9] Installing the program files
+[19:20:25]       314 files installed
+[19:20:25] 
+[19:20:25] [6/9] Finishing the installation
+[19:20:27]       removed an empty leftover folder
+[19:20:27]       installed to 
+[19:20:27] 
+[19:20:27] [7/9] Creating the Desktop shortcut
+[19:20:29]       shortcut points to C:\Users\runneradmin\AppData\Local\Barq\Barq.exe
+[19:20:29] 
+[19:20:29] [8/9] Windows notification identity
+[19:20:48]       Start Menu shortcut carries the id com.wemarketing4u.barq
+[19:20:48] 
+[19:20:48] [9/9] Done
+[19:20:48]       Your mailboxes, templates and log live in %APPDATA%\Barq and are kept on every update.
+[19:20:48]       The program always installs to the same folder, so the Desktop shortcut keeps working on every update.
+[19:20:48]       Open "Barq" from the Desktop.
+--- C:\Users\runneradmin\AppData\Roaming\Barq ---
+C:\Users\runneradmin\AppData\Roaming\Barq\data.json 29033
+C:\Users\runneradmin\AppData\Roaming\Barq\declarative_performance_observer.db 32768
+C:\Users\runneradmin\AppData\Roaming\Barq\declarative_performance_observer.db-journal 0
+C:\Users\runneradmin\AppData\Roaming\Barq\device.json 36
+C:\Users\runneradmin\AppData\Roaming\Barq\DIPS 4096
+C:\Users\runneradmin\AppData\Roaming\Barq\DIPS-wal 32
+C:\Users\runneradmin\AppData\Roaming\Barq\Local State 490
+C:\Users\runneradmin\AppData\Roaming\Barq\lockfile 0
+C:\Users\runneradmin\AppData\Roaming\Barq\Preferences 57
+C:\Users\runneradmin\AppData\Roaming\Barq\Code Cache\electron-preload\AE256E7D97CA7407F25FF5A068FA1492B61A24B0FF0047B04D1A0D5D3E52C15B-046EE14B76106E2E39DCF4D74A8AEE393DEDA01000D21673491EB8D652BB29D2.cache 13628
+C:\Users\runneradmin\AppData\Roaming\Barq\Code Cache\js\index 24
+C:\Users\runneradmin\AppData\Roaming\Barq\Code Cache\js\index-dir\the-real-index 48
+C:\Users\runneradmin\AppData\Roaming\Barq\Code Cache\wasm\index 24
+C:\Users\runneradmin\AppData\Roaming\Barq\Code Cache\wasm\index-dir\the-real-index 48
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnGraphiteCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnGraphiteCache\data_1 270336
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnGraphiteCache\data_2 8192
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnGraphiteCache\data_3 8192
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnGraphiteCache\index 262512
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnWebGPUCache\data_0 8192
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnWebGPUCache\data_1 270336
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnWebGPUCache\data_2 8192
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnWebGPUCache\data_3 8192
+C:\Users\runneradmin\AppData\Roaming\Barq\DawnWebGPUCache\index 262512
+C:\Users\runneradmin\AppData\Roaming\Barq\Extension State\000003.log 0
+C:\Users\runneradmin\AppData\Roaming\Barq\Extension State\CURRENT 16
+C:\Users\runneradmin\AppData\Roaming\Barq\Extension State\LOCK 0
+C:\Users\runneradmin\AppData\Roaming\Barq\Extension State\LOG 0
+C:\Users\runneradmin\AppData\Roaming\Barq\Extension State\MANIFEST-000001 41
+C:\Users\runneradmin\AppData\Roaming\Barq\GPUCache\data_0 8192
