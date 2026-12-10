@@ -33,7 +33,7 @@ jobs:
           curl.exe -fsSL -o C:\t\setup.zip "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.32/Rasel-Setup-2.3.32.zip"
           $h = (Get-FileHash C:\t\setup.zip -Algorithm SHA256).Hash.ToLower()
           "setup sha256 = $h"
-          if ($h -ne '5d3ff641360300478dfad16ea4fcb6f3085c8f8b0e6f41a63057a03c953134f7') { throw "setup hash mismatch" }
+          if ($h -ne '8408e6c06b90145254623cea5e9a2aa8d7c0b681cefa20a8540857441f94f59d') { throw "setup hash mismatch" }
           Expand-Archive -LiteralPath C:\t\setup.zip -DestinationPath C:\t\setup -Force
           curl.exe -fsSL -o C:\t\electron.zip "https://github.com/electron/electron/releases/download/v45.6.1/electron-v45.6.1-win32-x64.zip"
           $e = (Get-Item C:\t\electron.zip).Length
