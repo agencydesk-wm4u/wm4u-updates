@@ -1,12 +1,12 @@
 {
  "product": "rasel",
  "name": "راسل",
- "version": "2.3.31",
- "published_at": "2026-12-10T19:35:00+02:00",
- "notes": "2.3.31: تصنيف حظر الإرسال بقى أدق، فـ403/محظور بيتسجّل كـ«محظور» مش «محدود»، وكلمة spam لوحدها مابقتش تعني إن الرقم محدود. وأي إرسال مباشر من شاشة الأرقام بقى بيمر على نفس بوابة الطابور: لو في حملة شغالة أو رسالة غير مؤكدة لنفس الرقم، الإرسال بيتوقف ويقول السبب بدل ما يتبعت بره الطابور. والنسخة الاحتياطية في مسار التحديث بقت مثبّتة على كوميت معروف بدل آخر إصدار، فالتحديث مابيقدرش يسحب نسخة احتياطية مختلفة عن اللي اتختبرت.",
- "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.31/app.zip",
- "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@0fa56210228cd67438817ac3dc0d46146dada8bf/releases/rasel/2.3.31/app.zip",
- "size": 10788829,
- "sha256": "6b4bfd76a5b79e0d262fea7678e85c895fd77af3bbf0daaa367105b1ae17a0ca",
- "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.31/Rasel-Setup-2.3.31.zip"
+ "version": "2.3.33",
+ "published_at": "2026-12-10T22:05:00+02:00",
+ "notes": "2.3.33: البرنامج مابقاش ينهار عند الفتح — كان فيه ReferenceError في وحدة الجدولة بيقتل الـmain process قبل ما أي نافذة تفتح، فمكانش بيفتح خالص. وملفات التسطيب والتحديث (‎.bat و‎.ps1) بقت بنهايات سطور ويندوز CRLF بعد ما كانت لينكس، واللي كان بيوقّع الـ.bat على أي مسار فيه مجلد متداخل. وسطر آخر خطوة في التسطيب بقى بيطبع مسار التثبيت بدل ما يسيبه فاضي.",
+ "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.33/app.zip",
+ "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@ff385fc2a32b81146ec5bd724dd5be247e32fc75/releases/rasel/2.3.33/app.zip",
+ "size": 10529551,
+ "sha256": "075c55daaf96ccc119d9dc9aa630d3d77c95fd7fcf1b7793954ab511f810d073",
+ "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.33/Rasel-Setup-2.3.33.zip"
 }
