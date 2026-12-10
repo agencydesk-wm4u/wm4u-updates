@@ -292,9 +292,21 @@ jobs:
             await grab(out);
             console.log('page text: ' + await pageText());
             console.log('dom buttons: ' + await evalJs("(() => [...document.querySelectorAll('button,a,[role=button]')].map(e => ((e.offsetParent!==null)?'[vis] ':'[hid] ') + (e.innerText||e.value||e.getAttribute('aria-label')||'').trim().slice(0,40).split(String.fromCharCode(10)).join(' ')).filter(Boolean).join(' || ').slice(0,1500))()"));
+            const keyHint = "XXXX|كود التفعيل|مفتاح|key|licen|serial";
+            const pickKey = () => evalJs("(() => { const vis=[...document.querySelectorAll('input,textarea')].filter(e=>e.offsetParent!==null&&!e.disabled&&e.type!=='hidden'); const re=new RegExp('" + keyHint + "','i'); const hint=vis.find(e=>re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))); return hint ? 'KEY FIELD: '+(hint.placeholder||hint.name||'') : (vis[0] ? 'FIRST: '+(vis[0].placeholder||vis[0].name||'(no placeholder)') : 'NONE'); })()");
             if (fillText) {
+              const probe = String(await pickKey());
+              console.log('fill target probe: ' + probe);
+              if (probe.indexOf('KEY FIELD') < 0) {
+                const opened = await evalJs("(() => { const b=[...document.querySelectorAll('button,a,[role=button]')].filter(e=>e.offsetParent!==null && /^تفعيل/.test((e.innerText||'').trim()) && !/البرنامج/.test((e.innerText||''))); if(!b.length) return 'no activate entry button'; b.sort((a,c)=>(a.innerText||'').length-(c.innerText||'').length); b[0].click(); return 'clicked activate entry: '+(b[0].innerText||'').trim(); })()");
+                console.log('pre-fill: ' + opened);
+                await sleep(2500);
+                console.log('fill target probe after open: ' + String(await pickKey()));
+              }
               const r = await evalJs(`(() => { const t = ${JSON.stringify(fillText)};
-                const el = [...document.querySelectorAll('input,textarea')].filter(e => e.offsetParent !== null && !e.disabled && e.type !== 'hidden')[0];
+                const vis = [...document.querySelectorAll('input,textarea')].filter(e => e.offsetParent !== null && !e.disabled && e.type !== 'hidden');
+                const re = new RegExp(${JSON.stringify(keyHint)}, 'i');
+                const el = vis.find(e => re.test((e.placeholder||'')+' '+(e.name||'')+' '+(e.id||'')+' '+(e.getAttribute('aria-label')||''))) || vis[0];
                 if (!el) return 'NO INPUT FOUND';
                 const proto = el.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
                 const setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
