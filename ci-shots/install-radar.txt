@@ -1,0 +1,10 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.0-setup.zip  (557751 bytes)
+outer unpack via Expand-Archive
+
+Name        Length
+----        ------
+Radar-2.0.0 
+
+
+setup script: 
+setup exit code = 0
