@@ -1,12 +1,12 @@
 {
-  "product": "rasel",
-  "name": "راسل",
-  "version": "2.3.29",
-  "published_at": "2026-12-10T10:44:00.000Z",
-  "notes": "زر «تحديث الآن» بقى بيثبّت النسخة فعلًا: البرنامج بينزّل الملف، بيتأكد من حجمه وبصمته ورقم الإصدار اللي جواه، وبعدها بيقفل ويستبدل فولدر التطبيق ويفتح تاني على النسخة الجديدة. قبل كده الزرار كان بيفتح لينك تحميل في المتصفح وبس ومكانش بيثبّت أي حاجة، وده اللي كان بيخلي البرنامج يفضل على نسخته القديمة. ولو التثبيت وقف في أي خطوة، النسخة القديمة بترجع زي ما هي والسبب بيتكتب في شاشة التحديث وفي «سجل التحديث». والمانيفست بقى فيه لينك ملف تثبيت كامل، فالنسخ القديمة (2.3.16 وأقدم) تقدر تنزّله وتحدّث بيه.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.29/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@5eaf09b2df354b8e0a1dc2d055810d3c7d667bce/releases/rasel/2.3.29/app.zip",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.29/Rasel-Setup-2.3.29.zip",
-  "size": 10587808,
-  "sha256": "66d996af878b355b374b857b6c699de81186ce4e2b8fcd6f3a76f894407d3de7"
+ "product": "rasel",
+ "name": "راسل",
+ "version": "2.3.30",
+ "published_at": "2026-12-10T17:55:00+02:00",
+ "notes": "2.3.30: الإرسال مابقاش يستنى فحص الاتصال (كان بيقف لحد 4 دقايق مع 20 رقم قبل أول رسالة)، ونتيجة الإرسال بترجع فورًا فمابقاش يحصل إن واتساب يقبل الرسالة والبرنامج يعلّمها «مش متأكد»، والرسالة غير المؤكدة بقت تمنع أي رسالة تانية لنفس الرقم. الرقم مابقاش يعلق على «بيتصل» للأبد لو فتح الجلسة فشل أو طلب نسخة واتساب علّق، و«توصيل» مابقاش يمسح جلسة سليمة لرقم بيعيد الربط، وفحص اتصال فاشل مرة واحدة مابقاش يوقف رقم شغال. وفي شاشة التحديث: زرار «جرّب التحديث» بيعيد المسار كله، ورجوع تلقائي لو الفولدر الجديد مش مقروء، ورسالة الفشل بتطبع مسار سجل التحديث، والواجهة مابقتش تقول «اتحدّث» لو النسخة اللي شغالة لسه القديمة.",
+ "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.30/app.zip",
+ "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@b8639c442ee2c123297a4036a36808920dba2e07/releases/rasel/2.3.30/app.zip",
+ "size": 10788081,
+ "sha256": "65a2383455ebd0c3f1b7123aaa87cfcc50299d020a339c838a82da8c24e31476",
+ "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.30/Rasel-Setup-2.3.30.zip"
 }
