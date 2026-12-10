@@ -1,12 +1,12 @@
 {
   "product": "radar",
   "name": "رادار",
-  "version": "2.0.9",
-  "published_at": "2026-12-10T20:19:46+00:00",
-  "notes": "إصلاح تعليق التسطيب في التشغيل الآلي: كل وقفة بقت محكومة بـ-NoPause، والـ.bat بينده بـ-NoPause، وكمان install.ps1 بيقرا WM4U_NO_PAUSE=1 ويطفي الوقفات كلها لوحده. مفيش وقفة في أي مسار (تثبيت، تحديث، فشل، إعادة تثبيت) من غير الشرط ده.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.0.9/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.0.9/app.zip",
-  "size": 548972,
-  "sha256": "41d7f4909436cf4061e0fcfe229ec0c2be0b612eb94129d234a44a003e3ab287",
-  "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/latest/Radar-2.0.9-setup.zip"
+  "version": "2.1.0",
+  "published_at": "2026-12-10T20:27:59+00:00",
+  "notes": "التسطيب بقى من غير نت: محرك Electron (151 ميجا) بقى جوّه الباكدج نفسه، والسكربت بيتحقق من حجمه وبصمته قبل الفك وبيرفض ببساطة لو ناقص أو تالف. وأي مسار فشل بقى بيرجع exit code 1 بدل 0، فمفيش أداة هتفتكر الفشل نجاح.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/radar/2.1.0/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/radar/2.1.0/app.zip",
+  "size": 548971,
+  "sha256": "15c84c260193e5c6c8bf312e14c7873f1f5ade204f1e5350d64378f3b0bd2cb8",
+  "setup": "https://github.com/agencydesk-wm4u/wm4u-updates/releases/download/radar-2.1.0/Radar-2.1.0-setup.zip"
 }
