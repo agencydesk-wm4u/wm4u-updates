@@ -54,6 +54,9 @@ jobs:
         with:
           path: repo
       - name: Install it the way a user does
+        timeout-minutes: 10
+        env:
+          WM4U_NO_PAUSE: '1'
         shell: pwsh
         run: |
           $ErrorActionPreference='Stop'
