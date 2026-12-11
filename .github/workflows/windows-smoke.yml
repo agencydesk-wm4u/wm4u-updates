@@ -87,6 +87,10 @@ on:
         description: 'optional: 1 = block the app outbound to every address except loopback with the Windows firewall before it launches (offline test)'
         required: false
         default: ''
+      pre_script:
+        description: 'optional: name of a .ps1 under ci/ in this repo to run after install and before the app launches (test fixtures)'
+        required: false
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -327,6 +331,11 @@ jobs:
           $saveOnly='${{ inputs.save_only }}'.Trim()
           $tabTrip='${{ inputs.tab_roundtrip }}'.Trim()
           $jsSteps=[string]$env:JS_STEPS
+          $pre='${{ inputs.pre_script }}'.Trim()
+          if($pre){
+            $pf=Join-Path $env:GITHUB_WORKSPACE ("repo\ci\" + $pre)
+            if(Test-Path $pf){ "PRE: running $pf" | Tee-Object -FilePath "$shots\pre-run.txt"; & $pf } else { "PRE: script not found: $pf" | Tee-Object -FilePath "$shots\pre-run.txt" }
+          }
           if([string]$env:NET_BLOCK -eq '1'){
             netsh advfirewall firewall add rule name="block-smoke-out" dir=out program="$env:SMOKE_EXE" remoteip=1.0.0.0-255.255.255.255 action=block | Out-Null
             "NET BLOCK: outbound to everything except loopback is blocked for $env:SMOKE_EXE" | Tee-Object -FilePath "$shots\netblock.txt"
