@@ -1,0 +1,100 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/rasel/2.3.33/Rasel-Setup-2.3.33.zip  (10547049 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\rasel gate 2333  (spaces = True)
+  \app.zip  10529551
+  \install.ps1  21575
+  \README.txt  27745
+  \Setup-WM4U-WhatsApp.bat  4475
+  \Update-WM4U-WhatsApp.bat  1181
+setup script: C:\Users\runneradmin\Downloads\rasel gate 2333\Setup-WM4U-WhatsApp.bat
+setup exit code = 0
+      shortcut Strawberry Perl Release Notes.lnk -> C:\Strawberry\win32\Strawberry Perl Release Notes.url
+      shortcut CPAN Module Search.lnk -> C:\Strawberry\win32\CPAN Module Search.url
+      shortcut Learning Perl (tutorials, examples).lnk -> C:\Strawberry\win32\Learning Perl (tutorials, examples).url
+      shortcut Live Support (chat).lnk -> C:\Strawberry\win32\Live Support (chat).url
+      shortcut MetaCPAN Search Engine.lnk -> C:\Strawberry\win32\MetaCPAN Search Engine.url
+      shortcut Perl Documentation.lnk -> C:\Strawberry\win32\Perl Documentation.url
+      shortcut Strawberry Perl Website.lnk -> C:\Strawberry\win32\Strawberry Perl Website.url
+      shortcut CPAN Client.lnk -> C:\Strawberry\perl\bin\cpan.bat
+      shortcut Create local library areas.lnk -> C:\Strawberry\perl\bin\llw32helper.bat
+      shortcut Task Manager.lnk -> C:\Windows\system32\taskmgr.exe
+      shortcut Developer Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut Developer PowerShell for VS.lnk -> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+      shortcut Debuggable Package Manager.lnk -> C:\Windows\SysWOW64\WindowsPowerShell\v1.0\powershell.exe
+      shortcut x64 Native Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut x64_x86 Cross Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut x86 Native Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut x86_x64 Cross Tools Command Prompt for VS.lnk -> C:\Windows\System32\cmd.exe
+      shortcut Application Verifier (X64).lnk -> C:\Windows\System32\appverif.exe
+      shortcut Application Verifier (WOW).lnk -> C:\Windows\SysWOW64\appverif.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\debugger.chm
+      shortcut Global Flags (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\gflags.exe
+      shortcut WinDbg (ARM64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\arm64\windbg.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\debugger.chm
+      shortcut Global Flags (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\gflags.exe
+      shortcut WinDbg (X64).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\windbg.exe
+      shortcut Debugging Help.lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\debugger.chm
+      shortcut Global Flags (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\gflags.exe
+      shortcut WinDbg (X86).lnk -> C:\Program Files (x86)\Windows Kits\10\Debuggers\x86\windbg.exe
+      shortcut Windows App Cert Kit.lnk -> C:\Program Files (x86)\Windows Kits\10\App Certification Kit\appcertui.exe
+      shortcut GPUView.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\gpuview\GPUView.exe
+      shortcut Windows Performance Analyzer.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\wpa.exe
+      shortcut Windows Performance Recorder.lnk -> C:\Program Files (x86)\Windows Kits\10\Windows Performance Toolkit\WPRUI.exe
+      shortcut Documentation for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsDocumentation.url
+      shortcut Documentation for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsDocumentation.url
+      shortcut Sample Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsSamples.url
+      shortcut Sample UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsSamples.url
+      shortcut Tools for Desktop Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\DesktopAppsToolsDocumentation.url
+      shortcut Tools for UWP Apps.lnk -> C:\Program Files (x86)\Windows Kits\10\Shortcuts\UWPAppsToolsDocumentation.url
+      shortcut Windows Software Development Kit.lnk -> C:\Windows\explorer.exe
+      shortcut Windows PowerShell ISE 5.1 (x86).lnk -> C:\Windows\syswow64\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+      shortcut Windows PowerShell ISE 5.1.lnk -> C:\Windows\system32\WindowsPowerShell\v1.0\PowerShell_ISE.exe
+      shortcut DTF Documentation.lnk -> C:\Windows\Installer\{6FF12BB3-1207-4575-B263-642D44C019A7}\WixSetupIcons.ico
+      shortcut MSI SDK Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+      shortcut WiX Documentation.lnk -> C:\Windows\Installer\{CF2F6E51-AA4C-4779-A77A-86F16D6E3218}\WixSetupIcons.ico
+      shortcut Firefox.lnk -> C:\Program Files\Mozilla Firefox\firefox.exe
+      shortcut Google Chrome.lnk -> C:\Program Files\Google\Chrome\Application\chrome.exe
+      shortcut Microsoft Edge.lnk -> C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe
+      shortcut R 4.6.2.lnk -> C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe
+      shortcut Unity Hub.lnk -> C:\Program Files\Unity Hub\Unity Hub.exe
+      no installed copy found: this will be a fresh install
+
+[3/8] Checking the package files
+      app.zip 10 MB
+
+[4/8] Unpacking the program files
+      3348 program files ready
+      version in this package: 2.3.33
+
+[5/8] Preparing the program runtime
+      electron.exe in place
+      Rasel.exe in place (its own process name)
+
+[6/8] Installing the program files
+      3348 files in the install folder
+      removed an empty leftover folder
+      installed to C:\Users\runneradmin\AppData\Local\WM4UWhatsApp
+
+[7/8] Desktop shortcut
+      shortcut points to C:\Users\runneradmin\AppData\Local\WM4UWhatsApp\Rasel.exe
+
+[8/8] Done
+
+  Rasel 2.3.33 installed at C:\Users\runneradmin\AppData\Local\WM4UWhatsApp - the version that opens now: 2.3.33
+  اتصطّبت Rasel 2.3.33 في C:\Users\runneradmin\AppData\Local\WM4UWhatsApp — النسخة اللي هتفتح دلوقتي: 2.3.33
+  Data folder (kept on every update): %APPDATA%\WM4U WhatsApp Hub
+  Full log: C:\Users\runneradmin\AppData\Local\WM4UWhatsApp-setup.log
+
+ Setup finished. Open "WM4U WhatsApp Hub" from the Desktop.
+ The program always installs to the same folder, so this shortcut keeps working on every update.
+Press any key to continue . . . 
+
+#=#=#                                                                          
+####                                                                       6.7%
+#####################                                                     29.5%
+###################################                                       49.0%
+##############################################                            64.6%
+###########################################################               82.0%
+######################################################################## 100.0%
+installed: C:\Users\runneradmin\AppData\Local\WM4UWhatsApp\Rasel.exe
+installed version = 2.3.33

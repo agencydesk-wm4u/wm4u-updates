@@ -1,0 +1,1 @@
+GATE app_identity: PASS - the program itself opened (title='Rasel' url='http://127.0.0.1:47841/')
