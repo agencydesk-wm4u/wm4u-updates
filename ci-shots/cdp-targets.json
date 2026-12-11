@@ -1,0 +1,9 @@
+{
+  "description": "",
+  "devtoolsFrontendUrl": "/devtools/inspector.html?ws=127.0.0.1:9222/devtools/page/70C80572232FB8C0D236EB2247B39927",
+  "id": "70C80572232FB8C0D236EB2247B39927",
+  "title": "برق",
+  "type": "page",
+  "url": "file:///C:/Users/runneradmin/AppData/Local/Barq/resources/app/ui/index.html",
+  "webSocketDebuggerUrl": "ws://127.0.0.1:9222/devtools/page/70C80572232FB8C0D236EB2247B39927"
+}

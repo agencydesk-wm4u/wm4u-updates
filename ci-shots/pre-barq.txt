@@ -1,0 +1,3 @@
+PRE: starting the local IMAP test server
+PRE: control port up = True
+PRE: data.json written to C:\Users\runneradmin\AppData\Roaming\Barq\data.json with 2 mailboxes
