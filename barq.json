@@ -1,12 +1,12 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.4.7",
-  "published_at": "2026-12-10T19:52:00+00:00",
-  "notes": "ملفات التسطيب والتحديث (.bat و.ps1) بقت بنهايات سطور ويندوز (CRLF)، لأن cmd.exe كان بيقطع السطر لما الباكدج يتفك في فولدر جوه فولدر ويطلع «The term install.ps1 is not recognized». زائد فحص في البناء بيرفض أي نسخة فيها سطر LF واحد في الملفات دي. البرنامج نفسه ما اتغيرش.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.7/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.7/app.zip",
-  "size": 3908728,
-  "sha256": "e91e0c63602da5c44ecd9ad98e7bd027335c069b3f2b3fe8e3993605bcb1d1bd",
+  "version": "1.4.9",
+  "published_at": "2026-12-11T12:12:00+00:00",
+  "notes": "برق بقى بيستقبل إيميلات: إنبوكس جوه البرنامج بيسحب من IMAP، وأي رسالة سيستم أو ارتداد أو تقرير فشل تسليم بتتصنّف قبل التخزين فمش بتظهر في الوارد ولا في العدّاد ولا في البحث ولا في أي إشعار. وفي شاشة الصندوق خانات اختيارية لسيرفر الاستقبال (IMAP) وبورته ومستخدمه وباسورده، ولو سيبتها فاضية بيستنتجها من بيانات الإرسال. كمان كارت «سجل رسايل السيستم» اتشال خلاص من الشاشة.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.9/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.9/app.zip",
+  "size": 3908621,
+  "sha256": "7c56ba367084e5317cf2ae7dfbe44f880704c721d41a36387924f40ff74a17c3",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
 }
