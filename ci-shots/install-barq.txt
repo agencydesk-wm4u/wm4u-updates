@@ -1,0 +1,102 @@
+package: https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/ci-test/Barq-Setup-1.4.9.zip  (3924917 bytes)
+outer unpack via Expand-Archive
+nested path: C:\Users\runneradmin\Downloads\barq inbox 149  (spaces = True)
+  \app.zip  3908621
+  \install.ps1  20443
+  \README.txt  21611
+  \Setup-Barq.bat  4404
+  \Update-Barq.bat  1102
+setup script: C:\Users\runneradmin\Downloads\barq inbox 149\Setup-Barq.bat
+setup exit code = 0
+
+ Barq - setup v1.4.9
+
+ Part 1 downloads the official Electron runtime (~150 MB) if it is not on this PC.
+ Part 2 installs the program. Every step prints its number.
+
+ Downloading from GitHub ...
+ Checking the download (size and SHA-256)...
+ Download complete and correct.
+
+ Installing...
+
+[1/9] Closing the program if it is open
+      ok
+
+[2/9] Checking the package files
+      app.zip 3.7 MB
+
+[3/9] Preparing the install folder
+      C:\Users\runneradmin\AppData\Local\Barq.new
+
+[4/9] Unpacking the Electron runtime (about 150 MB)
+      electron.exe in place
+      Barq.exe in place (its own process name)
+
+[5/9] Installing the program files
+      315 files installed
+
+[6/9] Finishing the installation
+      removed an empty leftover folder
+      installed to C:\Users\runneradmin\AppData\Local\Barq
+
+[7/9] Creating the Desktop shortcut
+      shortcut points to C:\Users\runneradmin\AppData\Local\Barq\Barq.exe
+
+[8/9] Windows notification identity
+      Start Menu shortcut carries the id com.wemarketing4u.barq
+
+[9/9] Done
+      Your mailboxes, templates and log live in %APPDATA%\Barq and are kept on every update.
+      The program always installs to the same folder, so the Desktop shortcut keeps working on every update.
+      Open "Barq" from the Desktop.
+
+ Setup finished. Open "Barq" from the Desktop.
+ The program always installs to the same folder, so this shortcut keeps working on every update.
+Press any key to continue . . . 
+
+#=#=#                                                                          
+                                                                           0.2%
+#############                                                             18.4%
+##########################                                                36.6%
+##########################                                                37.3%
+###########################################                               60.2%
+#######################################################                   77.0%
+#####################################################################     97.2%
+######################################################################## 100.0%
+--- C:\Users\runneradmin\AppData\Local\Barq-setup.log (full) ---
+
+===== Barq setup v1.4.9 started Fri 12/11/2026  7:50:22.90 =====
+[07:50:29] 
+[07:50:29] [1/9] Closing the program if it is open
+[07:50:30]       ok
+[07:50:30] 
+[07:50:30] [2/9] Checking the package files
+[07:50:30]       app.zip 3.7 MB
+[07:50:30] 
+[07:50:30] [3/9] Preparing the install folder
+[07:50:30]       C:\Users\runneradmin\AppData\Local\Barq.new
+[07:50:30] 
+[07:50:30] [4/9] Unpacking the Electron runtime (about 150 MB)
+[07:50:34]       electron.exe in place
+[07:50:34]       Barq.exe in place (its own process name)
+[07:50:34] 
+[07:50:34] [5/9] Installing the program files
+[07:50:35]       315 files installed
+[07:50:35] 
+[07:50:35] [6/9] Finishing the installation
+[07:50:37]       removed an empty leftover folder
+[07:50:37]       installed to C:\Users\runneradmin\AppData\Local\Barq
+[07:50:37] 
+[07:50:37] [7/9] Creating the Desktop shortcut
+[07:50:39]       shortcut points to C:\Users\runneradmin\AppData\Local\Barq\Barq.exe
+[07:50:39] 
+[07:50:39] [8/9] Windows notification identity
+[07:50:40]       Start Menu shortcut carries the id com.wemarketing4u.barq
+[07:50:40] 
+[07:50:40] [9/9] Done
+[07:50:40]       Your mailboxes, templates and log live in %APPDATA%\Barq and are kept on every update.
+[07:50:40]       The program always installs to the same folder, so the Desktop shortcut keeps working on every update.
+[07:50:40]       Open "Barq" from the Desktop.
+installed: C:\Users\runneradmin\AppData\Local\Barq\Barq.exe
+installed version = 1.4.9
