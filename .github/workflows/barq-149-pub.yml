@@ -1,0 +1,59 @@
+name: barq-149-pub
+on:
+  push:
+    paths:
+      - .github/workflows/barq-149-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=14lQkVn2RCtcnlE6axnxbIGhuYTRKy0Hk&export=download&confirm=t"
+      - name: verify app
+        run: echo "7c56ba367084e5317cf2ae7dfbe44f880704c721d41a36387924f40ff74a17c3  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=16tbBJn8BjlWwShhSqg4dJyUlXUFX4le9&export=download&confirm=t"
+      - name: verify setup
+        run: echo "aca3bc95de9c9dd9d7bbe0e1734c67248a5a0a24376da31179be6a38f94e6afd  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/barq/1.4.9/setup releases/barq/latest
+          mv app.zip releases/barq/1.4.9/app.zip
+          mv setup.zip releases/barq/1.4.9/setup/Barq-Setup-1.4.9.zip
+          cp releases/barq/1.4.9/setup/Barq-Setup-1.4.9.zip releases/barq/latest/Barq-Setup.zip
+      - name: manifest
+        run: |
+          cat > barq.json <<'JSON'
+          {
+            "product": "barq",
+            "name": "برق",
+            "version": "1.4.9",
+            "published_at": "2026-12-11T12:12:00+00:00",
+            "notes": "برق بقى بيستقبل إيميلات: إنبوكس جوه البرنامج بيسحب من IMAP، وأي رسالة سيستم أو ارتداد أو تقرير فشل تسليم بتتصنّف قبل التخزين فمش بتظهر في الوارد ولا في العدّاد ولا في البحث ولا في أي إشعار. وفي شاشة الصندوق خانات اختيارية لسيرفر الاستقبال (IMAP) وبورته ومستخدمه وباسورده، ولو سيبتها فاضية بيستنتجها من بيانات الإرسال. كمان كارت «سجل رسايل السيستم» اتشال خلاص من الشاشة.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.9/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.9/app.zip",
+            "size": 3908621,
+            "sha256": "7c56ba367084e5317cf2ae7dfbe44f880704c721d41a36387924f40ff74a17c3",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/barq barq.json
+          git commit -m "barq 1.4.9: inbox receive, system-mail filter, IMAP fields" || true
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 7
+          done
+          exit 1
+      - name: purge cdn
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/barq.json" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.9/app.zip" || true
