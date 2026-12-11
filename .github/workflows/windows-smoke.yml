@@ -319,6 +319,7 @@ jobs:
         env:
           JS_STEPS: ${{ inputs.js_steps }}
           NET_BLOCK: ${{ inputs.net_block }}
+          RASL_KEY: ${{ secrets.RASL_TEST_KEY }}
         run: |
           $ErrorActionPreference='Continue'
           $shots="$env:GITHUB_WORKSPACE\repo\ci-shots"
@@ -499,6 +500,7 @@ jobs:
               }
             }
             if (jsSteps) {
+              if (process.env.RASL_KEY) { await evalJs('window.__raslKey = ' + JSON.stringify(String(process.env.RASL_KEY))); console.log('licence key handed to the page: yes'); }
               const rj = await evalJs(jsSteps);
               console.log('js_steps -> ' + JSON.stringify(rj).slice(0, 800));
               await sleep(1500);
