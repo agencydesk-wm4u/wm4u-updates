@@ -1,0 +1,38 @@
+name: ci-barq-149
+on:
+  push:
+    paths:
+      - .github/workflows/ci-barq-149.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1SgbSiUMBktjx6QN9MXZf2Pt47i17ToWX&export=download&confirm=t"
+      - name: verify app
+        run: echo "7c56ba367084e5317cf2ae7dfbe44f880704c721d41a36387924f40ff74a17c3  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1Nk3Fg2OF6Ku4Dgb7GxzrLrnf4Guv8tbl&export=download&confirm=t"
+      - name: verify setup
+        run: echo "aca3bc95de9c9dd9d7bbe0e1734c67248a5a0a24376da31179be6a38f94e6afd  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p ci-test
+          mv app.zip ci-test/barq-app-1.4.9.zip
+          mv setup.zip ci-test/Barq-Setup-1.4.9.zip
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A ci-test
+          git commit -m "ci-test: barq 1.4.9 with the IMAP fields" || true
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 7
+          done
+          exit 1
