@@ -1,0 +1,65 @@
+name: sada-081-pub
+on:
+  push:
+    paths:
+      - .github/workflows/*sada-081*
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=152w3ev6a9MgmlpIN05to4SL-faQk8d_U&export=download&confirm=t"
+      - name: verify app
+        run: echo "dbe001639086b8bda40fb87a26dc2af7d9b50f6747b271d21a3abebff7aeb793  app.zip" | sha256sum -c -
+      - name: assert the payload is 0.8.1 and can update itself
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "package.json inside app.zip says: $inner"
+          if [ "$inner" != "0.8.1" ]; then echo "::error::inner version $inner does not match 0.8.1"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing from payload"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update is still disabled in this payload"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1AGOQYPHWHmlrYGJkSExOdnnpX7WBCoz7&export=download&confirm=t"
+      - name: verify setup
+        run: echo "9dc27420ab5e9c6c0efebf6da28543a1c8d4b94f0acaf8ad53edacfc86d6adb7  setup.zip" | sha256sum -c -
+      - name: assert setup artifact carries the same version
+        run: |
+          set -e
+          unzip -p setup.zip app.zip > /tmp/inner.zip
+          inner=$(unzip -p /tmp/inner.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "package.json inside the setup artifact says: $inner"
+          if [ "$inner" != "0.8.1" ]; then echo "::error::setup artifact inner version $inner does not match 0.8.1"; exit 1; fi
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.1 releases/sada/latest
+          mv app.zip releases/sada/0.8.1/app.zip
+          mv setup.zip releases/sada/0.8.1/Sada-Setup-0.8.1.zip
+          cp releases/sada/0.8.1/Sada-Setup-0.8.1.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.1",
+            "published_at": "2026-12-15T08:25:00+00:00",
+            "notes": "زر التحديث بقى شغال من النسخة دي وطالع: البرنامج بيقرا المانيفست، ينزّل النسخة، يتأكد من البصمة والحجم ورقم النسخة اللي جوه الملف، وبعدها «ثبّت النسخة» بينزّل ويثبّت ويفتح البرنامج تاني لوحده — ولو النسخة الجديدة مافتحتش بيرجّع القديمة مكانها لوحده. وكمان بصمة كل بوست بقت مميزة على مدى ٢٠٠ بوست بدل ٥٠، فمفيش بوستين ياخدوا نفس البصمة حتى لو نزلوا في نفس الدقيقة. الباقي زي 0.8.0: مفيش لمس للكيبورد ولا الكليبورد، تقويم نشر، تبديل سريع أكونت ← صفحة، وفحص عضوية كل جروب.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.1/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.1/app.zip",
+            "size": 431516,
+            "sha256": "dbe001639086b8bda40fb87a26dc2af7d9b50f6747b271d21a3abebff7aeb793",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.1: in-app update enabled and published (stamp window 200)"
+          git push
