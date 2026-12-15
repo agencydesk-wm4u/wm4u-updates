@@ -1,0 +1,58 @@
+name: sada-087-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-087-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=15SoB1zxEUpPiYLnJqPxmfund_Yz66vVy&export=download&confirm=t"
+      - name: verify app
+        run: echo "c884d1e7bcd4a83c36c2976c3ff3e36e1043dd36efe6ac165a52c23ee92ac9cd  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.7" ]; then echo "::error::inner version $inner does not match 0.8.7"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1thE_Z9Rk-J7WRJQFLLiZDqGM09P5P5OB&export=download&confirm=t"
+      - name: verify setup
+        run: echo "cca2cbbc1575042b0ab770ebc32f7880bf826b3ac7f2cb8525bf3d71d9b73e89  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.7 releases/sada/latest
+          mv app.zip releases/sada/0.8.7/app.zip
+          mv setup.zip releases/sada/0.8.7/Sada-Setup-0.8.7.zip
+          cp releases/sada/0.8.7/Sada-Setup-0.8.7.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.7",
+            "published_at": "2026-12-15T10:18:48Z",
+            "notes": "0.8.7: تشغيل بيبدأ النشر على طول (مراجعة المحاولات القديمة بقت زر لوحدها)، والجروب المتخطى مابقاش يستهلك الفاصل بين البوستات",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.7/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.7/app.zip",
+            "size": 450000,
+            "sha256": "c884d1e7bcd4a83c36c2976c3ff3e36e1043dd36efe6ac165a52c23ee92ac9cd",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.7"
+          git push
