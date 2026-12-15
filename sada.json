@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.1",
-  "published_at": "2026-12-15T08:25:00+00:00",
-  "notes": "زر التحديث بقى شغال من النسخة دي وطالع: البرنامج بيقرا المانيفست، ينزّل النسخة، يتأكد من البصمة والحجم ورقم النسخة اللي جوه الملف، وبعدها «ثبّت النسخة» بينزّل ويثبّت ويفتح البرنامج تاني لوحده — ولو النسخة الجديدة مافتحتش بيرجّع القديمة مكانها لوحده. وكمان بصمة كل بوست بقت مميزة على مدى ٢٠٠ بوست بدل ٥٠، فمفيش بوستين ياخدوا نفس البصمة حتى لو نزلوا في نفس الدقيقة. الباقي زي 0.8.0: مفيش لمس للكيبورد ولا الكليبورد، تقويم نشر، تبديل سريع أكونت ← صفحة، وفحص عضوية كل جروب.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.1/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.1/app.zip",
-  "size": 431516,
-  "sha256": "dbe001639086b8bda40fb87a26dc2af7d9b50f6747b271d21a3abebff7aeb793",
+  "version": "0.8.2",
+  "published_at": "2026-12-15T09:00:24Z",
+  "notes": "زر التحديث بقى شغال من 0.8.1. الجديد في 0.8.2: الرابط الدائم للبوست بقى بيتبني في مكان واحد (new URL + تحقق من النطاق والمسار ومعرف الجروب) فمابقاش يطلع https://www.facebook.comhttps://www.facebook.com، ومعرف البوست بيتخزن رقم لوحده. والمراجعة قبل النشر بقت على محاولات الخطة بس وبتسجل آخر فحص وسببه وموعد إعادة المحاولة وبعد ٣ فحوص بتحول لمراجعة يدوية. و«تشغيل» بقى بيجمّد الخطة (حساب/صفحة/جروب/محتوى/وضع تجريبي) وبيوقف لو أي حاجة اتغيرت، والإيقاف بيلغي أي إرسال جديد. والدورة بتخلص فورًا بعد آخر جروب بدل ما تستنى الفاصل. والرفض بعد الإرسال بقى حالة REJECTED مستقلة، والوضع التجريبي مابيلمسش ترتيب البوستات الحقيقي.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.2/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.2/app.zip",
+  "size": 437746,
+  "sha256": "3d52f3f5bb6038b5c4e340973f525b82295add6d5cb48c0a6ef152ca604c9bf8",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
