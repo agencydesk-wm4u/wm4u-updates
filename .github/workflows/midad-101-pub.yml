@@ -1,0 +1,67 @@
+name: midad-101-pub
+on:
+  push:
+    paths:
+      - .github/workflows/*midad-101*
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1F6G_kSkvQwD7u71ArxEWqDPhGh8mFjB9&export=download&confirm=t"
+      - name: verify app
+        run: echo "570f67e5cbbd8d45820ddb71e875fd832109d60c49d19a69300f9e86134183a3  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1uo3RpimLZzHyVmrC6Idg6IBt7d83uh7O&export=download&confirm=t"
+      - name: verify setup
+        run: echo "b1e0e188d052c02197838014fe0b52b6f79354c56963ecfbb6de5ed7d6012868  setup.zip" | sha256sum -c -
+      - name: check the payload before it is published
+        run: |
+          python3 - <<'PY'
+          import zipfile, json
+          z = zipfile.ZipFile('app.zip')
+          names = set(z.namelist())
+          pkg = json.loads(z.read('package.json').decode('utf-8'))
+          assert pkg['version'] == '1.0.1', pkg['version']
+          assert pkg['name'] == 'midad', pkg['name']
+          for need in ('main.js', 'ui/index.html', 'updater/apply.ps1', 'core/updater.js'):
+              assert need in names, need
+          upd = z.read('core/updater.js').decode('utf-8')
+          assert "const PRODUCT = 'midad'" in upd
+          assert 'wm4u-updates/main/midad.json' in upd
+          print('payload ok:', pkg['name'], pkg['version'], len(names), 'files')
+          PY
+      - name: place
+        run: |
+          mkdir -p releases/midad/1.0.1 releases/midad/latest
+          mv app.zip releases/midad/1.0.1/app.zip
+          mv setup.zip releases/midad/1.0.1/Midad-Setup-1.0.1.zip
+          cp releases/midad/1.0.1/Midad-Setup-1.0.1.zip releases/midad/latest/Midad-Setup.zip
+      - name: manifest
+        run: |
+          cat > midad.json <<'JSON'
+          {
+            "product": "midad",
+            "name": "مداد",
+            "version": "1.0.1",
+            "published_at": "2026-12-15T09:20:00Z",
+            "notes": "١.٠.١: الاختصار على الديسكتوب بقى بيتعمل في كل تسطيب وتحديث — قبل كده كان بيتعمل مرة واحدة بس، فلو اتشال أو التسطيب اتعاد ما كانش بيرجع. ومن النسخة دي قناة التحديث مفتوحة: زرار «تحقق من التحديث» جوه البرنامج بيقرأ المانيفست، وبيتحقق من حجم النسخة الجديدة وبصمتها ورقم الإصدار اللي جواها قبل ما يثبتها.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/midad/1.0.1/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/midad/1.0.1/app.zip",
+            "size": 262698,
+            "sha256": "570f67e5cbbd8d45820ddb71e875fd832109d60c49d19a69300f9e86134183a3",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/midad/latest/Midad-Setup.zip"
+          }
+          JSON
+          python3 -c "import json;m=json.load(open('midad.json'));print('manifest ok',m['product'],m['version'],m['size'],m['sha256'][:12])"
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/midad midad.json
+          git commit -m "midad 1.0.1: update channel for Midad (Gmail web sender)"
+          git push
