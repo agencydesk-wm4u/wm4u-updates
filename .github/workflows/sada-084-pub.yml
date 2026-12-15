@@ -1,0 +1,58 @@
+name: sada-084-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-084-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1juDiN_vth5k40hQVfdSGAwg3IYEtsx8X&export=download&confirm=t"
+      - name: verify app
+        run: echo "1b28414d792cd290dd075adb833e4e4d6f05f2cf91c6e874974a930e45b36b91  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.4" ]; then echo "::error::inner version $inner does not match 0.8.4"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1dtB26-LaOMMKM7xP7jS0VRlA7cUcmF73&export=download&confirm=t"
+      - name: verify setup
+        run: echo "bf76cf066b44f2feb614ce93f05f8b5eae36fc2da52bfcd25683f7a58c2c00d1  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.4 releases/sada/latest
+          mv app.zip releases/sada/0.8.4/app.zip
+          mv setup.zip releases/sada/0.8.4/Sada-Setup-0.8.4.zip
+          cp releases/sada/0.8.4/Sada-Setup-0.8.4.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.4",
+            "published_at": "2026-12-15T09:32:27Z",
+            "notes": "إصلاح مهم من تشغيل حقيقي: بعد «نشر» فيسبوك أحيانًا بيعرض دايلوج «هل تستضيف حدثًا؟» فيه Continue و«نشر البوست الأصلي». صدى بقى يدوس «نشر البوست الأصلي» (ومش بيدوس Continue أبدًا) ولو الدايلوج ظهر متأخر بيرجع يبص تاني بدل ما يفتكر إن البوست ما اتنشرش. وكمان التحقق مابقاش يعتبر الرجوع للهوم دليل فشل: لو الصفحة خرجت من الجروب بيرجّعها ويقرا البوست نفسه. الباقي زي 0.8.3: الرابط الدائم في مكان واحد، المراجعة على محاولات الخطة، تثبيت الخطة والإلغاء، شاشة مراجعة المحاولات، ومؤشر المتصفح.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.4/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.4/app.zip",
+            "size": 442068,
+            "sha256": "1b28414d792cd290dd075adb833e4e4d6f05f2cf91c6e874974a930e45b36b91",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.4"
+          git push
