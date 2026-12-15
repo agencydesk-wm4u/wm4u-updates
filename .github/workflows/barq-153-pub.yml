@@ -1,0 +1,67 @@
+name: barq-153-pub
+on:
+  push:
+    paths:
+      - .github/workflows/barq-153-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1ASJcFuqfd7IFzSwBeRKw1YGjuzLksBk9&export=download&confirm=t"
+      - name: verify app
+        run: echo "a3fbb928263798d1f1a42bff89fcfdfda0782bbe8529b85ba1e7ab5a30eff061  app.zip" | sha256sum -c -
+      - name: assert the payload version and the updater
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "1.5.3" ]; then echo "::error::inner version $inner does not match 1.5.3"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "cdn.jsdelivr.net" || { echo "::error::updater manifest source missing"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1Ta6wCiUHANM0GsRu3qT0zGRnroJfeZcc&export=download&confirm=t"
+      - name: verify setup
+        run: echo "8b7c04c26628e5ee32f2c7a72b022e4c6364e6c3446e7c54b3a42ff92f53076c  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/barq/1.5.3/setup releases/barq/latest
+          mv app.zip releases/barq/1.5.3/app.zip
+          mv setup.zip releases/barq/1.5.3/setup/Barq-Setup-1.5.3.zip
+          cp releases/barq/1.5.3/setup/Barq-Setup-1.5.3.zip releases/barq/latest/Barq-Setup.zip
+      - name: manifest
+        run: |
+          cat > barq.json <<'JSON'
+          {
+            "product": "barq",
+            "name": "برق",
+            "version": "1.5.3",
+            "published_at": "2026-12-15T09:20:00Z",
+            "notes": "الجديد في برق 1.5.3: زرار التحديث جوه البرنامج بقى شغال فعلاً وبيوصلك أي نسخة جديدة لوحدها. وحد يومي لكل صندوق (افتراضي ٥٠) مع عدّاد «النهاردة ١٢ من ٥٠ — فاضل ٣٨» بيتصفّر لوحده كل يوم، والحملة بتلف على الصناديق بالتناوب وأول ما صندوق يوصل حده بيتشال والباقي بيكمّل، وتقرير الحملة بقى فيه سطر لكل صندوق. والوارد بقى اختياري ومنفصل تمامًا عن الإرسال: مفيش انتظار لسيرفر استقبال ولا تحذير «السيرفر لم يرد»، ولو الاستقبال مش متظبط التقرير بيقول «نسخة المُرسَل متقفل لصندوق ... — املا بيانات الاستقبال». وفيه سويتش «احفظ نسخة في المُرسَل» لكل صندوق.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.5.3/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.5.3/app.zip",
+            "size": 3893283,
+            "sha256": "a3fbb928263798d1f1a42bff89fcfdfda0782bbe8529b85ba1e7ab5a30eff061",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/barq barq.json
+          git commit -m "barq 1.5.3: update button, per-mailbox daily limits, inbox separate" || true
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase --autostash origin main || true
+            if git push; then echo "pushed on attempt $i"; exit 0; fi
+            sleep 7
+          done
+          exit 1
+      - name: purge cdn
+        run: |
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/barq.json" || true
+          curl -fsS "https://purge.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.5.3/app.zip" || true
