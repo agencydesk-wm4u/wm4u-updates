@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.6.13",
-  "published_at": "2026-12-10T16:05:00+00:00",
-  "notes": "إصلاح «اجلب الصفحات»: الكراش اللي كان بيطلع بنص إنجليزي جاي من إدخال سكربت القراءة في الصفحة وهي لسه بتتنقل — دلوقتي القراءة بتستنى الصفحة تستقر، ولو فيسبوك حوّل لصفحة دخول أو تأكيد البرنامج يقول كده بالعربي، ولو الإدخال اتقطع بيجرب مرة تانية وبيقول آخر عنوان. كل فشل بقى برسالة عربية + مسار السجل، ومفيش أي نص إنجليزي خام بيوصل للشاشة. وفيه كمان: التحديث الذاتي (ثبّت النسخة) مع تحقق بعد التبديل ورجوع تلقائي، و«جرّب مسار التحديث»، ومنع التحديث والبرنامج بينشر، وإصلاح ثغرة نشر البوست مرتين بعد مهلة.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.6.13/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.6.13/app.zip",
-  "size": 386756,
-  "sha256": "b4b0bdb9be1e87ff78d50cee8663abfb1e541796ab7c7467966b5f6e61efe4ab",
+  "version": "0.8.1",
+  "published_at": "2026-12-15T08:25:00+00:00",
+  "notes": "زر التحديث بقى شغال من النسخة دي وطالع: البرنامج بيقرا المانيفست، ينزّل النسخة، يتأكد من البصمة والحجم ورقم النسخة اللي جوه الملف، وبعدها «ثبّت النسخة» بينزّل ويثبّت ويفتح البرنامج تاني لوحده — ولو النسخة الجديدة مافتحتش بيرجّع القديمة مكانها لوحده. وكمان بصمة كل بوست بقت مميزة على مدى ٢٠٠ بوست بدل ٥٠، فمفيش بوستين ياخدوا نفس البصمة حتى لو نزلوا في نفس الدقيقة. الباقي زي 0.8.0: مفيش لمس للكيبورد ولا الكليبورد، تقويم نشر، تبديل سريع أكونت ← صفحة، وفحص عضوية كل جروب.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.1/app.zip",
+  "size": 431516,
+  "sha256": "dbe001639086b8bda40fb87a26dc2af7d9b50f6747b271d21a3abebff7aeb793",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
