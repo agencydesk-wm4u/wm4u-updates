@@ -1,0 +1,58 @@
+name: sada-085-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-085-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1kNMp2xqNBCuXGNHw7_Uq_A4tCATnjqh7&export=download&confirm=t"
+      - name: verify app
+        run: echo "88bd91cfa01359c5497eb9e6bc844224bde956b6d97f01e280b9a51a642019bc  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.5" ]; then echo "::error::inner version $inner does not match 0.8.5"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1E3AhElVlVv_-HD_Jbf-dRsBoAnqOlz3c&export=download&confirm=t"
+      - name: verify setup
+        run: echo "a6fc641f3b5f7456a1b1418c33ddb1e597d210aeb542024343b6bbb801fcb5cd  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.5 releases/sada/latest
+          mv app.zip releases/sada/0.8.5/app.zip
+          mv setup.zip releases/sada/0.8.5/Sada-Setup-0.8.5.zip
+          cp releases/sada/0.8.5/Sada-Setup-0.8.5.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.5",
+            "published_at": "2026-12-15T09:43:02Z",
+            "notes": "إصلاح جذري لمحرك النشر: مفيش مراجعة داخل دورة النشر خالص (كانت بتفتح الجروب وتعمل Scroll مرتين وتقفل من غير كومبوزر، فالجروبات الجديدة تستنى نص ساعة) — المراجعة بقت في طابور الإثبات وشاشة «مراجعة المحاولات» بس، ومنع التكرار زي ما هو. ومراحل النشر بقت State Machine بأسماء (فتح الجروب، انتظار التحميل، صلاحية النشر، دوّر على خانة النشر، افتح المحرر، تحقق من المحرر، اكتب، تحقق من النص، ارسل، تحقق من النتيجة، خلص) وبتظهر لحظة بلحظة على الشاشة وفي التقرير. «مالقيتش خانة النشر» بقت حالة مستقلة (NO_COMPOSER) مش فشل تقني ومش ممنوع أنشر. حماية من Object has been destroyed: أي نافذة اتقفلت في النص بتوقف العملية وتتحفظ للمراجعة بدل ما تكسر الدورة. وتشخيص حقيقي: كل فشل بيتحفظ في ملف فيه المرحلة والجروب والسبب والمدة وصورة الشاشة، مع زر «تصدير تقرير الأعطال». والدايلوج «هل تستضيف حدثًا؟» بيتعامل معاه من 0.8.4.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.5/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.5/app.zip",
+            "size": 445474,
+            "sha256": "88bd91cfa01359c5497eb9e6bc844224bde956b6d97f01e280b9a51a642019bc",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.5"
+          git push
