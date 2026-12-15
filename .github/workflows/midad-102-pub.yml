@@ -1,0 +1,70 @@
+name: midad-102-pub
+on:
+  push:
+    paths:
+      - .github/workflows/*midad-102*
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1BRL7kfv1WT2KOtPm9Xo4IczoW1KMHgsl&export=download&confirm=t"
+      - name: verify app
+        run: echo "3c3057603af72b71b080ab8adadf91f0324b8a824531ac4043b0c0f7c7b2f1fd  app.zip" | sha256sum -c -
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1ZEgH6okheekxpB0uthhyN9HrgisMi8Yw&export=download&confirm=t"
+      - name: verify setup
+        run: echo "69ae808b86930c4fc24477339d99e05f55f2e482090e894a7d05702b163a4a45  setup.zip" | sha256sum -c -
+      - name: check the payload before it is published
+        run: |
+          python3 - <<'PY'
+          import zipfile, json
+          z = zipfile.ZipFile('app.zip')
+          names = set(z.namelist())
+          pkg = json.loads(z.read('package.json').decode('utf-8'))
+          assert pkg['version'] == '1.0.2', pkg['version']
+          assert pkg['name'] == 'midad', pkg['name']
+          for need in ('main.js', 'ui/index.html', 'updater/apply.ps1', 'core/updater.js', 'licence.js'):
+              assert need in names, need
+          lic = z.read('licence.js').decode('utf-8')
+          assert 'const TRIAL_DAYS = 0;' in lic
+          assert 'const LOCK_WITHOUT_KEY = false;' in lic
+          assert "const PRODUCT = 'midad'" in lic
+          upd = z.read('core/updater.js').decode('utf-8')
+          assert 'wm4u-updates/main/midad.json' in upd
+          print('payload ok:', pkg['name'], pkg['version'], len(names), 'files')
+          PY
+      - name: place
+        run: |
+          mkdir -p releases/midad/1.0.2 releases/midad/latest
+          mv app.zip releases/midad/1.0.2/app.zip
+          mv setup.zip releases/midad/1.0.2/Midad-Setup-1.0.2.zip
+          cp releases/midad/1.0.2/Midad-Setup-1.0.2.zip releases/midad/latest/Midad-Setup.zip
+      - name: manifest
+        run: |
+          cat > midad.json <<'JSON'
+          {
+            "product": "midad",
+            "name": "مداد",
+            "version": "1.0.2",
+            "published_at": "2026-12-15T09:26:00Z",
+            "notes": "١.٠.٢: قفل التجربة (٧ أيام) اتشال خلاص. البرنامج بيعرض حالة الترخيص بس (مفعّل / بدون مفتاح) ومابيقفلش ومابيمنعش الشغل لو مفيش مفتاح. ومعاها إصلاح ١.٠.١: الاختصار على الديسكتوب بيتعمل في كل تسطيب وتحديث.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/midad/1.0.2/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/midad/1.0.2/app.zip",
+            "size": 261446,
+            "sha256": "3c3057603af72b71b080ab8adadf91f0324b8a824531ac4043b0c0f7c7b2f1fd",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/midad/latest/Midad-Setup.zip"
+          }
+          JSON
+          python3 -c "import json;m=json.load(open('midad.json'));print('manifest ok',m['product'],m['version'],m['size'],m['sha256'][:12])"
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/midad midad.json
+          git commit -m "midad 1.0.2: licence never locks the app (trial removed)"
+          git push
