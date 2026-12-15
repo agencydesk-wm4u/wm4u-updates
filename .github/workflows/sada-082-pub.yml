@@ -1,0 +1,58 @@
+name: sada-082-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-082-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1cHuNlk--lGYwLQJ_WtsjUoQMa5JMj1Z6&export=download&confirm=t"
+      - name: verify app
+        run: echo "3d52f3f5bb6038b5c4e340973f525b82295add6d5cb48c0a6ef152ca604c9bf8  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.2" ]; then echo "::error::inner version $inner does not match 0.8.2"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1sqyksFnJ7JP40LZlzrw3aFWh8Fr6wF5u&export=download&confirm=t"
+      - name: verify setup
+        run: echo "c0e2bbee5fc0660b3353b6d52a8278113372800a39da930d73d385e31b558d77  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.2 releases/sada/latest
+          mv app.zip releases/sada/0.8.2/app.zip
+          mv setup.zip releases/sada/0.8.2/Sada-Setup-0.8.2.zip
+          cp releases/sada/0.8.2/Sada-Setup-0.8.2.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.2",
+            "published_at": "2026-12-15T09:00:24Z",
+            "notes": "زر التحديث بقى شغال من 0.8.1. الجديد في 0.8.2: الرابط الدائم للبوست بقى بيتبني في مكان واحد (new URL + تحقق من النطاق والمسار ومعرف الجروب) فمابقاش يطلع https://www.facebook.comhttps://www.facebook.com، ومعرف البوست بيتخزن رقم لوحده. والمراجعة قبل النشر بقت على محاولات الخطة بس وبتسجل آخر فحص وسببه وموعد إعادة المحاولة وبعد ٣ فحوص بتحول لمراجعة يدوية. و«تشغيل» بقى بيجمّد الخطة (حساب/صفحة/جروب/محتوى/وضع تجريبي) وبيوقف لو أي حاجة اتغيرت، والإيقاف بيلغي أي إرسال جديد. والدورة بتخلص فورًا بعد آخر جروب بدل ما تستنى الفاصل. والرفض بعد الإرسال بقى حالة REJECTED مستقلة، والوضع التجريبي مابيلمسش ترتيب البوستات الحقيقي.",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.2/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.2/app.zip",
+            "size": 437746,
+            "sha256": "3d52f3f5bb6038b5c4e340973f525b82295add6d5cb48c0a6ef152ca604c9bf8",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.2"
+          git push
