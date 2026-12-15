@@ -1,12 +1,12 @@
 {
   "product": "barq",
   "name": "برق",
-  "version": "1.4.9",
-  "published_at": "2026-12-11T12:12:00+00:00",
-  "notes": "برق بقى بيستقبل إيميلات: إنبوكس جوه البرنامج بيسحب من IMAP، وأي رسالة سيستم أو ارتداد أو تقرير فشل تسليم بتتصنّف قبل التخزين فمش بتظهر في الوارد ولا في العدّاد ولا في البحث ولا في أي إشعار. وفي شاشة الصندوق خانات اختيارية لسيرفر الاستقبال (IMAP) وبورته ومستخدمه وباسورده، ولو سيبتها فاضية بيستنتجها من بيانات الإرسال. كمان كارت «سجل رسايل السيستم» اتشال خلاص من الشاشة.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.4.9/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.4.9/app.zip",
-  "size": 3908621,
-  "sha256": "7c56ba367084e5317cf2ae7dfbe44f880704c721d41a36387924f40ff74a17c3",
+  "version": "1.5.3",
+  "published_at": "2026-12-15T09:20:00Z",
+  "notes": "الجديد في برق 1.5.3: زرار التحديث جوه البرنامج بقى شغال فعلاً وبيوصلك أي نسخة جديدة لوحدها. وحد يومي لكل صندوق (افتراضي ٥٠) مع عدّاد «النهاردة ١٢ من ٥٠ — فاضل ٣٨» بيتصفّر لوحده كل يوم، والحملة بتلف على الصناديق بالتناوب وأول ما صندوق يوصل حده بيتشال والباقي بيكمّل، وتقرير الحملة بقى فيه سطر لكل صندوق. والوارد بقى اختياري ومنفصل تمامًا عن الإرسال: مفيش انتظار لسيرفر استقبال ولا تحذير «السيرفر لم يرد»، ولو الاستقبال مش متظبط التقرير بيقول «نسخة المُرسَل متقفل لصندوق ... — املا بيانات الاستقبال». وفيه سويتش «احفظ نسخة في المُرسَل» لكل صندوق.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/1.5.3/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/barq/1.5.3/app.zip",
+  "size": 3893283,
+  "sha256": "a3fbb928263798d1f1a42bff89fcfdfda0782bbe8529b85ba1e7ab5a30eff061",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/barq/latest/Barq-Setup.zip"
 }
