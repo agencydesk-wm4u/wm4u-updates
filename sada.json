@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.7",
-  "published_at": "2026-12-15T10:18:48Z",
-  "notes": "0.8.7: تشغيل بيبدأ النشر على طول (مراجعة المحاولات القديمة بقت زر لوحدها)، والجروب المتخطى مابقاش يستهلك الفاصل بين البوستات",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.7/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.7/app.zip",
-  "size": 450000,
-  "sha256": "c884d1e7bcd4a83c36c2976c3ff3e36e1043dd36efe6ac165a52c23ee92ac9cd",
+  "version": "0.8.8",
+  "published_at": "2026-12-15T10:23:15Z",
+  "notes": "0.8.8: باتش رامي بالحرف (تشغيل بيبدأ النشر على طول، مراجعة المحاولات القديمة زر لوحدها)، ورسالة ما بعد التشغيل بقت تقول الحقيقة",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.8/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.8/app.zip",
+  "size": 450137,
+  "sha256": "2ff19b60c1a6128f2c5642bdc88456c63376fd753b5fc5245d04d235c1e07cfb",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
