@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.5",
-  "published_at": "2026-12-15T09:43:02Z",
-  "notes": "إصلاح جذري لمحرك النشر: مفيش مراجعة داخل دورة النشر خالص (كانت بتفتح الجروب وتعمل Scroll مرتين وتقفل من غير كومبوزر، فالجروبات الجديدة تستنى نص ساعة) — المراجعة بقت في طابور الإثبات وشاشة «مراجعة المحاولات» بس، ومنع التكرار زي ما هو. ومراحل النشر بقت State Machine بأسماء (فتح الجروب، انتظار التحميل، صلاحية النشر، دوّر على خانة النشر، افتح المحرر، تحقق من المحرر، اكتب، تحقق من النص، ارسل، تحقق من النتيجة، خلص) وبتظهر لحظة بلحظة على الشاشة وفي التقرير. «مالقيتش خانة النشر» بقت حالة مستقلة (NO_COMPOSER) مش فشل تقني ومش ممنوع أنشر. حماية من Object has been destroyed: أي نافذة اتقفلت في النص بتوقف العملية وتتحفظ للمراجعة بدل ما تكسر الدورة. وتشخيص حقيقي: كل فشل بيتحفظ في ملف فيه المرحلة والجروب والسبب والمدة وصورة الشاشة، مع زر «تصدير تقرير الأعطال». والدايلوج «هل تستضيف حدثًا؟» بيتعامل معاه من 0.8.4.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.5/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.5/app.zip",
-  "size": 445474,
-  "sha256": "88bd91cfa01359c5497eb9e6bc844224bde956b6d97f01e280b9a51a642019bc",
+  "version": "0.8.6",
+  "published_at": "2026-12-15T09:45:52Z",
+  "notes": "الجديد في 0.8.6: صدى بقى يقرا «المنشورات المعلقة» على صفحة الصفحة نفسها قبل ما يحكم إن البوست مش نازل — البوست اللي مستني موافقة أدمن الجروب بيتسجل PENDING_APPROVAL بدليل من القايمة دي، مش UNKNOWN. ولو القايمة اتفتحت واتقرأت ومفيش نصنا فيها، ده بيتكتب في السبب (دليل أقوى على الغياب)، ولو مفتحتش بيفضل «مش عارف» من غير حكم. وكمان: نافذة عليها عملية شغالة مابتتهدش أبدًا — الطلب بيتسجل وبتتقفل أول ما تفضى، وده كان مصدر Object has been destroyed. وعداد «الحسابات في الدورة» بقى يعد اللي ليها مهام فعلية بس.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.6/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.6/app.zip",
+  "size": 449259,
+  "sha256": "51c7ebbbc67b886804c8c267d64a90ff1c15fa694fedddcc6e5bbeb0b7e6d860",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
