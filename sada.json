@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.6",
-  "published_at": "2026-12-15T09:45:52Z",
-  "notes": "الجديد في 0.8.6: صدى بقى يقرا «المنشورات المعلقة» على صفحة الصفحة نفسها قبل ما يحكم إن البوست مش نازل — البوست اللي مستني موافقة أدمن الجروب بيتسجل PENDING_APPROVAL بدليل من القايمة دي، مش UNKNOWN. ولو القايمة اتفتحت واتقرأت ومفيش نصنا فيها، ده بيتكتب في السبب (دليل أقوى على الغياب)، ولو مفتحتش بيفضل «مش عارف» من غير حكم. وكمان: نافذة عليها عملية شغالة مابتتهدش أبدًا — الطلب بيتسجل وبتتقفل أول ما تفضى، وده كان مصدر Object has been destroyed. وعداد «الحسابات في الدورة» بقى يعد اللي ليها مهام فعلية بس.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.6/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.6/app.zip",
-  "size": 449259,
-  "sha256": "51c7ebbbc67b886804c8c267d64a90ff1c15fa694fedddcc6e5bbeb0b7e6d860",
+  "version": "0.8.7",
+  "published_at": "2026-12-15T10:18:48Z",
+  "notes": "0.8.7: تشغيل بيبدأ النشر على طول (مراجعة المحاولات القديمة بقت زر لوحدها)، والجروب المتخطى مابقاش يستهلك الفاصل بين البوستات",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.7/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.7/app.zip",
+  "size": 450000,
+  "sha256": "c884d1e7bcd4a83c36c2976c3ff3e36e1043dd36efe6ac165a52c23ee92ac9cd",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
