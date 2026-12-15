@@ -1,12 +1,12 @@
 {
   "product": "midad",
   "name": "مداد",
-  "version": "1.0.1",
-  "published_at": "2026-12-15T09:20:00Z",
-  "notes": "١.٠.١: الاختصار على الديسكتوب بقى بيتعمل في كل تسطيب وتحديث — قبل كده كان بيتعمل مرة واحدة بس، فلو اتشال أو التسطيب اتعاد ما كانش بيرجع. ومن النسخة دي قناة التحديث مفتوحة: زرار «تحقق من التحديث» جوه البرنامج بيقرأ المانيفست، وبيتحقق من حجم النسخة الجديدة وبصمتها ورقم الإصدار اللي جواها قبل ما يثبتها.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/midad/1.0.1/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/midad/1.0.1/app.zip",
-  "size": 262698,
-  "sha256": "570f67e5cbbd8d45820ddb71e875fd832109d60c49d19a69300f9e86134183a3",
+  "version": "1.0.2",
+  "published_at": "2026-12-15T09:26:00Z",
+  "notes": "١.٠.٢: قفل التجربة (٧ أيام) اتشال خلاص. البرنامج بيعرض حالة الترخيص بس (مفعّل / بدون مفتاح) ومابيقفلش ومابيمنعش الشغل لو مفيش مفتاح. ومعاها إصلاح ١.٠.١: الاختصار على الديسكتوب بيتعمل في كل تسطيب وتحديث.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/midad/1.0.2/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/midad/1.0.2/app.zip",
+  "size": 261446,
+  "sha256": "3c3057603af72b71b080ab8adadf91f0324b8a824531ac4043b0c0f7c7b2f1fd",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/midad/latest/Midad-Setup.zip"
 }
