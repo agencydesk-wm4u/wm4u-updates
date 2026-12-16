@@ -56,3 +56,4 @@ jobs:
           git add -A releases/sada sada.json
           git commit -m "sada 0.8.10"
           git push
+# re-run: the stale 0.8.1 publisher is disabled now, so the push lands
