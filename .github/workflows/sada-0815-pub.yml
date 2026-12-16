@@ -1,0 +1,62 @@
+name: sada-0815-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0815-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1IBL8t9OQTMjpGutfCQ-nMTXJP7y1N64Y&export=download&confirm=t"
+      - name: verify app
+        run: echo "374e22811ab153c203922793805f6b9c929610d246bf9a047b3e2989ba2132d4  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.15" ]; then echo "::error::inner version $inner does not match 0.8.15"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=16ib6RAnEvN7x4ZWG9L8YZEUjJAZ3uuEs&export=download&confirm=t"
+      - name: verify setup
+        run: echo "40a9eb970d3380b738218e2200448b8de63b1135be6ddb87a24ce2fbd5a5c15c  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.15 releases/sada/latest
+          mv app.zip releases/sada/0.8.15/app.zip
+          mv setup.zip releases/sada/0.8.15/Sada-Setup-0.8.15.zip
+          cp releases/sada/0.8.15/Sada-Setup-0.8.15.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.15 — 2026-12-16T13:57:24Z" "" "0.8.15: المحاولة القديمة اللي جروبها اتقفل بقت تبان في شاشة المراجعة مربوطة بالحساب والصفحة والجروب ومعرّف المحاولة، والقرار الواحد بيتكتب في سجل المحاولات وذاكرة الجروب وصف التقرير، و«بعدين» مابيفكّش الحظر، وعدّاد الدورة والتقرير بقوا من حساب واحد" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.15",
+            "published_at": "2026-12-16T13:57:24Z",
+            "notes": "0.8.15: المحاولة القديمة اللي جروبها اتقفل بقت تبان في شاشة المراجعة مربوطة بالحساب والصفحة والجروب ومعرّف المحاولة، والقرار الواحد بيتكتب في سجل المحاولات وذاكرة الجروب وصف التقرير، و«بعدين» مابيفكّش الحظر، وعدّاد الدورة والتقرير بقوا من حساب واحد",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.15/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.15/app.zip",
+            "size": 471638,
+            "sha256": "374e22811ab153c203922793805f6b9c929610d246bf9a047b3e2989ba2132d4",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.15"
+          git push
