@@ -1,0 +1,58 @@
+name: sada-0813-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0813-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1vQRbMyq0YjzRHKqkZzVx4KtxVpJp2Fu3&export=download&confirm=t"
+      - name: verify app
+        run: echo "e7adad47dad03b09b0a6e4eefe2402b208e50f14bf59da940b649b352f318b75  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.13" ]; then echo "::error::inner version $inner does not match 0.8.13"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1xqszQCdXm2EkCvp3KvNShfYZVcCUP1WW&export=download&confirm=t"
+      - name: verify setup
+        run: echo "06e931e2d8a6ecc59eeac79cb9c026e6ffcdba08f9f69cef8c7cb7f57b6017f5  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.13 releases/sada/latest
+          mv app.zip releases/sada/0.8.13/app.zip
+          mv setup.zip releases/sada/0.8.13/Sada-Setup-0.8.13.zip
+          cp releases/sada/0.8.13/Sada-Setup-0.8.13.zip releases/sada/latest/Sada-Setup.zip
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.13",
+            "published_at": "2026-12-16T09:34:16Z",
+            "notes": "0.8.13: فحص رابط الإثبات (نطاق/مسار/جروب) وقرينة للبوست بلا رابط، تصنيف no-composer في كل المسارات، معاينة البوست اللي هيتنشر فعلًا، وقايمة مراجعة بتمرير داخلي",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.13/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.13/app.zip",
+            "size": 462217,
+            "sha256": "e7adad47dad03b09b0a6e4eefe2402b208e50f14bf59da940b649b352f318b75",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.13"
+          git push
