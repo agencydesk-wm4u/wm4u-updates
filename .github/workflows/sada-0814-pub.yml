@@ -1,0 +1,62 @@
+name: sada-0814-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0814-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=138ofTe64XuR1boGk7pveq7NArsPgbrJJ&export=download&confirm=t"
+      - name: verify app
+        run: echo "7f4f23f4f7ac79d9c055f87a2f717b2eaa74b57f6bd7dc3a7740d2b4beae4690  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.14" ]; then echo "::error::inner version $inner does not match 0.8.14"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1l65GU0dnMh5U_5mG-jDRYTHDbJhMWtca&export=download&confirm=t"
+      - name: verify setup
+        run: echo "2364e70ffd0da7ac915af716e2a1c0447ae8e7d75bb8123de174c2b3ea157d04  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.14 releases/sada/latest
+          mv app.zip releases/sada/0.8.14/app.zip
+          mv setup.zip releases/sada/0.8.14/Sada-Setup-0.8.14.zip
+          cp releases/sada/0.8.14/Sada-Setup-0.8.14.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.14 — 2026-12-16T12:57:43Z" "" "0.8.14: غياب الدليل مابقاش دليل غياب (UNKNOWN بدل مش نازل)، نتيجة كل مصدر لوحدها، ترحيل آمن لمحاولات verify-absent، الحسابات الفاضية مابتحسبش، الهوية ووقت آخر جلب في الواجهة" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.14",
+            "published_at": "2026-12-16T12:57:43Z",
+            "notes": "0.8.14: غياب الدليل مابقاش دليل غياب (UNKNOWN بدل مش نازل)، نتيجة كل مصدر لوحدها، ترحيل آمن لمحاولات verify-absent، الحسابات الفاضية مابتحسبش، الهوية ووقت آخر جلب في الواجهة",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.14/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.14/app.zip",
+            "size": 465074,
+            "sha256": "7f4f23f4f7ac79d9c055f87a2f717b2eaa74b57f6bd7dc3a7740d2b4beae4690",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.14"
+          git push
