@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.14",
-  "published_at": "2026-12-16T12:57:43Z",
-  "notes": "0.8.14: غياب الدليل مابقاش دليل غياب (UNKNOWN بدل مش نازل)، نتيجة كل مصدر لوحدها، ترحيل آمن لمحاولات verify-absent، الحسابات الفاضية مابتحسبش، الهوية ووقت آخر جلب في الواجهة",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.14/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.14/app.zip",
-  "size": 465074,
-  "sha256": "7f4f23f4f7ac79d9c055f87a2f717b2eaa74b57f6bd7dc3a7740d2b4beae4690",
+  "version": "0.8.15",
+  "published_at": "2026-12-16T13:57:24Z",
+  "notes": "0.8.15: المحاولة القديمة اللي جروبها اتقفل بقت تبان في شاشة المراجعة مربوطة بالحساب والصفحة والجروب ومعرّف المحاولة، والقرار الواحد بيتكتب في سجل المحاولات وذاكرة الجروب وصف التقرير، و«بعدين» مابيفكّش الحظر، وعدّاد الدورة والتقرير بقوا من حساب واحد",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.15/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.15/app.zip",
+  "size": 471638,
+  "sha256": "374e22811ab153c203922793805f6b9c929610d246bf9a047b3e2989ba2132d4",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
