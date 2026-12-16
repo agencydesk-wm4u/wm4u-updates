@@ -1,8 +1,7 @@
 name: sada-081-pub
 on:
-  push:
-    paths:
-      - .github/workflows/*sada-081*
+  # 0.8.10: كان فيه paths بـ wildcard (*sada-081*) فاتشغّل لوحده لما نزل sada-0810-pub.yml،
+  # وكتب sada.json بـ 0.8.1 فوق 0.8.10. بقى تشغيل يدوي بس — ممنوع يتشغّل على push تاني.
   workflow_dispatch:
 permissions:
   contents: write
