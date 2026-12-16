@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.10",
-  "published_at": "2026-12-16T08:01:28Z",
-  "notes": "0.8.10: التحقق بيقرا «محتواك» من الجروب نفسه (المنشورات/المعلقة)، بيرفض دليل جروب تاني، بيحفظ الرابط الدائم، وزرار تحقق لمحاولة واحدة",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.10/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.10/app.zip",
-  "size": 459211,
-  "sha256": "86608d018027c850191991c9a0338c8f27717c7ed555e76b04f00b15a92022f5",
+  "version": "0.8.11",
+  "published_at": "2026-12-16T09:24:34Z",
+  "notes": "0.8.11: إصلاح رامي — البوست اللي مستني موافقة أدمن بيتسجل approval بدل held، والعدّاد بيزيد في approval",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.11/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.11/app.zip",
+  "size": 459220,
+  "sha256": "a4348b55703c2332e590a56a26cd6cb3cb3987798683c42e4613a6b2adab02df",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
