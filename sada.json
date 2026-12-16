@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.9",
-  "published_at": "2026-12-16T06:58:05Z",
-  "notes": "0.8.9: إثبات النشر بقى من البصمة ومن «المنشورات» و«المعلقة» مع حفظ الرابط الدائم، فصل نتيجة آخر دورة عن الخطة الجاية، وتنظيف رسائل النوافذ المقفولة",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.9/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.9/app.zip",
-  "size": 456473,
-  "sha256": "36f08adea6fd50645645023dc0a59c1a74eb410b4ca7a6b90c72e4e5d207865b",
+  "version": "0.8.1",
+  "published_at": "2026-12-15T08:25:00+00:00",
+  "notes": "زر التحديث بقى شغال من النسخة دي وطالع: البرنامج بيقرا المانيفست، ينزّل النسخة، يتأكد من البصمة والحجم ورقم النسخة اللي جوه الملف، وبعدها «ثبّت النسخة» بينزّل ويثبّت ويفتح البرنامج تاني لوحده — ولو النسخة الجديدة مافتحتش بيرجّع القديمة مكانها لوحده. وكمان بصمة كل بوست بقت مميزة على مدى ٢٠٠ بوست بدل ٥٠، فمفيش بوستين ياخدوا نفس البصمة حتى لو نزلوا في نفس الدقيقة. الباقي زي 0.8.0: مفيش لمس للكيبورد ولا الكليبورد، تقويم نشر، تبديل سريع أكونت ← صفحة، وفحص عضوية كل جروب.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.1/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.1/app.zip",
+  "size": 431516,
+  "sha256": "dbe001639086b8bda40fb87a26dc2af7d9b50f6747b271d21a3abebff7aeb793",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
