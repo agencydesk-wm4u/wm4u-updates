@@ -1,0 +1,62 @@
+name: sada-0816-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0816-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1VrbvOWkPLAkEEBIuM938NhgrvlZ4NxGn&export=download&confirm=t"
+      - name: verify app
+        run: echo "d3ce81a7513e014d92072e164dba4dea519370e2565c56f6d15f9b56f68b9e1b  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.16" ]; then echo "::error::inner version $inner does not match 0.8.16"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1-FwMEvnrFJZIamvqanX85Q7wh2yq6d7-&export=download&confirm=t"
+      - name: verify setup
+        run: echo "6f8f2f4012c8a2b82be00fb32e58aa20509aed9f5758f0a6c1295f327e64242f  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.16 releases/sada/latest
+          mv app.zip releases/sada/0.8.16/app.zip
+          mv setup.zip releases/sada/0.8.16/Sada-Setup-0.8.16.zip
+          cp releases/sada/0.8.16/Sada-Setup-0.8.16.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.16 — 2026-12-16T14:33:35Z" "" "0.8.16: شاشة المراجعة بتعرض «محتاج مراجعة» وسبب حالي بدل قيمة السجل القديمة، وقت الإرسال (أول اتضغط نشر) بقى منفصل عن وقت الفحص، و«بعدين» بيتسجل كحدث مقصود في السجل من غير ما يغيّر السبب أو يفكّ الحظر" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.16",
+            "published_at": "2026-12-16T14:33:35Z",
+            "notes": "0.8.16: شاشة المراجعة بتعرض «محتاج مراجعة» وسبب حالي بدل قيمة السجل القديمة، وقت الإرسال (أول اتضغط نشر) بقى منفصل عن وقت الفحص، و«بعدين» بيتسجل كحدث مقصود في السجل من غير ما يغيّر السبب أو يفكّ الحظر",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.16/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.16/app.zip",
+            "size": 473397,
+            "sha256": "d3ce81a7513e014d92072e164dba4dea519370e2565c56f6d15f9b56f68b9e1b",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.16"
+          git push
