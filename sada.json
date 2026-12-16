@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.1",
-  "published_at": "2026-12-15T08:25:00+00:00",
-  "notes": "زر التحديث بقى شغال من النسخة دي وطالع: البرنامج بيقرا المانيفست، ينزّل النسخة، يتأكد من البصمة والحجم ورقم النسخة اللي جوه الملف، وبعدها «ثبّت النسخة» بينزّل ويثبّت ويفتح البرنامج تاني لوحده — ولو النسخة الجديدة مافتحتش بيرجّع القديمة مكانها لوحده. وكمان بصمة كل بوست بقت مميزة على مدى ٢٠٠ بوست بدل ٥٠، فمفيش بوستين ياخدوا نفس البصمة حتى لو نزلوا في نفس الدقيقة. الباقي زي 0.8.0: مفيش لمس للكيبورد ولا الكليبورد، تقويم نشر، تبديل سريع أكونت ← صفحة، وفحص عضوية كل جروب.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.1/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.1/app.zip",
-  "size": 431516,
-  "sha256": "dbe001639086b8bda40fb87a26dc2af7d9b50f6747b271d21a3abebff7aeb793",
+  "version": "0.8.10",
+  "published_at": "2026-12-16T08:01:28Z",
+  "notes": "0.8.10: التحقق بيقرا «محتواك» من الجروب نفسه (المنشورات/المعلقة)، بيرفض دليل جروب تاني، بيحفظ الرابط الدائم، وزرار تحقق لمحاولة واحدة",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.10/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.10/app.zip",
+  "size": 459211,
+  "sha256": "86608d018027c850191991c9a0338c8f27717c7ed555e76b04f00b15a92022f5",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
