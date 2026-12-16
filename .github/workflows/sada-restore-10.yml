@@ -1,0 +1,38 @@
+name: sada-restore-10
+on:
+  push:
+    paths:
+      - .github/workflows/sada-restore-10.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.10",
+            "published_at": "2026-12-16T08:01:23Z",
+            "notes": "0.8.10: التحقق بيقرا «محتواك» من الجروب نفسه (المنشورات/المعلقة)، بيرفض دليل جروب تاني، بيحفظ الرابط الدائم، وزرار تحقق لمحاولة واحدة",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.10/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.10/app.zip",
+            "size": 459211,
+            "sha256": "86608d018027c850191991c9a0338c8f27717c7ed555e76b04f00b15a92022f5",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: latest setup points at 0.8.10 again
+        run: cp releases/sada/0.8.10/Sada-Setup-0.8.10.zip releases/sada/latest/Sada-Setup.zip
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A sada.json releases/sada/latest
+          git commit -m "restore sada.json to 0.8.10 (the 0.8.1 workflow re-ran on a wildcard path match)" || true
+          git push
