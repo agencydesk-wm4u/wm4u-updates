@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.13",
-  "published_at": "2026-12-16T09:34:16Z",
-  "notes": "0.8.13: فحص رابط الإثبات (نطاق/مسار/جروب) وقرينة للبوست بلا رابط، تصنيف no-composer في كل المسارات، معاينة البوست اللي هيتنشر فعلًا، وقايمة مراجعة بتمرير داخلي",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.13/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.13/app.zip",
-  "size": 462217,
-  "sha256": "e7adad47dad03b09b0a6e4eefe2402b208e50f14bf59da940b649b352f318b75",
+  "version": "0.8.14",
+  "published_at": "2026-12-16T12:57:43Z",
+  "notes": "0.8.14: غياب الدليل مابقاش دليل غياب (UNKNOWN بدل مش نازل)، نتيجة كل مصدر لوحدها، ترحيل آمن لمحاولات verify-absent، الحسابات الفاضية مابتحسبش، الهوية ووقت آخر جلب في الواجهة",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.14/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.14/app.zip",
+  "size": 465074,
+  "sha256": "7f4f23f4f7ac79d9c055f87a2f717b2eaa74b57f6bd7dc3a7740d2b4beae4690",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
