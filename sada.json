@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.15",
-  "published_at": "2026-12-16T13:57:24Z",
-  "notes": "0.8.15: المحاولة القديمة اللي جروبها اتقفل بقت تبان في شاشة المراجعة مربوطة بالحساب والصفحة والجروب ومعرّف المحاولة، والقرار الواحد بيتكتب في سجل المحاولات وذاكرة الجروب وصف التقرير، و«بعدين» مابيفكّش الحظر، وعدّاد الدورة والتقرير بقوا من حساب واحد",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.15/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.15/app.zip",
-  "size": 471638,
-  "sha256": "374e22811ab153c203922793805f6b9c929610d246bf9a047b3e2989ba2132d4",
+  "version": "0.8.16",
+  "published_at": "2026-12-16T14:33:35Z",
+  "notes": "0.8.16: شاشة المراجعة بتعرض «محتاج مراجعة» وسبب حالي بدل قيمة السجل القديمة، وقت الإرسال (أول اتضغط نشر) بقى منفصل عن وقت الفحص، و«بعدين» بيتسجل كحدث مقصود في السجل من غير ما يغيّر السبب أو يفكّ الحظر",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.16/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.16/app.zip",
+  "size": 473397,
+  "sha256": "d3ce81a7513e014d92072e164dba4dea519370e2565c56f6d15f9b56f68b9e1b",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
