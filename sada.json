@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.11",
-  "published_at": "2026-12-16T09:24:34Z",
-  "notes": "0.8.11: إصلاح رامي — البوست اللي مستني موافقة أدمن بيتسجل approval بدل held، والعدّاد بيزيد في approval",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.11/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.11/app.zip",
-  "size": 459220,
-  "sha256": "a4348b55703c2332e590a56a26cd6cb3cb3987798683c42e4613a6b2adab02df",
+  "version": "0.8.12",
+  "published_at": "2026-12-16T09:28:19Z",
+  "notes": "0.8.12: علم «اتعلّق» بقى واحد في كل البرنامج (isHeld/holdKind) — موافقة الأدمن ومفيش كومبوزر مابقوش يقعوا في «اتعلق» العام",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.12/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.12/app.zip",
+  "size": 460092,
+  "sha256": "ed620bcc443a19df7497edc3b321d32f37f15dda7d75a499d2f110fa85d73279",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
