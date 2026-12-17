@@ -1,0 +1,62 @@
+name: sada-0820-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0820-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=12_wAd0p2XrxLNNSPYD46idmEMENOhUGh&export=download&confirm=t"
+      - name: verify app
+        run: echo "d5d628627990e7723f23c9aaa697392ee30beb200a144fceb440e9bc3981c3ee  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.20" ]; then echo "::error::inner version $inner does not match 0.8.20"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=11KyogHaBWx1u53y0ZKOCxnTVzzw2VQLP&export=download&confirm=t"
+      - name: verify setup
+        run: echo "d1617e6ffe7cddcf89c65edf2196510909c127cad6cb1d3cf01aaa8f14b66911  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.20 releases/sada/latest
+          mv app.zip releases/sada/0.8.20/app.zip
+          mv setup.zip releases/sada/0.8.20/Sada-Setup-0.8.20.zip
+          cp releases/sada/0.8.20/Sada-Setup-0.8.20.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.20 — 2026-12-17T10:43:04Z" "" "0.8.20: الحجز على وقت النشر بقى ذرّي (بيتحجز قبل أي انتظار، والميعاد مايتاخدش لمحاولتين)، وعدّاد البوستات بيتخصم مرة واحدة عند بداية المحاولة، وقراءة صفحات فيسبوك بقت عقد واحد (rows) فالقراءة الناقصة مابتضيّعش اختياراتك والقايمة الفاضية بتتأكد قبل المسح، وقرار المراجعة مربوط بالصف (seq) والقرار المتأخر بيترفض، والقرار اليدوي بيفكّ بلوك الموافقة، والأوقات والنوافذ بتتحقق (9:00 = 09:00، 22:00→02:00 شغالة، والقيم الغلط بترفض)، والمعاينة بنفس قاعدة المحتوى، والتقرير بيحسب كل صف في خانة واحدة والمجهول ليه خانته" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.20",
+            "published_at": "2026-12-17T10:43:04Z",
+            "notes": "0.8.20: الحجز على وقت النشر بقى ذرّي (بيتحجز قبل أي انتظار، والميعاد مايتاخدش لمحاولتين)، وعدّاد البوستات بيتخصم مرة واحدة عند بداية المحاولة، وقراءة صفحات فيسبوك بقت عقد واحد (rows) فالقراءة الناقصة مابتضيّعش اختياراتك والقايمة الفاضية بتتأكد قبل المسح، وقرار المراجعة مربوط بالصف (seq) والقرار المتأخر بيترفض، والقرار اليدوي بيفكّ بلوك الموافقة، والأوقات والنوافذ بتتحقق (9:00 = 09:00، 22:00→02:00 شغالة، والقيم الغلط بترفض)، والمعاينة بنفس قاعدة المحتوى، والتقرير بيحسب كل صف في خانة واحدة والمجهول ليه خانته",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.20/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.20/app.zip",
+            "size": 482899,
+            "sha256": "d5d628627990e7723f23c9aaa697392ee30beb200a144fceb440e9bc3981c3ee",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.20"
+          git push
