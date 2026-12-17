@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.16",
-  "published_at": "2026-12-16T14:33:35Z",
-  "notes": "0.8.16: شاشة المراجعة بتعرض «محتاج مراجعة» وسبب حالي بدل قيمة السجل القديمة، وقت الإرسال (أول اتضغط نشر) بقى منفصل عن وقت الفحص، و«بعدين» بيتسجل كحدث مقصود في السجل من غير ما يغيّر السبب أو يفكّ الحظر",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.16/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.16/app.zip",
-  "size": 473397,
-  "sha256": "d3ce81a7513e014d92072e164dba4dea519370e2565c56f6d15f9b56f68b9e1b",
+  "version": "0.8.18",
+  "published_at": "2026-12-17T09:57:58Z",
+  "notes": "0.8.18: قرار المراجعة بيصيب صف المحاولة بمعرّفها، ومفتاح ذاكرة الجروب بيتحقق من هوية المحاولة قبل الكتابة، و«غياب مؤكد» بقى على قرارك إنت بس",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.18/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.18/app.zip",
+  "size": 476374,
+  "sha256": "9d49b65f77a7551b98b473a65c7ab97e0fae5bdb4d8acb1b7d5e868284f62ef6",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
