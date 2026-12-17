@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.18",
-  "published_at": "2026-12-17T09:57:58Z",
-  "notes": "0.8.18: قرار المراجعة بيصيب صف المحاولة بمعرّفها، ومفتاح ذاكرة الجروب بيتحقق من هوية المحاولة قبل الكتابة، و«غياب مؤكد» بقى على قرارك إنت بس",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.18/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.18/app.zip",
-  "size": 476374,
-  "sha256": "9d49b65f77a7551b98b473a65c7ab97e0fae5bdb4d8acb1b7d5e868284f62ef6",
+  "version": "0.8.19",
+  "published_at": "2026-12-17T10:02:21Z",
+  "notes": "0.8.19: شاشة التحديث بتفرّق بين «فيه أحدث» و«على آخر إصدار» و«نسختك أحدث»، وقرار المراجعة بيترفض بالكامل لو هوية المحاولة مش مطابقة، ومفتاح ذاكرة الجروب بيتحقق من الحساب والصفحة والجروب قبل أي كتابة",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.19/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.19/app.zip",
+  "size": 477081,
+  "sha256": "6c49d4a0331b110d9517df750511ec4fabdee733a2d9902e36046cc795662fc0",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
