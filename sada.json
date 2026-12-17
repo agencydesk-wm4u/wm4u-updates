@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.20",
-  "published_at": "2026-12-17T10:43:04Z",
-  "notes": "0.8.20: الحجز على وقت النشر بقى ذرّي (بيتحجز قبل أي انتظار، والميعاد مايتاخدش لمحاولتين)، وعدّاد البوستات بيتخصم مرة واحدة عند بداية المحاولة، وقراءة صفحات فيسبوك بقت عقد واحد (rows) فالقراءة الناقصة مابتضيّعش اختياراتك والقايمة الفاضية بتتأكد قبل المسح، وقرار المراجعة مربوط بالصف (seq) والقرار المتأخر بيترفض، والقرار اليدوي بيفكّ بلوك الموافقة، والأوقات والنوافذ بتتحقق (9:00 = 09:00، 22:00→02:00 شغالة، والقيم الغلط بترفض)، والمعاينة بنفس قاعدة المحتوى، والتقرير بيحسب كل صف في خانة واحدة والمجهول ليه خانته",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.20/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.20/app.zip",
-  "size": 482899,
-  "sha256": "d5d628627990e7723f23c9aaa697392ee30beb200a144fceb440e9bc3981c3ee",
+  "version": "0.8.21",
+  "published_at": "2026-12-17T12:41:30Z",
+  "notes": "0.8.21: أثر لكل محاولة (زر «نشر» وحالته، النداء اللي اتبعت، رد فيسبوك بالحرف، حالة الكومبوزر، كل جولة تحقق — بالوقت ومعاها صورة) وزرّين في المراجعة «أثر المحاولة» و«تصدير الأثر» بيعمل ZIP في سطح المكتب، والمعاينة والخطة بقوا من نفس مصدر المحرك (وجهة واحدة رغم ١٨٣ جروب اتحلت)، والتحديث مابقاش يتقفل بمحاولة قديمة — بس بإرسال جاري دلوقتي، وغياب المنشور في العيّنة بقى «رؤية ناقصة» مش فشل ومفيش إعادة نشر تلقائي",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.21/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.21/app.zip",
+  "size": 541963,
+  "sha256": "514acdcb6f0d4191e27266df5ee9bb8acb9cc6db8b74b48cbafc13ee2426f8ea",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
