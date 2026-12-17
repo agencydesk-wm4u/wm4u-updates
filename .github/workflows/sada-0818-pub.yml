@@ -1,0 +1,62 @@
+name: sada-0818-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0818-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1jUd5GkqkLIdlfTywwaYYTnNpIjaEAI7S&export=download&confirm=t"
+      - name: verify app
+        run: echo "9d49b65f77a7551b98b473a65c7ab97e0fae5bdb4d8acb1b7d5e868284f62ef6  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.18" ]; then echo "::error::inner version $inner does not match 0.8.18"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1cFQBc_x1N3G81elv58nK3fBBeEZHc1LX&export=download&confirm=t"
+      - name: verify setup
+        run: echo "2912215bad5460b16e1dfadda2f4dac2680253a1f888434e1481fe3e98af11fd  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.18 releases/sada/latest
+          mv app.zip releases/sada/0.8.18/app.zip
+          mv setup.zip releases/sada/0.8.18/Sada-Setup-0.8.18.zip
+          cp releases/sada/0.8.18/Sada-Setup-0.8.18.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.18 — 2026-12-17T09:57:58Z" "" "0.8.18: قرار المراجعة بيصيب صف المحاولة بمعرّفها، ومفتاح ذاكرة الجروب بيتحقق من هوية المحاولة قبل الكتابة، و«غياب مؤكد» بقى على قرارك إنت بس" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.18",
+            "published_at": "2026-12-17T09:57:58Z",
+            "notes": "0.8.18: قرار المراجعة بيصيب صف المحاولة بمعرّفها، ومفتاح ذاكرة الجروب بيتحقق من هوية المحاولة قبل الكتابة، و«غياب مؤكد» بقى على قرارك إنت بس",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.18/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.18/app.zip",
+            "size": 476374,
+            "sha256": "9d49b65f77a7551b98b473a65c7ab97e0fae5bdb4d8acb1b7d5e868284f62ef6",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.18"
+          git push
