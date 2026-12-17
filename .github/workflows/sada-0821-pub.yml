@@ -1,0 +1,62 @@
+name: sada-0821-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0821-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1DuUFG8XR5X2YpTAFObxBF2tZ3kiv7Nte&export=download&confirm=t"
+      - name: verify app
+        run: echo "514acdcb6f0d4191e27266df5ee9bb8acb9cc6db8b74b48cbafc13ee2426f8ea  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.21" ]; then echo "::error::inner version $inner does not match 0.8.21"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1T-S5UMAhlwlyjHe_jY96grYkZwT0YMF0&export=download&confirm=t"
+      - name: verify setup
+        run: echo "eb863d83330e3d741170cc02dc2dfe23d246d2926b7d21a1c865d40fd658786d  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.21 releases/sada/latest
+          mv app.zip releases/sada/0.8.21/app.zip
+          mv setup.zip releases/sada/0.8.21/Sada-Setup-0.8.21.zip
+          cp releases/sada/0.8.21/Sada-Setup-0.8.21.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.21 — 2026-12-17T12:41:30Z" "" "0.8.21: أثر لكل محاولة (زر «نشر» وحالته، النداء اللي اتبعت، رد فيسبوك بالحرف، حالة الكومبوزر، كل جولة تحقق — بالوقت ومعاها صورة) وزرّين في المراجعة «أثر المحاولة» و«تصدير الأثر» بيعمل ZIP في سطح المكتب، والمعاينة والخطة بقوا من نفس مصدر المحرك (وجهة واحدة رغم ١٨٣ جروب اتحلت)، والتحديث مابقاش يتقفل بمحاولة قديمة — بس بإرسال جاري دلوقتي، وغياب المنشور في العيّنة بقى «رؤية ناقصة» مش فشل ومفيش إعادة نشر تلقائي" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.21",
+            "published_at": "2026-12-17T12:41:30Z",
+            "notes": "0.8.21: أثر لكل محاولة (زر «نشر» وحالته، النداء اللي اتبعت، رد فيسبوك بالحرف، حالة الكومبوزر، كل جولة تحقق — بالوقت ومعاها صورة) وزرّين في المراجعة «أثر المحاولة» و«تصدير الأثر» بيعمل ZIP في سطح المكتب، والمعاينة والخطة بقوا من نفس مصدر المحرك (وجهة واحدة رغم ١٨٣ جروب اتحلت)، والتحديث مابقاش يتقفل بمحاولة قديمة — بس بإرسال جاري دلوقتي، وغياب المنشور في العيّنة بقى «رؤية ناقصة» مش فشل ومفيش إعادة نشر تلقائي",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.21/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.21/app.zip",
+            "size": 541963,
+            "sha256": "514acdcb6f0d4191e27266df5ee9bb8acb9cc6db8b74b48cbafc13ee2426f8ea",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.21"
+          git push
