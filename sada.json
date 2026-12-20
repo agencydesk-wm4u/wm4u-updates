@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.23",
-  "published_at": "2026-12-20T08:01:57Z",
-  "notes": "0.8.23: الإثبات بقى من جوه المنشور بس (مفيش مطابقة بأول ١٦ حرف، ونص برّه المنشور مابقاش دليل)، ومنشور بلينك جروب تاني أو من غير لينك متحقق بقى «مش عارف» مش «نُشر» مع قفل إعادة النشر، والمعاينة بتاخد البوست من نفس دالة المحرك فمابقاش فيه فرق بين المعاينة والإعلان اللي بينزل، وتشخيص الخطة بيدي سطرين أرقام في خانة محددة من غير أي بيانات جروبات",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.23/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.23/app.zip",
-  "size": 551791,
-  "sha256": "e4e3cd5e47aef85b8f6f0cd34f65faea4a6f339a875da60b345250787fb2a24e",
+  "version": "0.8.24",
+  "published_at": "2026-12-20T08:22:10Z",
+  "notes": "0.8.24: المطابقة بقت بالنص المحفوظ كامل + بصمة الإرسال (مفيش اقتطاع ١٦ ولا ٤٠ حرف)، فإعلان قديم بنفس البداية بسعر مختلف أو نفس الإعلان ببصمة قديمة مابقوش يتحسبوا «نُشر» وبيقفلوا على «مش عارف» من غير إعادة نشر، ونفس القاعدة في الفحص المؤجل (النص المخزن كامل والتقصير في العرض بس)، وسكربتات المراجعة بقت جوه الحزمة بمسارات نسبية",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.24/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.24/app.zip",
+  "size": 556393,
+  "sha256": "448073f0aae1d22a6b30c3be6d555a581473465ec89eb3e47132991f08d4f354",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
