@@ -1,0 +1,62 @@
+name: sada-0826-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0826-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=14_MY96OV7U0NRuo4YVU6laQXnh76SmSN&export=download&confirm=t"
+      - name: verify app
+        run: echo "06cfd356cb2eae95f956aac1017d786bc1f2b19785ffe5f8f2726cb1ab0709dd  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.26" ]; then echo "::error::inner version $inner does not match 0.8.26"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=19IAXwfN9X6YjGqnP7nwAVMVn_qKh0Pat&export=download&confirm=t"
+      - name: verify setup
+        run: echo "3de260b7253225353bb6a7f2d54e5f1e0e5d1543396307c23ea82f5f8c0e58c3  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.26 releases/sada/latest
+          mv app.zip releases/sada/0.8.26/app.zip
+          mv setup.zip releases/sada/0.8.26/Sada-Setup-0.8.26.zip
+          cp releases/sada/0.8.26/Sada-Setup-0.8.26.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.26 — 2026-12-20T10:37:38Z" "" "0.8.26: قايمة «محتواك» بقت بنفس قاعدة الفيد (البصمة والنص الكامل في نفس المنشور)، ومنشور بكاتب تاني مابقاش يتحسب بوستنا، والتعليق المتداخل جوه منشور مابقاش دليل نشر، وتنبيه «منشورات مستنية موافقة» بقى «مش عارف» مش «مستني موافقة» مع منع إعادة النشر، ورسالة التقرير بعد التحقق بتحل مكان رسالة الانتظار وبتفرّق القراءة عن التعذر، وعداد الإثبات بقى جانب ملخص التشغيل" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.26",
+            "published_at": "2026-12-20T10:37:38Z",
+            "notes": "0.8.26: قايمة «محتواك» بقت بنفس قاعدة الفيد (البصمة والنص الكامل في نفس المنشور)، ومنشور بكاتب تاني مابقاش يتحسب بوستنا، والتعليق المتداخل جوه منشور مابقاش دليل نشر، وتنبيه «منشورات مستنية موافقة» بقى «مش عارف» مش «مستني موافقة» مع منع إعادة النشر، ورسالة التقرير بعد التحقق بتحل مكان رسالة الانتظار وبتفرّق القراءة عن التعذر، وعداد الإثبات بقى جانب ملخص التشغيل",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.26/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.26/app.zip",
+            "size": 564560,
+            "sha256": "06cfd356cb2eae95f956aac1017d786bc1f2b19785ffe5f8f2726cb1ab0709dd",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.26"
+          git push
