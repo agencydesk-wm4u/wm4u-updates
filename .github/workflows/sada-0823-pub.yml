@@ -1,0 +1,62 @@
+name: sada-0823-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0823-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1MCPQnomTXC5TPM12n6Kf-eyTCQ8rHX67&export=download&confirm=t"
+      - name: verify app
+        run: echo "e4e3cd5e47aef85b8f6f0cd34f65faea4a6f339a875da60b345250787fb2a24e  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.23" ]; then echo "::error::inner version $inner does not match 0.8.23"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1r8YfZBA_Edw_2qrB9qqrNf943gdo7ZQ_&export=download&confirm=t"
+      - name: verify setup
+        run: echo "30b915a53b53a4b249a0b7e34b75a0a06670d69ebf99a72d8404295952fd3070  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.23 releases/sada/latest
+          mv app.zip releases/sada/0.8.23/app.zip
+          mv setup.zip releases/sada/0.8.23/Sada-Setup-0.8.23.zip
+          cp releases/sada/0.8.23/Sada-Setup-0.8.23.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.23 — 2026-12-20T08:01:57Z" "" "0.8.23: الإثبات بقى من جوه المنشور بس (مفيش مطابقة بأول ١٦ حرف، ونص برّه المنشور مابقاش دليل)، ومنشور بلينك جروب تاني أو من غير لينك متحقق بقى «مش عارف» مش «نُشر» مع قفل إعادة النشر، والمعاينة بتاخد البوست من نفس دالة المحرك فمابقاش فيه فرق بين المعاينة والإعلان اللي بينزل، وتشخيص الخطة بيدي سطرين أرقام في خانة محددة من غير أي بيانات جروبات" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.23",
+            "published_at": "2026-12-20T08:01:57Z",
+            "notes": "0.8.23: الإثبات بقى من جوه المنشور بس (مفيش مطابقة بأول ١٦ حرف، ونص برّه المنشور مابقاش دليل)، ومنشور بلينك جروب تاني أو من غير لينك متحقق بقى «مش عارف» مش «نُشر» مع قفل إعادة النشر، والمعاينة بتاخد البوست من نفس دالة المحرك فمابقاش فيه فرق بين المعاينة والإعلان اللي بينزل، وتشخيص الخطة بيدي سطرين أرقام في خانة محددة من غير أي بيانات جروبات",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.23/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.23/app.zip",
+            "size": 551791,
+            "sha256": "e4e3cd5e47aef85b8f6f0cd34f65faea4a6f339a875da60b345250787fb2a24e",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.23"
+          git push
