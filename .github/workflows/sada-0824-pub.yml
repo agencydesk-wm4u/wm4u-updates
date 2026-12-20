@@ -1,0 +1,62 @@
+name: sada-0824-pub
+on:
+  push:
+    paths:
+      - .github/workflows/sada-0824-pub.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch app
+        run: curl -fsSL -o app.zip "https://drive.usercontent.google.com/download?id=1ssv8PWcOwPdSR9U6FCZBTHZAZR7KTB4c&export=download&confirm=t"
+      - name: verify app
+        run: echo "448073f0aae1d22a6b30c3be6d555a581473465ec89eb3e47132991f08d4f354  app.zip" | sha256sum -c -
+      - name: assert the payload version and self-update
+        run: |
+          set -e
+          inner=$(unzip -p app.zip package.json | grep -o '"version"[^,]*' | head -1 | cut -d'"' -f4)
+          echo "inner version: $inner"
+          if [ "$inner" != "0.8.24" ]; then echo "::error::inner version $inner does not match 0.8.24"; exit 1; fi
+          unzip -l app.zip | grep -q "updater/apply.ps1" || { echo "::error::apply.ps1 missing"; exit 1; }
+          unzip -p app.zip core/updater.js | grep -q "const SELF_UPDATE_ENABLED = true;" || { echo "::error::self-update disabled"; exit 1; }
+      - name: fetch setup
+        run: curl -fsSL -o setup.zip "https://drive.usercontent.google.com/download?id=1sPchR4ym6kKy8LRI5JgjldUtyRFEmcMI&export=download&confirm=t"
+      - name: verify setup
+        run: echo "49614f0d677ca84b339d99bc1a78a698e3e7b9de481aa370beeb056eefd40b84  setup.zip" | sha256sum -c -
+      - name: place
+        run: |
+          mkdir -p releases/sada/0.8.24 releases/sada/latest
+          mv app.zip releases/sada/0.8.24/app.zip
+          mv setup.zip releases/sada/0.8.24/Sada-Setup-0.8.24.zip
+          cp releases/sada/0.8.24/Sada-Setup-0.8.24.zip releases/sada/latest/Sada-Setup.zip
+      - name: changelog
+        run: |
+          mkdir -p releases/sada/latest
+          printf '%s\n' "## 0.8.24 — 2026-12-20T08:22:10Z" "" "0.8.24: المطابقة بقت بالنص المحفوظ كامل + بصمة الإرسال (مفيش اقتطاع ١٦ ولا ٤٠ حرف)، فإعلان قديم بنفس البداية بسعر مختلف أو نفس الإعلان ببصمة قديمة مابقوش يتحسبوا «نُشر» وبيقفلوا على «مش عارف» من غير إعادة نشر، ونفس القاعدة في الفحص المؤجل (النص المخزن كامل والتقصير في العرض بس)، وسكربتات المراجعة بقت جوه الحزمة بمسارات نسبية" "" >> releases/sada/latest/CHANGELOG.md
+      - name: manifest
+        run: |
+          cat > sada.json <<'JSON'
+          {
+            "product": "sada",
+            "name": "صدى",
+            "version": "0.8.24",
+            "published_at": "2026-12-20T08:22:10Z",
+            "notes": "0.8.24: المطابقة بقت بالنص المحفوظ كامل + بصمة الإرسال (مفيش اقتطاع ١٦ ولا ٤٠ حرف)، فإعلان قديم بنفس البداية بسعر مختلف أو نفس الإعلان ببصمة قديمة مابقوش يتحسبوا «نُشر» وبيقفلوا على «مش عارف» من غير إعادة نشر، ونفس القاعدة في الفحص المؤجل (النص المخزن كامل والتقصير في العرض بس)، وسكربتات المراجعة بقت جوه الحزمة بمسارات نسبية",
+            "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.24/app.zip",
+            "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.24/app.zip",
+            "size": 556393,
+            "sha256": "448073f0aae1d22a6b30c3be6d555a581473465ec89eb3e47132991f08d4f354",
+            "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
+          }
+          JSON
+      - name: commit
+        run: |
+          git config user.name WM4U
+          git config user.email updates@wemarketing4u.com
+          git add -A releases/sada sada.json
+          git commit -m "sada 0.8.24"
+          git push
