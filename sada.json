@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.22",
-  "published_at": "2026-12-17T15:19:08Z",
-  "notes": "0.8.22: إصلاح قراءة الإثبات (رابط الجروب بقى يوصل للقارئ فالبوست اللي بيتلاقي بيتسجل بلينكه بدل ما الكود يقع ويحسبه غير محقق)، وأي غلط في اللينك مابقاش يضيّع المطابقة والجولة اللي تقع بتتسجل وباقي الجولات بتكمّل، و«نُشر» بقى محتاج رابط بوست أو ظهور مؤكد وغير كده «بدأ الإرسال — غير مؤكد»، وزر «تشخيص الخطة» بيدي سطرين عدادات جاهزين للنسخ (محفوظ/معلّم/له لينك/دخل الخطة/سبب الإسقاط)، والتحديث بيسمّي البوابة اللي رفضته مع تشخيص للست بوابات، ونتيجة الفحص المؤجل بترجع تتكتب في ملف المحاولة",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.22/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.22/app.zip",
-  "size": 549085,
-  "sha256": "35115c3a4cadc4e3e0f269aab4fbd7c3b361988a83f11f4e31958ef6a244456c",
+  "version": "0.8.23",
+  "published_at": "2026-12-20T08:01:57Z",
+  "notes": "0.8.23: الإثبات بقى من جوه المنشور بس (مفيش مطابقة بأول ١٦ حرف، ونص برّه المنشور مابقاش دليل)، ومنشور بلينك جروب تاني أو من غير لينك متحقق بقى «مش عارف» مش «نُشر» مع قفل إعادة النشر، والمعاينة بتاخد البوست من نفس دالة المحرك فمابقاش فيه فرق بين المعاينة والإعلان اللي بينزل، وتشخيص الخطة بيدي سطرين أرقام في خانة محددة من غير أي بيانات جروبات",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.23/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.23/app.zip",
+  "size": 551791,
+  "sha256": "e4e3cd5e47aef85b8f6f0cd34f65faea4a6f339a875da60b345250787fb2a24e",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
