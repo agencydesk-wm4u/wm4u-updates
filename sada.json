@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.24",
-  "published_at": "2026-12-20T08:22:10Z",
-  "notes": "0.8.24: المطابقة بقت بالنص المحفوظ كامل + بصمة الإرسال (مفيش اقتطاع ١٦ ولا ٤٠ حرف)، فإعلان قديم بنفس البداية بسعر مختلف أو نفس الإعلان ببصمة قديمة مابقوش يتحسبوا «نُشر» وبيقفلوا على «مش عارف» من غير إعادة نشر، ونفس القاعدة في الفحص المؤجل (النص المخزن كامل والتقصير في العرض بس)، وسكربتات المراجعة بقت جوه الحزمة بمسارات نسبية",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.24/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.24/app.zip",
-  "size": 556393,
-  "sha256": "448073f0aae1d22a6b30c3be6d555a581473465ec89eb3e47132991f08d4f354",
+  "version": "0.8.25",
+  "published_at": "2026-12-20T09:18:32Z",
+  "notes": "0.8.25: إثبات النشر بقى شرطه البصمة والنص الكامل في نفس المنشور (مش بصمة لوحدها ولا نص لوحده)، و«محتواك» والمنشورات المعلقة بيحاول يفتحها من قائمة «المزيد» وبيسجل أقرب العناوين لما تتعذر، ورسالة المحاولة بتقول عدد القراءات الحقيقي و«بدأ الإرسال وجارٍ التحقق»، والميعاد بيتحرر عند الفشل المؤكد قبل الإرسال أو الإيقاف قبل الضغط ويفضل ماسك بعد الشك، وشاشة النشر بتعرض عدد اللي مستني إثبات من الحالة الحية",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.25/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.25/app.zip",
+  "size": 560991,
+  "sha256": "5995dcf80fb08dccd23b1c605117e30ecfe8a6e8cf39e43885af1d6c9d91ca72",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
