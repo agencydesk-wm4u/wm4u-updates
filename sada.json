@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.28",
-  "published_at": "2026-12-20T13:23:17Z",
-  "notes": "إعادة المحاولة بقت تعرف وضع المتصفح الحقيقي: مفيش إعادة محاولة وهو ظاهر، ومرة واحدة لو مخفي، والسجل بيقول الوضع الحقيقي مش متذكّر. لكل محاولة في تقرير الدفعة والـCSV: وضع المتصفح، مدة الانتظار بالثواني، وهل البوست ظهر. قاعدة عدم التكرار زي ما هي.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.28/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.28/app.zip",
-  "size": 573971,
-  "sha256": "02344aa536c963f05b60e45510a15a04302aaff54a9579b68943fc074215a9b7",
+  "version": "0.8.29",
+  "published_at": "2026-12-20T17:36:40Z",
+  "notes": "رسالة «أُرسل المنشور إلى مسؤولي المجموعة للموافقة عليه» بقت «بانتظار موافقة الأدمن» مش فشل ولا غير محقق، وبتتقرا فورًا بعد الإرسال. تقرير الدفعة والـCSV بقوا يعرضوا وضع المتصفح والمدة من نتيجة المحاولة. هوية الكاتب بتتطابق في رأس منشور حقيقي فيه الوقت والجمهور. سطر المرحلة بيتشال بعد ما التحقق يخلص. المتصفح المقفول بيتسجل «اتقفل» مش «بقى ظاهر».",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.29/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.29/app.zip",
+  "size": 579120,
+  "sha256": "94219b8eb33786b4d93c933238f22a4c42e9fe8093190fa4db2dc1e1d37aee6f",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
