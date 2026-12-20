@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.26",
-  "published_at": "2026-12-20T10:37:38Z",
-  "notes": "0.8.26: قايمة «محتواك» بقت بنفس قاعدة الفيد (البصمة والنص الكامل في نفس المنشور)، ومنشور بكاتب تاني مابقاش يتحسب بوستنا، والتعليق المتداخل جوه منشور مابقاش دليل نشر، وتنبيه «منشورات مستنية موافقة» بقى «مش عارف» مش «مستني موافقة» مع منع إعادة النشر، ورسالة التقرير بعد التحقق بتحل مكان رسالة الانتظار وبتفرّق القراءة عن التعذر، وعداد الإثبات بقى جانب ملخص التشغيل",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.26/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.26/app.zip",
-  "size": 564560,
-  "sha256": "06cfd356cb2eae95f956aac1017d786bc1f2b19785ffe5f8f2726cb1ab0709dd",
+  "version": "0.8.27",
+  "published_at": "2026-12-20T12:59:29Z",
+  "notes": "مين صاحب المنشور بقى بالهوية: رقم الصفحة من رأس المنشور أو اسم الكاتب مطابقة كاملة. تعليق فيه لينك مابقاش إثبات نشر، ومنشور حد تاني بيذكر اسم الصفحة مابقاش منشورنا، وصفحتين بأسماء متشابهة مابقوش يتلخبطوا. نفس القاعدة في الفيد وقايمة «محتواك». سطر النسخة المثبتة بقى يعرض رقم بدل شرطة.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.27/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.27/app.zip",
+  "size": 570130,
+  "sha256": "2503e37a260c0ced8264e2147e4997e7b6f9f1d6aaca135f2a458a1857672c0f",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
