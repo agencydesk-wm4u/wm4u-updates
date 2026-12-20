@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.27",
-  "published_at": "2026-12-20T12:59:29Z",
-  "notes": "مين صاحب المنشور بقى بالهوية: رقم الصفحة من رأس المنشور أو اسم الكاتب مطابقة كاملة. تعليق فيه لينك مابقاش إثبات نشر، ومنشور حد تاني بيذكر اسم الصفحة مابقاش منشورنا، وصفحتين بأسماء متشابهة مابقوش يتلخبطوا. نفس القاعدة في الفيد وقايمة «محتواك». سطر النسخة المثبتة بقى يعرض رقم بدل شرطة.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.27/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.27/app.zip",
-  "size": 570130,
-  "sha256": "2503e37a260c0ced8264e2147e4997e7b6f9f1d6aaca135f2a458a1857672c0f",
+  "version": "0.8.28",
+  "published_at": "2026-12-20T13:23:17Z",
+  "notes": "إعادة المحاولة بقت تعرف وضع المتصفح الحقيقي: مفيش إعادة محاولة وهو ظاهر، ومرة واحدة لو مخفي، والسجل بيقول الوضع الحقيقي مش متذكّر. لكل محاولة في تقرير الدفعة والـCSV: وضع المتصفح، مدة الانتظار بالثواني، وهل البوست ظهر. قاعدة عدم التكرار زي ما هي.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.28/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.28/app.zip",
+  "size": 573971,
+  "sha256": "02344aa536c963f05b60e45510a15a04302aaff54a9579b68943fc074215a9b7",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
