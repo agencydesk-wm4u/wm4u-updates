@@ -1,12 +1,12 @@
 {
   "product": "sada",
   "name": "صدى",
-  "version": "0.8.30",
-  "published_at": "2026-12-21T09:14:03Z",
-  "notes": "«مفيش خانة كتابة» بقى بيتشخّص (المرحلة، هل النشر للمشرفين بس، أقرب نص) وبيتعاد مرة واحدة بأمان. saveDiag is not defined اتصلح. «عرض المزيد» بقى بينتظر تغيّر الجسم ويعيد اختيار المنشورات. هوية الكاتب من رابط الرأس بمقارنة رقم كاملة وبتتمرّر للفحص الفوري. «تم نشرها/معلقة» بيتأكد من التبويب النشط. التقرير بيعرض وضع المتصفح والمدة في المسار المؤجل + عمود «أعيدت؟». حالة الموافقة من إشعار حي بعيد عن المنشورات.",
-  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.30/app.zip",
-  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.30/app.zip",
-  "size": 584951,
-  "sha256": "5f0f3f0ddd870af839099c6d8c6457b1d0b1c58f94e0a9f5fff44fcd61a54e53",
+  "version": "0.8.31",
+  "published_at": "2026-12-21T10:17:14Z",
+  "notes": "تقرير حالة البوست بعد النشر بأربع حالات: نُشر وفضل · مستني مراجعة · اتشال بعد النشر · الحساب اتقيّد/اتحظر. «ظهر في الواجهة» مابقاش «نُشر»: قراءة تثبيت بعد المطابقة، ولو اختفى الحالة «اتشال». الحظر/التقييد حالة مستقلة في التقرير والـCSV، وعمود «حالة البوست» في التصدير.",
+  "url": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/0.8.31/app.zip",
+  "mirror": "https://cdn.jsdelivr.net/gh/agencydesk-wm4u/wm4u-updates@main/releases/sada/0.8.31/app.zip",
+  "size": 588359,
+  "sha256": "7ff10cc304f76123e128a46a905fc6e5431e49a673ce1bd9ac5846b0ea84808d",
   "setup": "https://raw.githubusercontent.com/agencydesk-wm4u/wm4u-updates/main/releases/sada/latest/Sada-Setup.zip"
 }
